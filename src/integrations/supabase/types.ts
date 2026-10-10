@@ -14,7 +14,48 @@ export type Database = {
   }
   public: {
     Tables: {
-      [_ in never]: never
+      contact_submissions: {
+        Row: {
+          consent: boolean
+          created_at: string
+          email: string | null
+          frequency: string
+          id: string
+          location: string
+          message: string | null
+          name: string
+          phone: string
+          privacy_policy_url: string
+          quantity: string
+        }
+        Insert: {
+          consent: boolean
+          created_at?: string
+          email?: string | null
+          frequency: string
+          id?: string
+          location: string
+          message?: string | null
+          name: string
+          phone: string
+          privacy_policy_url: string
+          quantity: string
+        }
+        Update: {
+          consent?: boolean
+          created_at?: string
+          email?: string | null
+          frequency?: string
+          id?: string
+          location?: string
+          message?: string | null
+          name?: string
+          phone?: string
+          privacy_policy_url?: string
+          quantity?: string
+        }
+        Relationships: []
+      }
     }
     Views: {
       [_ in never]: never
