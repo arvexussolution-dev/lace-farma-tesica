@@ -16,7 +16,7 @@
 - [ ] Izraditi stilizovanu SVG mapu distribucije prema dostavljenom zahtevu.
 - [ ] Povezati obrazac sa Lovable Cloud-om i proveriti čuvanje i zaštitu upita.
 - [ ] Proveriti sadržaj, korisnički tok i mobilni prikaz.
-- [ ] Povezati postojeću politiku privatnosti — čeka dostavljanje teksta ili URL-a.
+- [ ] Dodati /politika-privatnosti sa kompletnim dostavljenim tekstom, povezati saglasnost i footer.
 
 ## Provereno
 - Sedam testova za svih sedam javnih stranica uspešno.
