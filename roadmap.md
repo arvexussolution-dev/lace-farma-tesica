@@ -1,4 +1,4 @@
-# Faza 1 — LAĆE
+# LAĆE — fazni razvoj
 - [x] Postaviti brend tokene i tipografiju.
 - [x] Izraditi fiksnu navigaciju i pristupačan mobilni meni.
 - [x] Izraditi footer i minimalne stranice za sve linkove.
@@ -6,8 +6,17 @@
 - [x] Zabeležiti strukturu i preostale materijale.
 
 ## Materijali koji čekaju korisnika
-- [ ] Originalni logotip i fotografije — nisu dostavljeni; prikaz ostaje tipografski.
-- [ ] Potvrđeni telefon i imejl za veleprodaju — nisu dostavljeni; B2B link vodi na Kontakt bez slanja poruke.
+- [x] Originalni logotip i fotografije — dostavljeni za drugu fazu.
+- [x] Potvrđeni telefon i imejl za veleprodaju — dostavljeni za drugu fazu.
+
+## Faza 2
+- [ ] Odobriti plan druge faze.
+- [ ] Ugraditi originalni logotip, favicon, fotografije i stvarne kontakte.
+- [ ] Izraditi početnu sa sekcijama iz dokumenta, brojačima, recenzijama i FAQ-om.
+- [ ] Izraditi stilizovanu SVG mapu distribucije prema dostavljenom zahtevu.
+- [ ] Povezati obrazac sa Lovable Cloud-om i proveriti čuvanje i zaštitu upita.
+- [ ] Proveriti sadržaj, korisnički tok i mobilni prikaz.
+- [ ] Povezati postojeću politiku privatnosti — čeka dostavljanje teksta ili URL-a.
 
 ## Provereno
 - Sedam testova za svih sedam javnih stranica uspešno.
