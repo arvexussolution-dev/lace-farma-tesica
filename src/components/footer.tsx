@@ -19,7 +19,7 @@ export function Footer() {
           <div><p className="eyebrow text-muted-foreground">VELEPRODAJA</p><p className="mt-5 max-w-64 text-sm leading-7 text-foreground/85">Za razgovor o proizvodima i poslovnoj saradnji.</p><Link to="/kontakt" className="mt-5 inline-flex items-center gap-3 text-sm text-primary transition-colors hover:text-foreground">Kontakt za saradnju <ArrowUpRight className="size-4" /></Link><a href={contact.tel} className="mt-5 block font-display text-xl">{contact.phone}</a><a href={`mailto:${contact.email}`} className="mt-3 block break-all text-sm text-muted-foreground">{contact.email}</a></div>
         </div>
         <div className="footer-wordmark select-none border-b border-border" aria-label="LAĆE">LAĆE<span className="text-primary">.</span></div>
-        <div className="grid gap-4 py-6 text-[11px] leading-5 text-muted-foreground sm:grid-cols-[minmax(0,1fr)_auto] sm:items-center"><p>Farma LAĆE · Tešica, Srbija · Proizvodnja konzumnih jaja.</p><p>© {new Date().getUTCFullYear()} LAĆE</p></div>
+        <div className="grid gap-4 py-6 text-[11px] leading-5 text-muted-foreground sm:grid-cols-[minmax(0,1fr)_auto] sm:items-center"><p>Farma LAĆE · Tešica, Srbija · Proizvodnja konzumnih jaja.</p><div className="flex flex-wrap items-center gap-6"><Link to="/politika-privatnosti" className="hover:text-primary">Politika privatnosti</Link><p>© {new Date().getUTCFullYear()} LAĆE</p></div></div>
       </div>
     </footer>
   );

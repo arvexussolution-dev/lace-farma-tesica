@@ -177,3 +177,16 @@
  .stat-number { font-size: 36px; }
 }
 @media (prefers-reduced-motion: reduce) { .production-step { opacity: 1; } }
+.policy-copy { color: var(--muted-foreground); font-size: 15px; line-height: 1.9; overflow-wrap: anywhere; }
+.policy-copy h1 { color: var(--foreground); font-family: var(--font-display); font-size: 48px; line-height: 1.2; margin-bottom: 32px; }
+.policy-copy h2 { color: var(--foreground); font-family: var(--font-display); font-size: 25px; line-height: 1.4; margin-block: 48px 18px; font-weight: 500; }
+.policy-copy h3 { color: var(--foreground); font-size: 18px; margin-block: 28px 14px; font-weight: 500; }
+.policy-copy p { margin-block: 18px; }
+.policy-copy strong { color: var(--foreground); font-weight: 600; }
+.policy-copy ul { list-style: disc; padding-left: 24px; margin-block: 20px; }
+.policy-copy li { padding-left: 4px; margin-block: 8px; }
+.policy-table { margin-block: 24px; }
+.policy-copy table { width: 100%; table-layout: fixed; border-collapse: collapse; font-size: 13px; line-height: 1.7; }
+.policy-copy th { color: var(--foreground); background: var(--secondary); text-align: left; font-weight: 600; }
+.policy-copy td, .policy-copy th { border: 1px solid var(--border); padding: 16px; vertical-align: top; }
+@media (max-width: 639px) { .policy-copy h1 { font-size: 32px; } .policy-copy h2 { font-size: 22px; } .policy-copy table { font-size: 12px; } .policy-copy td, .policy-copy th { padding: 10px; } }

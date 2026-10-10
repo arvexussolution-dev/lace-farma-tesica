@@ -1,4 +1,5 @@
 import { useId, useState, type FormEvent } from 'react';
+import { Link } from '@tanstack/react-router';
 import { useServerFn } from '@tanstack/react-start';
 import { ArrowUpRight, CheckCircle2, LoaderCircle, Mail, MapPin, Phone } from 'lucide-react';
 import { Button } from '@/components/ui/button';
@@ -6,12 +7,14 @@ import { Input } from '@/components/ui/input';
 import { Textarea } from '@/components/ui/textarea';
 import { Checkbox } from '@/components/ui/checkbox';
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select';
-import { contact, privacyPolicyUrl } from '@/lib/lace-content';
+import { contact } from '@/lib/lace-content';
+import { privacyPolicyUrl, collectionEnabled } from '@/lib/contact-config';
 import { contactSchema, frequencies } from '@/lib/contact-schema';
 import { submitContact } from '@/lib/contact.functions';
 
-export function ContactSection({ location = '' }: { location?: string }) {
+export function ContactSection({ location = '', standalone = false }: { location?: string; standalone?: boolean }) {
  const uid = useId();
+ const Heading = standalone ? 'h1' : 'h2';
  const send = useServerFn(submitContact);
  const [consent, setConsent] = useState(false);
  const [frequency, setFrequency] = useState('');
@@ -21,7 +24,7 @@ export function ContactSection({ location = '' }: { location?: string }) {
  const [failure, setFailure] = useState('');
  async function handleSubmit(event: FormEvent<HTMLFormElement>) {
   event.preventDefault();
-  if (!privacyPolicyUrl || pending) return;
+  if (!collectionEnabled || pending) return;
   const form = event.currentTarget;
   const raw = Object.fromEntries(new FormData(form));
   const result = contactSchema.safeParse({ ...raw, consent, frequency });
@@ -48,7 +51,7 @@ export function ContactSection({ location = '' }: { location?: string }) {
   <div className="site-container grid gap-14 lg:grid-cols-[.85fr_1.15fr] lg:gap-20">
    <div>
     <p className="eyebrow text-primary">KONTAKT</p>
-    <h2 className="section-title mt-5">Zatražite ponudu za redovnu isporuku</h2>
+    <Heading className="section-title mt-5">Zatražite ponudu za redovnu isporuku</Heading>
     <p className="section-copy mt-6">Bilo da vam je potrebna redovna isporuka, veća količina ili više informacija o saradnji — javite nam se i dogovorićemo detalje.</p>
     <div className="mt-10 space-y-6">
      <a href={contact.tel} className="flex items-center gap-4 font-display text-2xl"><Phone className="size-5 text-primary" />{contact.phone}</a>
@@ -66,9 +69,10 @@ export function ContactSection({ location = '' }: { location?: string }) {
      <div><label htmlFor={`${uid}-frequency`} className="mb-3 block text-xs">Učestalost isporuke <span className="text-primary">*</span></label><Select value={frequency} onValueChange={setFrequency}><SelectTrigger id={`${uid}-frequency`} className="h-12 w-full" aria-invalid={Boolean(errors['frequency'])}><SelectValue placeholder="Učestalost isporuke" /></SelectTrigger><SelectContent>{frequencies.map(v => <SelectItem key={v} value={v}>{v}</SelectItem>)}</SelectContent></Select>{errors['frequency'] && <p className="mt-2 text-xs text-destructive">Izaberite učestalost isporuke.</p>}</div>
      <div className="sm:col-span-2"><label htmlFor={`${uid}-message`} className="mb-3 block text-xs">Poruka</label><Textarea name="message" id={`${uid}-message`} maxLength={2000} placeholder="Dodatne informacije o saradnji" className="min-h-28" /></div>
      <div aria-hidden="true" className="hidden"><label htmlFor={`${uid}-website`}>Website</label><Input name="website" id={`${uid}-website`} tabIndex={-1} autoComplete="off" defaultValue="" /></div>
-     {privacyPolicyUrl ? <div className="sm:col-span-2"><div className="flex items-start gap-3"><Checkbox id={`${uid}-consent`} checked={consent} onCheckedChange={v => setConsent(v === true)} /><label htmlFor={`${uid}-consent`} className="text-xs leading-5 text-muted-foreground">Saglasan/saglasna sam sa obradom podataka za ovaj upit u skladu sa <a className="text-foreground underline" href={privacyPolicyUrl} target="_blank" rel="noopener noreferrer">politikom privatnosti</a>.</label></div>{errors['consent'] && <p className="mt-2 text-xs text-destructive">{errors['consent']}</p>}</div> : <p className="text-xs leading-6 text-muted-foreground sm:col-span-2">Obrazac još nije otvoren za slanje. Za ponudu pozovite <a href={contact.tel} className="text-primary">{contact.phone}</a> ili nam pišite na e-mail.</p>}
+     <div className="sm:col-span-2"><div className="flex items-start gap-3"><Checkbox id={`${uid}-consent`} checked={consent} onCheckedChange={v => setConsent(v === true)} /><div className="text-xs leading-6 text-muted-foreground"><label htmlFor={`${uid}-consent`}>Upoznat/a sam sa Politikom privatnosti i načinom obrade mojih podataka u vezi sa ovim upitom.</label> <Link to={privacyPolicyUrl} target="_blank" className="text-foreground underline underline-offset-4">Politika privatnosti</Link></div></div>{errors['consent'] && <p className="mt-2 text-xs text-destructive">{errors['consent']}</p>}</div>
+     {!collectionEnabled && <p className="text-xs leading-6 text-muted-foreground sm:col-span-2">Slanje upita je privremeno zatvoreno dok se završi politika privatnosti. Za ponudu pozovite <a href={contact.tel} className="text-primary">{contact.phone}</a> ili nam pišite na e-mail.</p>}
      {failure && <p role="alert" className="text-sm text-destructive sm:col-span-2">{failure}</p>}
-     <Button disabled={!privacyPolicyUrl || pending} type="submit" className="h-13 justify-between px-5 sm:col-span-2">{pending ? 'Slanje…' : 'Zatražite ponudu'}{pending ? <LoaderCircle className="animate-spin" /> : <ArrowUpRight />}</Button>
+     <Button disabled={!collectionEnabled || pending} type="submit" className="h-13 justify-between px-5 sm:col-span-2">{pending ? 'Slanje…' : 'Zatražite ponudu'}{pending ? <LoaderCircle className="animate-spin" /> : <ArrowUpRight />}</Button>
     </form>}
   </div>
  </section>;

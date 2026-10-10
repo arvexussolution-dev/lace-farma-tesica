@@ -15,3 +15,5 @@
 - Use semantic theme tokens in the global stylesheet and existing shadcn controls; this keeps the brand appearance and accessible interaction states consistent.
 - Keep lead intake in a schema-validated public server function with service-only private storage; require the supplied privacy policy before enabling collection to avoid false delivery or consent promises.
 - Keep approved content and media pointers in a browser-safe module and compose the homepage from focused sections; this preserves source fidelity and reuse of the contact form.
+
+- Render supplied privacy markdown with a safe GFM renderer, omitting internal HTML comments and keeping draft terms visibly unconfirmed; this prevents invented legal commitments.
