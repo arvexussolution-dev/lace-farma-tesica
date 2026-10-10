@@ -10,16 +10,25 @@
 - [x] Potvrđeni telefon i imejl za veleprodaju — dostavljeni za drugu fazu.
 
 ## Faza 2
-- [ ] Odobriti plan druge faze.
-- [ ] Ugraditi originalni logotip, favicon, fotografije i stvarne kontakte.
-- [ ] Izraditi početnu sa sekcijama iz dokumenta, brojačima, recenzijama i FAQ-om.
-- [ ] Izraditi stilizovanu SVG mapu distribucije prema dostavljenom zahtevu.
-- [ ] Povezati obrazac sa Lovable Cloud-om i proveriti čuvanje i zaštitu upita.
-- [ ] Proveriti sadržaj, korisnički tok i mobilni prikaz.
-- [ ] Povezati postojeću politiku privatnosti — čeka dostavljanje teksta ili URL-a.
+- [x] Odobriti plan druge faze.
+- [x] Ugraditi originalni logotip, favicon, fotografije i stvarne kontakte.
+- [x] Izraditi početnu sa sekcijama iz dokumenta, brojačima, recenzijama i FAQ-om.
+- [x] Zameniti mapu dostavljenim zlatnim reljefom, dodati interaktivne gradove, istaknuti Tešicu i povezati izbor sa obrascem.
+- [x] Pripremiti privatnu tabelu contact_submissions, server prijema i validaciju; RLS uključen, posetiocima bez pristupa.
+- [ ] Aktivirati i proveriti čuvanje upita kroz UI — blokirano: dostavljena politika je nacrt; vlasnik treba da potvrdi rukovaoca, rokove čuvanja i ostale označene pravne stavke.
+- [ ] Imejl obaveštenja vlasniku — blokirano: nema verifikovanog domena za slanje; zahtevaju plaćeni plan, sopstveni domen i zaseban zahtev za uključivanje.
+- [x] Proveriti sadržaj, korisnički tok i mobilni prikaz.
+- [x] Dodati /politika-privatnosti sa kompletnim dostavljenim tekstom, povezati saglasnost i footer.
 
 ## Provereno
 - Sedam testova za svih sedam javnih stranica uspešno.
 - Browser: B2B vodi na Kontakt; mobilni meni radi, izbor zatvara panel, Escape vraća fokus.
 - Prikaz bez vodoravnog prelivanja na širinama 320, 390, 768, 1024 i 1280; pregledane slike desktopa, mobilnog menija i footera.
 - Svaka stranica ima zasebne metapodatke; nema prijavljenih runtime grešaka; automatska provera projekta uspešna.
+
+## Provera druge faze
+- Svi originalni materijali se učitavaju; mapa osvetljava grad i izbor Niša popunjava obrazac.
+- Širine 320/390/768/1024/1280 bez horizontalnog prelivanja; FAQ, mobilni meni i linkovi politike provereni u pregledaču.
+- Politika: 15 javnih sekcija, dve tabele; interne napomene nisu prikazane, nacrt jasno označen.
+- Testirana obavezna/opciona polja, učestalosti, telefon, email, honeypot i saglasnost; slanje ostaje isključeno i na serveru.
+- Automatizovane provere uspešne. Slanje/čitanje probnog upita i imejl nisu provereni jer unos još nije aktivan.
