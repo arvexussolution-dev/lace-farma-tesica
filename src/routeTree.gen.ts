@@ -10,33 +10,115 @@
 
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
+import { Route as DistribucijaRouteImport } from './routes/distribucija'
+import { Route as GalerijaRouteImport } from './routes/galerija'
+import { Route as KontaktRouteImport } from './routes/kontakt'
+import { Route as ONamaRouteImport } from './routes/o-nama'
+import { Route as ProizvodiRouteImport } from './routes/proizvodi'
+import { Route as ProizvodnjaRouteImport } from './routes/proizvodnja'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
   path: '/',
   getParentRoute: () => rootRouteImport,
 } as any)
+const DistribucijaRoute = DistribucijaRouteImport.update({
+  id: '/distribucija',
+  path: '/distribucija',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const GalerijaRoute = GalerijaRouteImport.update({
+  id: '/galerija',
+  path: '/galerija',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const KontaktRoute = KontaktRouteImport.update({
+  id: '/kontakt',
+  path: '/kontakt',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ONamaRoute = ONamaRouteImport.update({
+  id: '/o-nama',
+  path: '/o-nama',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ProizvodiRoute = ProizvodiRouteImport.update({
+  id: '/proizvodi',
+  path: '/proizvodi',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ProizvodnjaRoute = ProizvodnjaRouteImport.update({
+  id: '/proizvodnja',
+  path: '/proizvodnja',
+  getParentRoute: () => rootRouteImport,
+} as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
+  '/distribucija': typeof DistribucijaRoute
+  '/galerija': typeof GalerijaRoute
+  '/kontakt': typeof KontaktRoute
+  '/o-nama': typeof ONamaRoute
+  '/proizvodi': typeof ProizvodiRoute
+  '/proizvodnja': typeof ProizvodnjaRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
+  '/distribucija': typeof DistribucijaRoute
+  '/galerija': typeof GalerijaRoute
+  '/kontakt': typeof KontaktRoute
+  '/o-nama': typeof ONamaRoute
+  '/proizvodi': typeof ProizvodiRoute
+  '/proizvodnja': typeof ProizvodnjaRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
+  '/distribucija': typeof DistribucijaRoute
+  '/galerija': typeof GalerijaRoute
+  '/kontakt': typeof KontaktRoute
+  '/o-nama': typeof ONamaRoute
+  '/proizvodi': typeof ProizvodiRoute
+  '/proizvodnja': typeof ProizvodnjaRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
-  fullPaths: '/'
+  fullPaths:
+    | '/'
+    | '/distribucija'
+    | '/galerija'
+    | '/kontakt'
+    | '/o-nama'
+    | '/proizvodi'
+    | '/proizvodnja'
   fileRoutesByTo: FileRoutesByTo
-  to: '/'
-  id: '__root__' | '/'
+  to:
+    | '/'
+    | '/distribucija'
+    | '/galerija'
+    | '/kontakt'
+    | '/o-nama'
+    | '/proizvodi'
+    | '/proizvodnja'
+  id:
+    | '__root__'
+    | '/'
+    | '/distribucija'
+    | '/galerija'
+    | '/kontakt'
+    | '/o-nama'
+    | '/proizvodi'
+    | '/proizvodnja'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
+  DistribucijaRoute: typeof DistribucijaRoute
+  GalerijaRoute: typeof GalerijaRoute
+  KontaktRoute: typeof KontaktRoute
+  ONamaRoute: typeof ONamaRoute
+  ProizvodiRoute: typeof ProizvodiRoute
+  ProizvodnjaRoute: typeof ProizvodnjaRoute
 }
 
 declare module '@tanstack/react-router' {
@@ -48,11 +130,59 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof IndexRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/distribucija': {
+      id: '/distribucija'
+      path: '/distribucija'
+      fullPath: '/distribucija'
+      preLoaderRoute: typeof DistribucijaRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/galerija': {
+      id: '/galerija'
+      path: '/galerija'
+      fullPath: '/galerija'
+      preLoaderRoute: typeof GalerijaRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/kontakt': {
+      id: '/kontakt'
+      path: '/kontakt'
+      fullPath: '/kontakt'
+      preLoaderRoute: typeof KontaktRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/o-nama': {
+      id: '/o-nama'
+      path: '/o-nama'
+      fullPath: '/o-nama'
+      preLoaderRoute: typeof ONamaRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/proizvodi': {
+      id: '/proizvodi'
+      path: '/proizvodi'
+      fullPath: '/proizvodi'
+      preLoaderRoute: typeof ProizvodiRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/proizvodnja': {
+      id: '/proizvodnja'
+      path: '/proizvodnja'
+      fullPath: '/proizvodnja'
+      preLoaderRoute: typeof ProizvodnjaRouteImport
+      parentRoute: typeof rootRouteImport
+    }
   }
 }
 
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
+  DistribucijaRoute: DistribucijaRoute,
+  GalerijaRoute: GalerijaRoute,
+  KontaktRoute: KontaktRoute,
+  ONamaRoute: ONamaRoute,
+  ProizvodiRoute: ProizvodiRoute,
+  ProizvodnjaRoute: ProizvodnjaRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)
