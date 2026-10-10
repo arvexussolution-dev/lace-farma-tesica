@@ -190,3 +190,16 @@
 .policy-copy th { color: var(--foreground); background: var(--secondary); text-align: left; font-weight: 600; }
 .policy-copy td, .policy-copy th { border: 1px solid var(--border); padding: 16px; vertical-align: top; }
 @media (max-width: 639px) { .policy-copy h1 { font-size: 32px; } .policy-copy h2 { font-size: 22px; } .policy-copy table { font-size: 12px; } .policy-copy td, .policy-copy th { padding: 10px; } }
+.distribution-experience { display: grid; gap: 28px; align-items: center; }
+.gold-map-stage { aspect-ratio: 2/3; }
+.gold-map-point { cursor: pointer; outline: none; }
+.gold-map-point text { fill: var(--background); font: 600 19px var(--font-sans); paint-order: stroke; stroke: var(--cream); stroke-width: 2px; stroke-linejoin: round; }
+.point-hit { fill: transparent; }
+.point-dot { fill: var(--background); stroke: var(--cream); stroke-width: 3; transition: fill .2s, stroke-width .2s; }
+.point-origin .point-dot, .point-active .point-dot { fill: var(--primary); stroke: var(--background); stroke-width: 4; }
+.point-active text, .point-origin text { font-weight: 800; }
+.origin-pulse { fill: none; stroke: var(--primary); stroke-width: 3; animation: origin-pulse 2.2s ease-out infinite; transform-box: fill-box; transform-origin: center; }
+@keyframes origin-pulse { from { transform: scale(.7); opacity: .95; } to { transform: scale(1.7); opacity: 0; } }
+@media (min-width: 640px) { .distribution-experience { grid-template-columns: minmax(0,1fr) minmax(155px,.75fr); gap: 20px; } }
+@media (max-width: 639px) { .gold-map-stage { max-width: 275px; } }
+@media (prefers-reduced-motion: reduce) { .origin-pulse { animation: none; opacity: .8; } }

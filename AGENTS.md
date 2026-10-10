@@ -17,3 +17,4 @@
 - Keep approved content and media pointers in a browser-safe module and compose the homepage from focused sections; this preserves source fidelity and reuse of the contact form.
 
 - Render supplied privacy markdown with a safe GFM renderer, omitting internal HTML comments and keeping draft terms visibly unconfirmed; this prevents invented legal commitments.
+- Overlay browser-safe delivery hub interactions on the supplied map bitmap and reuse selected delivery locations in the existing form; this avoids map-service tracking and divergent city flows.
