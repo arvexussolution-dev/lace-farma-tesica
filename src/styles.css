@@ -66,15 +66,15 @@
 
 :root, .dark {
   --radius: 0.375rem;
-  --background: oklch(0.174 0.024 155);
-  --foreground: oklch(0.975 0.003 145);
-  --card: oklch(0.235 0.03 155);
+  --background: oklch(0.173635 0.020620 159.6926);
+  --foreground: oklch(0.974063 0.003377 145.5495);
+  --card: oklch(0.233623 0.028923 159.9387);
   --card-foreground: var(--foreground);
   --popover: var(--card);
   --popover-foreground: var(--foreground);
-  --primary: oklch(0.691 0.167 54.7);
+  --primary: oklch(0.691835 0.164742 53.4897);
   --primary-foreground: var(--background);
-  --secondary: oklch(0.235 0.03 155);
+  --secondary: oklch(0.233623 0.028923 159.9387);
   --secondary-foreground: var(--foreground);
   --muted: var(--secondary);
   --muted-foreground: oklch(0.699 0.018 145);
@@ -82,11 +82,11 @@
   --accent-foreground: var(--foreground);
   --destructive: oklch(0.7 0.18 25);
   --destructive-foreground: var(--background);
-  --border: oklch(0.975 0.003 145 / 0.13);
+  --border: oklch(0.974063 0.003377 145.5495 / 0.13);
   --input: var(--border);
   --ring: var(--primary);
-  --overlay: oklch(0.174 0.024 155 / 0.85);
-  --cream: oklch(0.954 0.009 65);
+  --overlay: oklch(0.173635 0.020620 159.6926 / 0.85);
+  --cream: oklch(0.954619 0.008593 67.7227);
   --chart-1: var(--primary);
   --chart-2: oklch(0.65 0.1 155);
   --chart-3: var(--cream);
