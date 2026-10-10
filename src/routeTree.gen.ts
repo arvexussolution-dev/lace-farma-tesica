@@ -14,6 +14,7 @@ import { Route as DistribucijaRouteImport } from './routes/distribucija'
 import { Route as GalerijaRouteImport } from './routes/galerija'
 import { Route as KontaktRouteImport } from './routes/kontakt'
 import { Route as ONamaRouteImport } from './routes/o-nama'
+import { Route as PolitikaPrivatnostiRouteImport } from './routes/politika-privatnosti'
 import { Route as ProizvodiRouteImport } from './routes/proizvodi'
 import { Route as ProizvodnjaRouteImport } from './routes/proizvodnja'
 
@@ -42,6 +43,11 @@ const ONamaRoute = ONamaRouteImport.update({
   path: '/o-nama',
   getParentRoute: () => rootRouteImport,
 } as any)
+const PolitikaPrivatnostiRoute = PolitikaPrivatnostiRouteImport.update({
+  id: '/politika-privatnosti',
+  path: '/politika-privatnosti',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const ProizvodiRoute = ProizvodiRouteImport.update({
   id: '/proizvodi',
   path: '/proizvodi',
@@ -59,6 +65,7 @@ export interface FileRoutesByFullPath {
   '/galerija': typeof GalerijaRoute
   '/kontakt': typeof KontaktRoute
   '/o-nama': typeof ONamaRoute
+  '/politika-privatnosti': typeof PolitikaPrivatnostiRoute
   '/proizvodi': typeof ProizvodiRoute
   '/proizvodnja': typeof ProizvodnjaRoute
 }
@@ -68,6 +75,7 @@ export interface FileRoutesByTo {
   '/galerija': typeof GalerijaRoute
   '/kontakt': typeof KontaktRoute
   '/o-nama': typeof ONamaRoute
+  '/politika-privatnosti': typeof PolitikaPrivatnostiRoute
   '/proizvodi': typeof ProizvodiRoute
   '/proizvodnja': typeof ProizvodnjaRoute
 }
@@ -78,6 +86,7 @@ export interface FileRoutesById {
   '/galerija': typeof GalerijaRoute
   '/kontakt': typeof KontaktRoute
   '/o-nama': typeof ONamaRoute
+  '/politika-privatnosti': typeof PolitikaPrivatnostiRoute
   '/proizvodi': typeof ProizvodiRoute
   '/proizvodnja': typeof ProizvodnjaRoute
 }
@@ -89,6 +98,7 @@ export interface FileRouteTypes {
     | '/galerija'
     | '/kontakt'
     | '/o-nama'
+    | '/politika-privatnosti'
     | '/proizvodi'
     | '/proizvodnja'
   fileRoutesByTo: FileRoutesByTo
@@ -98,6 +108,7 @@ export interface FileRouteTypes {
     | '/galerija'
     | '/kontakt'
     | '/o-nama'
+    | '/politika-privatnosti'
     | '/proizvodi'
     | '/proizvodnja'
   id:
@@ -107,6 +118,7 @@ export interface FileRouteTypes {
     | '/galerija'
     | '/kontakt'
     | '/o-nama'
+    | '/politika-privatnosti'
     | '/proizvodi'
     | '/proizvodnja'
   fileRoutesById: FileRoutesById
@@ -117,6 +129,7 @@ export interface RootRouteChildren {
   GalerijaRoute: typeof GalerijaRoute
   KontaktRoute: typeof KontaktRoute
   ONamaRoute: typeof ONamaRoute
+  PolitikaPrivatnostiRoute: typeof PolitikaPrivatnostiRoute
   ProizvodiRoute: typeof ProizvodiRoute
   ProizvodnjaRoute: typeof ProizvodnjaRoute
 }
@@ -158,6 +171,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof ONamaRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/politika-privatnosti': {
+      id: '/politika-privatnosti'
+      path: '/politika-privatnosti'
+      fullPath: '/politika-privatnosti'
+      preLoaderRoute: typeof PolitikaPrivatnostiRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/proizvodi': {
       id: '/proizvodi'
       path: '/proizvodi'
@@ -181,6 +201,7 @@ const rootRouteChildren: RootRouteChildren = {
   GalerijaRoute: GalerijaRoute,
   KontaktRoute: KontaktRoute,
   ONamaRoute: ONamaRoute,
+  PolitikaPrivatnostiRoute: PolitikaPrivatnostiRoute,
   ProizvodiRoute: ProizvodiRoute,
   ProizvodnjaRoute: ProizvodnjaRoute,
 }
