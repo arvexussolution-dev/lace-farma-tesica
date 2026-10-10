@@ -13,4 +13,5 @@
 - Keep shared site navigation and footer in focused components rendered around the root Outlet; leaf routes own content and metadata so all public pages remain independently addressable.
 - Define navigation destinations once in a browser-safe site module; reuse them in desktop navigation, mobile navigation and footer to prevent divergent links.
 - Use semantic theme tokens in the global stylesheet and existing shadcn controls; this keeps the brand appearance and accessible interaction states consistent.
-- Keep phase-one pages informational and omit message submission until real contact details and a separately approved sending flow are available; this avoids false delivery promises.
+- Keep lead intake in a schema-validated public server function with service-only private storage; require the supplied privacy policy before enabling collection to avoid false delivery or consent promises.
+- Keep approved content and media pointers in a browser-safe module and compose the homepage from focused sections; this preserves source fidelity and reuse of the contact form.
