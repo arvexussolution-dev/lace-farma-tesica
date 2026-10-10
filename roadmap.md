@@ -13,7 +13,7 @@
 - [ ] Odobriti plan druge faze.
 - [ ] Ugraditi originalni logotip, favicon, fotografije i stvarne kontakte.
 - [ ] Izraditi početnu sa sekcijama iz dokumenta, brojačima, recenzijama i FAQ-om.
-- [ ] Izraditi stilizovanu SVG mapu distribucije prema dostavljenom zahtevu.
+- [ ] Zameniti mapu dostavljenim zlatnim reljefom, dodati interaktivne gradove, istaknuti Tešicu i povezati izbor sa obrascem.
 - [ ] Povezati obrazac sa Lovable Cloud-om i proveriti čuvanje i zaštitu upita.
 - [ ] Proveriti sadržaj, korisnički tok i mobilni prikaz.
 - [ ] Dodati /politika-privatnosti sa kompletnim dostavljenim tekstom, povezati saglasnost i footer.
