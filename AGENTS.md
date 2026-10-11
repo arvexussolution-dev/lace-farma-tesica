@@ -18,5 +18,5 @@
 
 - Render supplied privacy markdown with a safe GFM renderer, omitting internal HTML comments and keeping draft terms visibly unconfirmed; this prevents invented legal commitments.
 - Overlay browser-safe delivery hub interactions on the supplied map bitmap and reuse selected delivery locations in the existing form; this avoids map-service tracking and divergent city flows.
-- Deliver the homepage scroll film as native-resolution desktop and lightweight mobile CDN sprite sheets rendered through one DPR-mapped Canvas with high-quality interpolation and a reduced-motion poster fallback; this preserves source detail and smooth scrubbing without shipping hundreds of repository files.
+- Deliver the homepage scroll film as balanced responsive CDN sprite sheets, retaining compressed blobs but decoding only the current sheet and its neighbors as explicitly closed ImageBitmaps; use capped-DPR Canvas interpolation and time-based easing to bound GPU memory and preserve smooth scrubbing.
 - Gate the full-viewport homepage loader on asset preparation and a paced displayed percentage, with bounded failure recovery; this prevents cache-speed flashes while keeping navigation covered until reveal.

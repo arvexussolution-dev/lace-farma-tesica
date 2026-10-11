@@ -210,7 +210,7 @@
 .subpage-veil { background: linear-gradient(90deg, color-mix(in oklab, var(--background) 94%, transparent) 0%, color-mix(in oklab, var(--background) 72%, transparent) 60%, color-mix(in oklab, var(--background) 45%, transparent) 100%); }
 
 /* Cinematic frame sequence on the homepage. */
-.cinematic-story { height: 650svh; }
+.cinematic-story { height: 1050svh; }
 .cinematic-stage { height: calc(100svh - 5.5rem); min-height: 34rem; }
 .cinematic-veil { background: linear-gradient(90deg, color-mix(in oklab, var(--background) 74%, transparent), transparent 70%), linear-gradient(0deg, color-mix(in oklab, var(--background) 78%, transparent), transparent 62%); }
 .cinematic-copy { opacity: 0; transform: translateY(24px); pointer-events: none; visibility: hidden; transition: opacity .3s ease, transform .3s ease, visibility 0s linear .3s; }
@@ -222,7 +222,7 @@
 .loader-egg::after { content: ''; position: absolute; inset: 0; border-radius: inherit; box-shadow: inset -12px -8px 24px color-mix(in oklab, var(--background) 14%, transparent); }
 @keyframes egg-sway { 0%, 100% { transform: rotate(-7deg); } 50% { transform: rotate(7deg); } }
 @media (max-width: 767px) {
- .cinematic-story { height: 540svh; }
+ .cinematic-story { height: 900svh; }
  .cinematic-stage { min-height: 30rem; }
  .cinematic-veil { background: linear-gradient(0deg, color-mix(in oklab, var(--background) 82%, transparent), transparent 70%); }
  .cinematic-copy { bottom: 3.5rem; }
