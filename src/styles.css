@@ -237,36 +237,39 @@
 
 /* Scroll-driven farm coverflow. */
 .coverflow-story { height: 700svh; position: relative; }
-.coverflow-stage { position: sticky; top: 0; height: 100svh; min-height: 40rem; overflow: hidden; display: grid; grid-template-rows: auto auto minmax(0, 1fr) auto; padding-block: 5.5rem 2.25rem; }
+.coverflow-stage { position: sticky; top: 0; height: 100svh; min-height: 40rem; overflow: hidden; display: grid; grid-template-rows: auto auto minmax(0, 1fr) auto; padding-block: 6.5rem 2.25rem; }
 .coverflow-heading { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: end; gap: 1.5rem; position: relative; z-index: 120; }
 .coverflow-count { font-variant-numeric: tabular-nums; }
-.coverflow-title-slot { position: relative; z-index: 0; margin-bottom: calc(-1 * clamp(4.5rem, 7vw, 6.75rem)); }
+.coverflow-title-slot { position: relative; z-index: 0; margin-top: 1.5rem; margin-bottom: -1.25rem; }
 .coverflow-desktop { z-index: 1; }
-.coverflow-desktop { position: relative; min-height: 0; perspective: 1200px; transform-style: preserve-3d; }
-.coverflow-card { position: absolute; left: 50%; top: 50%; width: min(64vw, 980px); aspect-ratio: 16/9; overflow: hidden; background: var(--secondary); transform-origin: center; will-change: transform, opacity; box-shadow: 0 28px 70px color-mix(in oklab, var(--background) 62%, transparent); }
+.coverflow-desktop { position: relative; min-height: 0; perspective: 1200px; }
+.coverflow-card { position: absolute; left: 50%; top: 50%; width: min(64vw, 980px, calc((100svh - 22rem) * 16 / 9)); aspect-ratio: 16/9; overflow: hidden; background: var(--secondary); transform-origin: center; will-change: transform, opacity; box-shadow: 0 28px 70px color-mix(in oklab, var(--background) 62%, transparent); }
 .coverflow-card img { width: 100%; height: 100%; object-fit: cover; user-select: none; }
 .coverflow-mobile { display: none; }
 .coverflow-mobile-title { display: none; }
 .gallery-chapter { position: relative; display: grid; place-items: center; pointer-events: none; }
 .gct-layers { width: 100%; text-align: center; perspective: 900px; }
-.gallery-chapter-text { display: block; font-weight: 800; line-height: 1.05; padding-block: .12em; letter-spacing: -.035em; white-space: nowrap; font-family: var(--font-display); text-transform: uppercase; font-size: clamp(3rem, 6.6vw, 6.25rem); color: var(--cream); }
+.gallery-chapter-text { display: block; font-weight: 800; line-height: 1.05; padding-block: .12em; letter-spacing: 0; white-space: nowrap; font-family: var(--font-display); text-transform: uppercase; font-size: 5rem; color: var(--cream); }
 .gallery-chapter-text > div { padding-block: .08em; margin-block: -.08em; }
 .coverflow-caption { position: relative; z-index: 120; min-height: 2.25rem; animation: coverflow-caption-in .35s ease both; }
 .coverflow-lightbox { width: 100vw; height: 100svh; max-height: none; border-radius: 0; }
 @keyframes coverflow-caption-in { from { opacity: 0; transform: translateY(.5rem); } to { opacity: 1; transform: translateY(0); } }
 
 @media (max-width: 1023px) and (min-width: 768px) {
- .coverflow-card { width: min(72vw, 800px); }
+ .coverflow-card { width: min(72vw, 800px, calc((100svh - 22rem) * 16 / 9)); }
+ .gallery-chapter-text { font-size: 3rem; }
 }
+
+@media (min-width: 1440px) { .gallery-chapter-text { font-size: 5.75rem; } }
 
 @media (max-width: 767px) {
  .coverflow-story { height: auto; }
- .coverflow-stage { position: relative; height: auto; min-height: 0; display: block; overflow: hidden; padding-block: 5rem 4rem; }
+ .coverflow-stage { position: relative; height: auto; min-height: 0; display: block; overflow: hidden; padding-block: 6.5rem 4rem; }
  .coverflow-heading { align-items: center; }
  .coverflow-desktop { display: none; }
  .coverflow-title-slot { display: none; }
- .coverflow-mobile-title { display: block; position: relative; height: 4.5rem; margin-top: 1.5rem; }
- .coverflow-mobile-title .gallery-chapter-text { font-size: clamp(2rem, 10vw, 3.25rem); white-space: normal; }
+ .coverflow-mobile-title { display: block; position: relative; min-height: 5.75rem; margin: 1.5rem 1.25rem 0; }
+ .coverflow-mobile-title .gallery-chapter-text { font-size: 2rem; white-space: normal; }
  .coverflow-mobile { display: grid; grid-auto-flow: column; grid-auto-columns: min(74vw, 29rem); gap: 1rem; overflow-x: auto; overscroll-behavior-inline: contain; scroll-snap-type: x mandatory; scrollbar-width: none; touch-action: pan-x pan-y; padding: 2.5rem 13vw 1.75rem; }
  .coverflow-mobile::-webkit-scrollbar { display: none; }
  .coverflow-mobile-card { aspect-ratio: 4/3; overflow: hidden; scroll-snap-align: center; opacity: .48; transform: scale(.88) rotateY(7deg); transition: transform .45s ease, opacity .45s ease; background: var(--secondary); }
@@ -280,6 +283,8 @@
  .coverflow-stage { position: relative; height: auto; min-height: 0; display: block; padding-block: 5rem; }
   .coverflow-desktop { display: none; }
   .coverflow-title-slot { display: none; }
+ .coverflow-mobile-title { display: block; min-height: 5.75rem; margin: 1.5rem 1.25rem 0; }
+ .coverflow-mobile-title .gallery-chapter-text { font-size: 2rem; white-space: normal; }
  .coverflow-mobile { display: grid; grid-auto-flow: column; grid-auto-columns: min(82vw, 48rem); gap: 1rem; overflow-x: auto; scroll-snap-type: x mandatory; padding: 2.5rem 9vw 1.75rem; scrollbar-width: none; }
  .coverflow-mobile-card { aspect-ratio: 16/9; overflow: hidden; scroll-snap-align: center; opacity: 1; transform: none; background: var(--secondary); }
  .coverflow-mobile-card img { width: 100%; height: 100%; object-fit: cover; }
@@ -327,6 +332,8 @@
 [data-motion-pending] { visibility: hidden; }
 .motion-line { padding-block: .06em; margin-block: -.06em; }
 .tradition-grid { display: grid; gap: 2.5rem; align-items: end; }
-.tradition-number { font-family: var(--font-display); font-weight: 800; font-size: clamp(6rem, 22vw, 15rem); line-height: .85; letter-spacing: -.05em; color: var(--cream); font-variant-numeric: tabular-nums; }
+.tradition-number { font-family: var(--font-display); font-weight: 800; font-size: 8rem; line-height: .95; letter-spacing: 0; color: var(--cream); font-variant-numeric: tabular-nums; }
 .tradition-title { max-width: 18ch; }
 @media (min-width: 1024px) { .tradition-grid { grid-template-columns: minmax(0, .9fr) minmax(0, 1.1fr); gap: 4rem; } }
+@media (min-width: 640px) { .tradition-number { font-size: 12rem; } }
+@media (min-width: 1440px) { .tradition-number { font-size: 15rem; } }

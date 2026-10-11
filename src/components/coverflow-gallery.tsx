@@ -1,8 +1,8 @@
-import { useCallback, useEffect, useRef, useState } from 'react';
-import { galleryItems } from '@/lib/lace-content';
-import { Button } from '@/components/ui/button';
-import { GalleryChapterTitle } from '@/components/gallery-chapter-title';
-import { Dialog, DialogContent, DialogDescription, DialogTitle } from '@/components/ui/dialog';
+import { useCallback, useEffect, useRef, useState } from "react";
+import { galleryItems } from "@/lib/lace-content";
+import { Button } from "@/components/ui/button";
+import { GalleryChapterTitle } from "@/components/gallery-chapter-title";
+import { Dialog, DialogContent, DialogDescription, DialogTitle } from "@/components/ui/dialog";
 
 const lastIndex = galleryItems.length - 1;
 
@@ -27,11 +27,11 @@ export function CoverflowGallery() {
   }, []);
 
   useEffect(() => {
-    const media = window.matchMedia('(prefers-reduced-motion: reduce)');
+    const media = window.matchMedia("(prefers-reduced-motion: reduce)");
     const update = () => setReducedMotion(media.matches);
     update();
-    media.addEventListener('change', update);
-    return () => media.removeEventListener('change', update);
+    media.addEventListener("change", update);
+    return () => media.removeEventListener("change", update);
   }, []);
 
   useEffect(() => {
@@ -42,7 +42,25 @@ export function CoverflowGallery() {
     let frame = 0;
     const render = () => {
       frame = 0;
-      if (window.matchMedia('(max-width: 767px)').matches) return;
+      if (window.matchMedia("(max-width: 767px)").matches) {
+        const track = mobileTrackRef.current;
+        if (!track) return;
+        const center = track.scrollLeft + track.clientWidth / 2;
+        let closestIndex = 0;
+        let closestDistance = Infinity;
+        Array.from(track.children).forEach((card, index) => {
+          if (!(card instanceof HTMLElement)) return;
+          const distance = Math.abs(
+            card.offsetLeft - track.offsetLeft + card.offsetWidth / 2 - center,
+          );
+          if (distance < closestDistance) {
+            closestIndex = index;
+            closestDistance = distance;
+          }
+        });
+        updateActive(closestIndex);
+        return;
+      }
 
       const rect = story.getBoundingClientRect();
       const travel = Math.max(1, story.offsetHeight - window.innerHeight);
@@ -61,7 +79,7 @@ export function CoverflowGallery() {
         card.style.transform = `translate3d(calc(-50% + ${translate}%), -50%, 0) scale(${scale}) rotateY(${-rotate}deg)`;
         card.style.opacity = `${opacity}`;
         card.style.zIndex = `${100 - Math.round(distance * 10)}`;
-        card.style.visibility = distance > 2.5 ? 'hidden' : 'visible';
+        card.style.visibility = distance > 2.5 ? "hidden" : "visible";
       });
     };
 
@@ -69,37 +87,50 @@ export function CoverflowGallery() {
       if (!frame) frame = window.requestAnimationFrame(render);
     };
     render();
-    window.addEventListener('scroll', requestRender, { passive: true });
-    window.addEventListener('resize', requestRender);
+    window.addEventListener("scroll", requestRender, { passive: true });
+    window.addEventListener("resize", requestRender);
     return () => {
-      window.removeEventListener('scroll', requestRender);
-      window.removeEventListener('resize', requestRender);
+      window.removeEventListener("scroll", requestRender);
+      window.removeEventListener("resize", requestRender);
       if (frame) window.cancelAnimationFrame(frame);
     };
   }, [reducedMotion, updateActive]);
 
-  const scrollDesktopTo = useCallback((index: number) => {
-    const story = storyRef.current;
-    if (!story) return;
-    const top = story.getBoundingClientRect().top + window.scrollY;
-    const travel = story.offsetHeight - window.innerHeight;
-    window.scrollTo({ top: top + travel * (index / lastIndex), behavior: reducedMotion ? 'auto' : 'smooth' });
-  }, [reducedMotion]);
+  const scrollDesktopTo = useCallback(
+    (index: number) => {
+      const story = storyRef.current;
+      if (!story) return;
+      const top = story.getBoundingClientRect().top + window.scrollY;
+      const travel = story.offsetHeight - window.innerHeight;
+      window.scrollTo({
+        top: top + travel * (index / lastIndex),
+        behavior: reducedMotion ? "auto" : "smooth",
+      });
+    },
+    [reducedMotion],
+  );
 
-  const scrollMobileTo = useCallback((index: number) => {
-    const track = mobileTrackRef.current;
-    const card = track?.children.item(index);
-    if (!(card instanceof HTMLElement)) return;
-    card.scrollIntoView({ behavior: reducedMotion ? 'auto' : 'smooth', block: 'nearest', inline: 'center' });
-    updateActive(index);
-  }, [reducedMotion, updateActive]);
+  const scrollMobileTo = useCallback(
+    (index: number) => {
+      const track = mobileTrackRef.current;
+      const card = track?.children.item(index);
+      if (!(card instanceof HTMLElement)) return;
+      if (!track) return;
+      track.scrollTo({
+        left: card.offsetLeft - track.offsetLeft + card.offsetWidth / 2 - track.clientWidth / 2,
+        behavior: reducedMotion ? "auto" : "smooth",
+      });
+      updateActive(index);
+    },
+    [reducedMotion, updateActive],
+  );
 
   const handleKeyDown = (event: React.KeyboardEvent<HTMLElement>) => {
-    if (event.key !== 'ArrowLeft' && event.key !== 'ArrowRight') return;
+    if (event.key !== "ArrowLeft" && event.key !== "ArrowRight") return;
     event.preventDefault();
-    const offset = event.key === 'ArrowRight' ? 1 : -1;
+    const offset = event.key === "ArrowRight" ? 1 : -1;
     const next = clamp(activeRef.current + offset, 0, lastIndex);
-    if (window.matchMedia('(max-width: 767px)').matches || reducedMotion) scrollMobileTo(next);
+    if (window.matchMedia("(max-width: 767px)").matches || reducedMotion) scrollMobileTo(next);
     else scrollDesktopTo(next);
   };
 
@@ -111,7 +142,9 @@ export function CoverflowGallery() {
     let closestDistance = Number.POSITIVE_INFINITY;
     Array.from(track.children).forEach((child, index) => {
       if (!(child instanceof HTMLElement)) return;
-      const distance = Math.abs(child.offsetLeft + child.offsetWidth / 2 - center);
+      const distance = Math.abs(
+        child.offsetLeft - track.offsetLeft + child.offsetWidth / 2 - center,
+      );
       if (distance < closestDistance) {
         closestDistance = distance;
         closestIndex = index;
@@ -136,10 +169,13 @@ export function CoverflowGallery() {
         <div className="site-container coverflow-heading">
           <div className="min-w-0">
             <p className="eyebrow text-primary">POGLED NA FARMU</p>
-            <h2 id="galerija-naslov" className="section-title mt-4">Farma izbliza</h2>
+            <h2 id="galerija-naslov" className="section-title mt-4">
+              Farma izbliza
+            </h2>
           </div>
           <p className="coverflow-count shrink-0 text-xs text-muted-foreground" aria-live="polite">
-            <span className="text-primary">{String(activeIndex + 1).padStart(2, '0')}</span> / {String(galleryItems.length).padStart(2, '0')}
+            <span className="text-primary">{String(activeIndex + 1).padStart(2, "0")}</span> /{" "}
+            {String(galleryItems.length).padStart(2, "0")}
           </p>
         </div>
 
@@ -148,11 +184,12 @@ export function CoverflowGallery() {
         </div>
 
         <div className="coverflow-desktop" aria-hidden={reducedMotion}>
-
           {galleryItems.map((item, index) => (
             <Button
               key={item.alt}
-              ref={(node) => { cardRefs.current[index] = node; }}
+              ref={(node) => {
+                cardRefs.current[index] = node;
+              }}
               type="button"
               variant="ghost"
               className="coverflow-card h-auto rounded-none p-0"
@@ -163,7 +200,7 @@ export function CoverflowGallery() {
             >
               <img
                 src={item.photo.url}
-                alt={index === activeIndex ? item.alt : ''}
+                alt={index === activeIndex ? item.alt : ""}
                 width={1366}
                 height={768}
                 loading="lazy"
@@ -174,7 +211,9 @@ export function CoverflowGallery() {
           ))}
         </div>
 
-        <div className="coverflow-mobile-title"><GalleryChapterTitle {...titleProps} /></div>
+        <div className="coverflow-mobile-title">
+          <GalleryChapterTitle {...titleProps} />
+        </div>
         <div
           ref={mobileTrackRef}
           onScroll={handleMobileScroll}
@@ -182,7 +221,14 @@ export function CoverflowGallery() {
           aria-label="Fotografije farme"
         >
           {galleryItems.map((item, index) => (
-            <Button type="button" variant="ghost" onClick={() => setOpenIndex(index)} aria-label={`Otvori fotografiju: ${item.alt}`} className={`coverflow-mobile-card h-auto rounded-none p-0 ${index === activeIndex ? 'is-active' : ''}`} key={item.alt}>
+            <Button
+              type="button"
+              variant="ghost"
+              onClick={() => setOpenIndex(index)}
+              aria-label={`Otvori fotografiju: ${item.alt}`}
+              className={`coverflow-mobile-card h-auto rounded-none p-0 ${index === activeIndex ? "is-active" : ""}`}
+              key={item.alt}
+            >
               <img
                 src={item.photo.url}
                 alt={item.alt}
@@ -204,14 +250,30 @@ export function CoverflowGallery() {
           </p>
         </div>
       </div>
-      <Dialog open={openIndex !== null} onOpenChange={(open) => { if (!open) setOpenIndex(null); }}>
+      <Dialog
+        open={openIndex !== null}
+        onOpenChange={(open) => {
+          if (!open) setOpenIndex(null);
+        }}
+      >
         <DialogContent className="coverflow-lightbox max-w-none border-0 bg-background/95 p-4 sm:p-8">
-          <DialogTitle className="sr-only">{openIndex === null ? 'Fotografija farme' : galleryItems[openIndex]?.alt}</DialogTitle>
-          <DialogDescription className="sr-only">Prikaz fotografije preko celog ekrana</DialogDescription>
+          <DialogTitle className="sr-only">
+            {openIndex === null ? "Fotografija farme" : galleryItems[openIndex]?.alt}
+          </DialogTitle>
+          <DialogDescription className="sr-only">
+            Prikaz fotografije preko celog ekrana
+          </DialogDescription>
           {openIndex !== null && galleryItems[openIndex] ? (
             <figure className="grid h-full min-h-0 grid-rows-[minmax(0,1fr)_auto] gap-4">
-              <img src={galleryItems[openIndex].photo.url} alt={galleryItems[openIndex].alt} className="h-full min-h-0 w-full object-contain" />
-              <figcaption className="mx-auto max-w-4xl text-center text-sm text-muted-foreground"><span className="text-primary">{galleryItems[openIndex].group}</span> · {galleryItems[openIndex].alt}</figcaption>
+              <img
+                src={galleryItems[openIndex].photo.url}
+                alt={galleryItems[openIndex].alt}
+                className="h-full min-h-0 w-full object-contain"
+              />
+              <figcaption className="mx-auto max-w-4xl text-center text-sm text-muted-foreground">
+                <span className="text-primary">{galleryItems[openIndex].group}</span> ·{" "}
+                {galleryItems[openIndex].alt}
+              </figcaption>
             </figure>
           ) : null}
         </DialogContent>
