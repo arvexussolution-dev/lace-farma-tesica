@@ -22,3 +22,4 @@
 - Gate the full-viewport homepage loader on asset preparation and a paced displayed percentage, with bounded failure recovery; this prevents cache-speed flashes while keeping navigation covered until reveal.
 - Keep the farm gallery as a homepage-only scroll-driven Coverflow with an unpinned swipe track on mobile and a static reduced-motion fallback; this preserves the cinematic flow without trapping touch scrolling.
 - Motion: shared typography/image reveal lives in src/components/motion/motion-system.tsx, mounted once in root after the router confirms rendered content, with route-scoped GSAP cleanup and resize-safe SplitText; exclude cinematic intro and gallery chapter titles to prevent hydration conflicts and preserve independent scroll controllers.
+- Keep the About film in an isolated component, stylesheet and CDN sprite assets with bounded bitmap decoding and manual video fallback; this preserves the frozen homepage and avoids competing scroll controllers.
