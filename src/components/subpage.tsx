@@ -1,3 +1,4 @@
+import { GlitchText } from "@/components/glitch-text";
 import { Link } from '@tanstack/react-router';
 import { ArrowUpRight, Phone } from 'lucide-react';
 import { Button } from '@/components/ui/button';
@@ -22,7 +23,7 @@ export function CtaBand({ title = 'Zatražite ponudu za redovnu isporuku', text 
   return <section className="section-space border-t border-border bg-secondary"><div className="site-container grid items-end gap-8 lg:grid-cols-[1.2fr_1fr]">
     <div><p className="eyebrow text-primary">SARADNJA</p><h2 className="section-title mt-5">{title}</h2><p className="section-copy mt-5 max-w-xl">{text}</p></div>
     <div className="flex flex-col gap-3 sm:flex-row lg:justify-end">
-      <Button asChild className="h-auto min-h-12 whitespace-normal"><Link to="/kontakt">Zatražite ponudu <ArrowUpRight /></Link></Button>
+      <Button asChild className="glitch-cta h-auto min-h-12 whitespace-normal"><Link to="/kontakt"><GlitchText intensity="cta">Zatražite ponudu</GlitchText> <ArrowUpRight /></Link></Button>
       <Button asChild variant="outline" className="h-auto min-h-12"><a href={contact.tel}><Phone /> Pozovite: {contact.phone}</a></Button>
     </div>
   </div></section>;

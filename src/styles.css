@@ -297,3 +297,27 @@
  content: ''; position: absolute; inset: 0; z-index: 1; pointer-events: none;
  box-shadow: inset 0 0 70px 0 color-mix(in oklab, var(--background) 26%, transparent);
 }
+
+/* GSAP glitch hover — navigacija i CTA */
+.glitch-text { display: inline-block; white-space: nowrap; }
+.glitch-visual { display: inline-block; perspective: 400px; }
+.glitch-char { display: inline-block; transform-origin: 50% 50% -0.3em; will-change: transform, opacity; }
+.nav-link { transition: color .3s ease; }
+.nav-link::after { transform-origin: left center; transition: transform .45s cubic-bezier(.65,0,.35,1) !important; }
+@media (hover: hover) {
+  .nav-link:hover { color: var(--primary) !important; }
+  .nav-link:hover::after { transform: scaleX(1); }
+}
+.nav-link:focus-visible { color: var(--primary); }
+.nav-link:focus-visible::after { transform: scaleX(1); }
+.glitch-cta { position: relative; overflow: hidden; isolation: isolate; }
+.glitch-cta::before { content: ""; position: absolute; inset: 0; z-index: -1; background: color-mix(in oklab, var(--foreground) 16%, transparent); transform: scaleX(0); transform-origin: left center; transition: transform .45s cubic-bezier(.65,0,.35,1); pointer-events: none; }
+.glitch-cta svg { transition: transform .35s cubic-bezier(.65,0,.35,1); }
+@media (hover: hover) {
+  .glitch-cta:hover::before { transform: scaleX(1); }
+  .glitch-cta:hover svg:last-child { transform: translateX(4px); }
+}
+.glitch-cta:focus-visible::before { transform: scaleX(1); }
+@media (prefers-reduced-motion: reduce) {
+  .glitch-cta::before, .glitch-cta svg, .nav-link::after { transition: none !important; }
+}
