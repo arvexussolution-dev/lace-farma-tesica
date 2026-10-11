@@ -29,7 +29,7 @@ export function Navbar() {
         </nav>
         <div className="flex shrink-0 items-center gap-2 sm:gap-4">
           <Button asChild variant="ghost" size="icon" title="Pozovite: 060 463 1539" className="hidden sm:inline-flex"><a href={contact.tel} aria-label="Pozovite: 060 463 1539"><Phone /></a></Button>
-          <Button asChild className="h-11 rounded-sm px-4 text-xs sm:px-5"><Link to="/kontakt">B2B upit <ArrowUpRight /></Link></Button>
+          <Button asChild className="h-11 rounded-sm px-4 text-xs sm:px-5"><Link to="/kontakt">Kontaktirajte nas <ArrowUpRight /></Link></Button>
           <Sheet open={open} onOpenChange={setOpen}>
             <SheetTrigger asChild><Button variant="ghost" size="icon" className="size-11 xl:hidden" aria-label="Otvori meni"><Menu className="size-5" /></Button></SheetTrigger>
             <SheetContent className="flex w-full flex-col overflow-y-auto bg-secondary px-7 pt-16 sm:max-w-md">
@@ -38,7 +38,7 @@ export function Navbar() {
               <nav aria-label="Mobilna navigacija" className="mt-8 flex flex-col">
                 {navigation.map((item, index) => <Link key={item.to} to={item.to} onClick={() => setOpen(false)} activeOptions={{ exact: true }} activeProps={{ className: "text-primary" }} inactiveProps={{ className: "text-foreground" }} className="flex min-h-14 items-center justify-between border-b border-border py-3 font-display text-xl"><span>{item.label}</span><span className="text-xs text-muted-foreground">0{index + 1}</span></Link>)}
               </nav>
-              <Button asChild className="mt-6 h-12"><Link to="/kontakt" onClick={() => setOpen(false)}>B2B upit <ArrowUpRight /></Link></Button>
+              <Button asChild className="mt-6 h-12"><Link to="/kontakt" onClick={() => setOpen(false)}>Kontaktirajte nas <ArrowUpRight /></Link></Button>
               <div className="mt-auto space-y-3 pt-8 text-xs text-muted-foreground"><a className="block text-foreground" href={contact.tel}>{contact.phone}</a><a className="block break-all" href={`mailto:${contact.email}`}>{contact.email}</a><p>{contact.address}</p></div>
             </SheetContent>
           </Sheet>

@@ -1,5 +1,7 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
 import { galleryItems } from '@/lib/lace-content';
+import { Button } from '@/components/ui/button';
+import { Dialog, DialogContent, DialogDescription, DialogTitle } from '@/components/ui/dialog';
 
 const lastIndex = galleryItems.length - 1;
 
@@ -13,6 +15,7 @@ export function CoverflowGallery() {
   const mobileTrackRef = useRef<HTMLDivElement>(null);
   const activeRef = useRef(0);
   const [activeIndex, setActiveIndex] = useState(0);
+  const [openIndex, setOpenIndex] = useState<number | null>(null);
   const [reducedMotion, setReducedMotion] = useState(false);
 
   const updateActive = useCallback((nextIndex: number) => {
@@ -140,11 +143,16 @@ export function CoverflowGallery() {
 
         <div className="coverflow-desktop" aria-hidden={reducedMotion}>
           {galleryItems.map((item, index) => (
-            <figure
+            <Button
               key={item.alt}
               ref={(node) => { cardRefs.current[index] = node; }}
-              className="coverflow-card"
+              type="button"
+              variant="ghost"
+              className="coverflow-card h-auto rounded-none p-0"
               aria-hidden={index !== activeIndex}
+              tabIndex={index === activeIndex ? 0 : -1}
+              aria-label={`Otvori fotografiju: ${item.alt}`}
+              onClick={() => setOpenIndex(index)}
             >
               <img
                 src={item.photo.url}
@@ -155,7 +163,7 @@ export function CoverflowGallery() {
                 decoding="async"
                 draggable={false}
               />
-            </figure>
+            </Button>
           ))}
         </div>
 
@@ -166,7 +174,7 @@ export function CoverflowGallery() {
           aria-label="Fotografije farme"
         >
           {galleryItems.map((item, index) => (
-            <figure className={`coverflow-mobile-card ${index === activeIndex ? 'is-active' : ''}`} key={item.alt}>
+            <Button type="button" variant="ghost" onClick={() => setOpenIndex(index)} aria-label={`Otvori fotografiju: ${item.alt}`} className={`coverflow-mobile-card h-auto rounded-none p-0 ${index === activeIndex ? 'is-active' : ''}`} key={item.alt}>
               <img
                 src={item.photo.url}
                 alt={item.alt}
@@ -176,7 +184,7 @@ export function CoverflowGallery() {
                 decoding="async"
                 draggable={false}
               />
-            </figure>
+            </Button>
           ))}
         </div>
 
@@ -188,6 +196,18 @@ export function CoverflowGallery() {
           </p>
         </div>
       </div>
+      <Dialog open={openIndex !== null} onOpenChange={(open) => { if (!open) setOpenIndex(null); }}>
+        <DialogContent className="coverflow-lightbox max-w-none border-0 bg-background/95 p-4 sm:p-8">
+          <DialogTitle className="sr-only">{openIndex === null ? 'Fotografija farme' : galleryItems[openIndex]?.alt}</DialogTitle>
+          <DialogDescription className="sr-only">Prikaz fotografije preko celog ekrana</DialogDescription>
+          {openIndex !== null && galleryItems[openIndex] ? (
+            <figure className="grid h-full min-h-0 grid-rows-[minmax(0,1fr)_auto] gap-4">
+              <img src={galleryItems[openIndex].photo.url} alt={galleryItems[openIndex].alt} className="h-full min-h-0 w-full object-contain" />
+              <figcaption className="mx-auto max-w-4xl text-center text-sm text-muted-foreground"><span className="text-primary">{galleryItems[openIndex].group}</span> · {galleryItems[openIndex].alt}</figcaption>
+            </figure>
+          ) : null}
+        </DialogContent>
+      </Dialog>
     </section>
   );
 }
