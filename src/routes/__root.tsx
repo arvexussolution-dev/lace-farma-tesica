@@ -125,6 +125,7 @@ function RootComponent() {
       <Navbar />
       <main id="glavni-sadrzaj" className="pt-22"><Outlet /></main>
       <Footer />
+      <BackToTop />
     </QueryClientProvider>
   );
 }
