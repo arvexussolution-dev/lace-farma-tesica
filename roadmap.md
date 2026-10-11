@@ -25,7 +25,7 @@
 - [x] Dodati /politika-privatnosti sa kompletnim dostavljenim tekstom, povezati saglasnost i footer.
 
 ## Faza 4
-- [ ] Obnoviti desktop kadrove u 1280×720 sa visokim WebP kvalitetom i DPR Canvas prikazom; proveriti loader i sva četiri poglavlja.
+- [x] Obnoviti desktop kadrove u 1280×720 sa WebP kvalitetom 96 i DPR Canvas prikazom; provereni svih 13 slika, loader i četiri poglavlja na DPR 1 i 2, bez grešaka; 24 testa prolaze. Desktop paket ~20,7 MB; veći prenos i memorija ostaju cena izvorne rezolucije.
 - [x] Ukloniti belu podlogu logotipa u navigaciji i prikazati navigaciju na početnoj tek pri skrolovanju; pregledan logo, proveren prikaz nakon skrola i B2B link bez grešaka.
 - [x] Doraditi loader: žuto punjenje jajeta, umeren rast 1–100% i skrivena navigacija; proveren rast procenta, otkrivanje navigacije i prikaz bez grešaka.
 - [x] Pripremiti četiri dostavljena snimka kao optimizovanu desktop i mobilnu Canvas sekvencu.
