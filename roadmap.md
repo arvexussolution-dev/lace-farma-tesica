@@ -18,6 +18,10 @@
 - [ ] Aktivirati i proveriti čuvanje upita kroz UI — blokirano: dostavljena politika je nacrt; vlasnik treba da potvrdi rukovaoca, rokove čuvanja i ostale označene pravne stavke.
 - [ ] Imejl obaveštenja vlasniku — blokirano: nema verifikovanog domena za slanje; zahtevaju plaćeni plan, sopstveni domen i zaseban zahtev za uključivanje.
 - [x] Proveriti sadržaj, korisnički tok i mobilni prikaz.
+
+## Faza 3
+- [x] Razraditi O nama, Proizvodnja, Proizvodi, Distribucija i Galerija od potvrđenog teksta i fotografija.
+- [ ] Tačni tipovi pakovanja na stranici Proizvodi — čeka potvrdu vlasnika.
 - [x] Dodati /politika-privatnosti sa kompletnim dostavljenim tekstom, povezati saglasnost i footer.
 
 ## Provereno
