@@ -1,8 +1,8 @@
 # LAĆE — fazni razvoj
 ## Proizvodi — video i težinske klase
-- [ ] Dodati fullscreen scroll snimak iznad „Kako naručiti“, bez menjanja drugih snimaka.
-- [ ] Prikazati odvojene raspoložive klase S/M/L/XL sa potvrđenim granicama težine.
-- [ ] Proveriti skrol napred/nazad, mobilni prikaz, smanjene animacije i granice klasa.
+- [x] Dodati fullscreen scroll snimak iznad „Kako naručiti“, bez menjanja drugih snimaka.
+- [x] Prikazati odvojene raspoložive klase S/M/L/XL sa potvrđenim granicama težine.
+- [x] Proveriti skrol napred/nazad, mobilni prikaz, smanjene animacije i granice klasa.
 ## Video na stranici O nama i povratak na vrh
 - [x] Prikazivati dugme tek posle približno trećine skrola stranice, uz blag prelaz.
 - [x] Uklopiti dostavljeni snimak hangara i mehanizacije kao zasebnu scroll-driven sekciju na O nama, bez menjanja početne.
