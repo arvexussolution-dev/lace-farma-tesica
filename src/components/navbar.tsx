@@ -13,26 +13,19 @@ import {
 import { BrandLogo } from "@/components/brand-logo";
 import { contact } from "@/lib/lace-content";
 import { navigation } from "@/lib/site";
-import { navbarVisible, updateNavbarScroll } from "@/lib/navbar-scroll";
 
 export function Navbar() {
   const [open, setOpen] = useState(false);
   const pathname = useLocation({ select: (location) => location.pathname });
-  const [scroll, setScroll] = useState({ position: 0, hidden: false });
+  const [position, setPosition] = useState(0);
   const [focused, setFocused] = useState(false);
   useEffect(() => {
-    let state = { position: window.scrollY, anchor: window.scrollY, direction: 0, hidden: false };
-    setScroll({ position: state.position, hidden: false });
-    const update = () => {
-      const next = updateNavbarScroll(state, window.scrollY);
-      if (next.hidden !== state.hidden || next.position > 24 !== state.position > 24)
-        setScroll({ position: next.position, hidden: next.hidden });
-      state = next;
-    };
+    setPosition(window.scrollY);
+    const update = () => setPosition(window.scrollY);
     window.addEventListener("scroll", update, { passive: true });
     return () => window.removeEventListener("scroll", update);
   }, [pathname]);
-  const visible = navbarVisible({ homepage: pathname === "/", ...scroll, menuOpen: open, focused });
+  const visible = navbarVisible({ homepage: pathname === "/", position, menuOpen: open, focused });
   return (
     <header
       className={`site-navbar fixed inset-x-0 top-0 z-40 border-b border-border bg-background/95 backdrop-blur-xl ${visible ? "is-visible" : ""}`}
@@ -77,7 +70,7 @@ export function Navbar() {
               <Phone />
             </a>
           </Button>
-          <Button asChild className="glitch-cta h-11 rounded-lg px-4 text-xs sm:px-5">
+          <Button asChild className="navbar-cta glitch-cta h-11 rounded-full px-5 text-xs sm:px-6">
             <Link to="/kontakt">
               <GlitchText intensity="cta">Kontaktirajte nas</GlitchText> <ArrowUpRight />
             </Link>
