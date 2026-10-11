@@ -180,7 +180,9 @@ export function DistributionScrollFilm() {
         <div className="distribution-film-heading site-container">
           <p className="eyebrow text-primary">ČUVANJE DO ISPORUKE</p>
           <h2 data-motion="heading">Pažljivo čuvanje. Svežina do vas.</h2>
-          <p className="distribution-film-copy">Jaja pažljivo čuvamo na odgovarajućoj temperaturi kako bi do vas stigla sveža.</p>
+          <p className="distribution-film-copy">
+            Jaja pažljivo čuvamo na odgovarajućoj temperaturi kako bi do vas stigla sveža.
+          </p>
         </div>
         <div className="distribution-film-media" data-motion-off>
           {fallback ? (
