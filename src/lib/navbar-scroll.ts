@@ -21,7 +21,13 @@ export function updateNavbarScroll(state: NavbarScrollState, position: number): 
   };
 }
 
-export function navbarVisible({ homepage, position, hidden, menuOpen, focused }: {
+export function navbarVisible({
+  homepage,
+  position,
+  hidden,
+  menuOpen,
+  focused,
+}: {
   homepage: boolean;
   position: number;
   hidden: boolean;

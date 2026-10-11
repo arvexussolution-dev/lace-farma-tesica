@@ -16,12 +16,36 @@ describe("navigation scroll behavior", () => {
     expect(updateNavbarScroll(down, 98).hidden).toBe(true);
   });
   it("keeps an open menu visible", () => {
-    expect(navbarVisible({ homepage: false, position: 400, hidden: true, menuOpen: true, focused: false })).toBe(true);
+    expect(
+      navbarVisible({
+        homepage: false,
+        position: 400,
+        hidden: true,
+        menuOpen: true,
+        focused: false,
+      }),
+    ).toBe(true);
   });
   it("keeps keyboard focus visible", () => {
-    expect(navbarVisible({ homepage: false, position: 400, hidden: true, menuOpen: false, focused: true })).toBe(true);
+    expect(
+      navbarVisible({
+        homepage: false,
+        position: 400,
+        hidden: true,
+        menuOpen: false,
+        focused: true,
+      }),
+    ).toBe(true);
   });
   it("preserves homepage hiding at the beginning", () => {
-    expect(navbarVisible({ homepage: true, position: 0, hidden: false, menuOpen: false, focused: false })).toBe(false);
+    expect(
+      navbarVisible({
+        homepage: true,
+        position: 0,
+        hidden: false,
+        menuOpen: false,
+        focused: false,
+      }),
+    ).toBe(false);
   });
 });

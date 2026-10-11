@@ -4,7 +4,17 @@ export function KeyFacts({ text, phrases }: { text: string; phrases: readonly st
   if (!matches.length) return <>{text}</>;
   const escaped = matches.map((phrase) => phrase.replace(/[.*+?^${}()|[\]\\]/g, "\\$&"));
   const parts = text.split(new RegExp(`(${escaped.join("|")})`, "g"));
-  return <>{parts.map((part, index) => matches.includes(part)
-    ? <strong key={index} className="font-semibold text-primary">{part}</strong>
-    : part)}</>;
+  return (
+    <>
+      {parts.map((part, index) =>
+        matches.includes(part) ? (
+          <strong key={index} className="font-semibold text-primary">
+            {part}
+          </strong>
+        ) : (
+          part
+        ),
+      )}
+    </>
+  );
 }
