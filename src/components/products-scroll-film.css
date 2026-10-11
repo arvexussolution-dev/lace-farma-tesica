@@ -1,0 +1,34 @@
+.products-film { position: relative; height: 420svh; }
+.products-film-stage { position: sticky; top: 0; height: 100svh; min-height: 36rem; overflow: hidden; isolation: isolate; background: var(--background); }
+.products-film-media { position: absolute; inset: 0; }
+.products-film-media img, .products-film-media canvas, .products-film-media video { display: block; width: 100%; height: 100%; object-fit: contain; }
+.products-film-media canvas { position: absolute; inset: 0; opacity: 0; transition: opacity .4s ease; }
+.products-film-media canvas[data-ready="true"] { opacity: 1; }
+.products-film-media::after { content: ''; position: absolute; inset: 0; pointer-events: none; background: linear-gradient(0deg,var(--background),transparent 14%,transparent 86%,var(--background)); }
+.products-film-heading { position: absolute; top: 7rem; left: max(2rem,calc((100vw - 1440px)/2)); z-index: 1; }
+.products-film-heading h2 { font: 600 2rem/1.2 var(--font-display); margin-top: .75rem; color: var(--cream); }
+.products-film-sizes { position: absolute; left: max(2rem,calc((100vw - 1440px)/2)); top: 50%; transform: translateY(-40%); z-index: 1; width: 10rem; }
+.products-film-size { padding-block: .75rem; border-top: 1px solid var(--border); }
+.products-film-size dt { font: 800 2.5rem/1.1 var(--font-display); color: var(--cream); }
+.products-film-size dd { font-size: .8125rem; margin-top: .35rem; color: var(--foreground); }
+.products-film-static { height: auto; }
+.products-film-static .products-film-stage { position: relative; }
+.products-film-static .products-film-media { inset: 8rem 0 0 14rem; }
+@media (max-width: 767px) {
+ .products-film { height: 320svh; }
+ .products-film-stage { min-height: 36rem; }
+ .products-film-heading { top: 7rem; left: 1.25rem; }
+ .products-film-heading h2 { font-size: 1.5rem; }
+ .products-film-media { inset: 10rem 0 12rem; }
+ .products-film-sizes { top: auto; bottom: 3rem; left: 1.25rem; right: 1.25rem; transform: none; width: auto; display: grid; grid-template-columns: repeat(4,minmax(0,1fr)); gap: .65rem; }
+ .products-film-size dt { font-size: 2rem; }
+ .products-film-size dd { font-size: .75rem; line-height: 1.5; }
+ .products-film-static { height: auto; }
+ .products-film-static .products-film-media { inset: 10rem 0 12rem; }
+}
+@media (prefers-reduced-motion: reduce) {
+ .products-film { height: auto; }
+ .products-film-stage { position: relative; }
+ .products-film-media canvas { transition: none; }
+ .products-film-static .products-film-media::after { display: none; }
+}
