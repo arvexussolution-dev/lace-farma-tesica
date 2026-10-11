@@ -128,6 +128,9 @@ export function CinematicScrollStory() {
       const distance = Math.max(section.offsetHeight - window.innerHeight, 1);
       const sectionProgress = Math.min(1, Math.max(0, -rect.top / distance));
       targetFrameRef.current = sectionProgress * (scrollSequence.frameCount - 1);
+      const targetFrame = Math.round(targetFrameRef.current);
+      const targetChapter = chapters.findIndex(({ start, end }) => targetFrame >= start && targetFrame <= end);
+      if (targetChapter >= 0) setActiveChapter(targetChapter);
     };
 
     const handleResize = () => {
@@ -148,8 +151,6 @@ export function CinematicScrollStory() {
           drawFrame(canvasRef.current, sheet, frame, dimensions.width, dimensions.height);
           lastDrawnRef.current = frame;
         }
-        const chapterIndex = chapters.findIndex(({ start, end }) => frame >= start && frame <= end);
-        if (chapterIndex >= 0) setActiveChapter(chapterIndex);
       }
       animationRef.current = window.requestAnimationFrame(render);
     };
