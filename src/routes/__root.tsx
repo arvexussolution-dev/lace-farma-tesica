@@ -1,3 +1,4 @@
+import { MotionSystem } from "@/components/motion/motion-system";
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import {
   Outlet,
@@ -124,6 +125,7 @@ function RootComponent() {
       <a href="#glavni-sadrzaj" className="fixed left-4 top-4 z-60 -translate-y-24 bg-primary px-5 py-3 text-primary-foreground focus:translate-y-0">Pređi na sadržaj</a>
       <Navbar />
       <main id="glavni-sadrzaj" className="pt-22"><Outlet /></main>
+      <MotionSystem />
       <Footer />
       <BackToTop />
     </QueryClientProvider>

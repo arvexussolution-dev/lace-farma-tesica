@@ -322,3 +322,11 @@
 @media (prefers-reduced-motion: reduce) {
   .glitch-cta::before, .glitch-cta svg, .nav-link::after { transition: none !important; }
 }
+
+/* Motion sistem */
+[data-motion-pending] { visibility: hidden; }
+.motion-line { padding-block: .06em; margin-block: -.06em; }
+.tradition-grid { display: grid; gap: 2.5rem; align-items: end; }
+.tradition-number { font-family: var(--font-display); font-weight: 800; font-size: clamp(6rem, 22vw, 15rem); line-height: .85; letter-spacing: -.05em; color: var(--cream); font-variant-numeric: tabular-nums; }
+.tradition-title { max-width: 18ch; }
+@media (min-width: 1024px) { .tradition-grid { grid-template-columns: minmax(0, .9fr) minmax(0, 1.1fr); gap: 4rem; } }
