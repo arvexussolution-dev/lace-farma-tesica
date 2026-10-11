@@ -204,3 +204,27 @@
 @media (max-width: 639px) { .gold-map-stage { max-width: 275px; } }
 @media (prefers-reduced-motion: reduce) { .origin-pulse { animation: none; opacity: .8; } }
 .subpage-veil { background: linear-gradient(90deg, color-mix(in oklab, var(--background) 94%, transparent) 0%, color-mix(in oklab, var(--background) 72%, transparent) 60%, color-mix(in oklab, var(--background) 45%, transparent) 100%); }
+
+/* Cinematic frame sequence on the homepage. */
+.cinematic-story { height: 650svh; }
+.cinematic-stage { height: calc(100svh - 5.5rem); min-height: 34rem; }
+.cinematic-veil { background: linear-gradient(90deg, color-mix(in oklab, var(--background) 74%, transparent), transparent 70%), linear-gradient(0deg, color-mix(in oklab, var(--background) 78%, transparent), transparent 62%); }
+.cinematic-copy { opacity: 0; transform: translateY(24px); pointer-events: none; visibility: hidden; transition: opacity .3s ease, transform .3s ease, visibility 0s linear .3s; }
+.cinematic-copy.is-active { opacity: 1; transform: translateY(0); visibility: visible; transition-delay: 0s; }
+.cinematic-loader { opacity: 1; visibility: visible; transition: opacity 1s ease, visibility 0s linear 1s; }
+.cinematic-loader.is-ready { opacity: 0; visibility: hidden; }
+.loader-egg { width: 76px; height: 98px; border-radius: 50% 50% 46% 46% / 58% 58% 42% 42%; background: var(--cream); box-shadow: inset -12px -8px 24px color-mix(in oklab, var(--primary) 18%, transparent); transform-origin: 50% 100%; animation: egg-sway 1.5s ease-in-out infinite; }
+@keyframes egg-sway { 0%, 100% { transform: rotate(-7deg); } 50% { transform: rotate(7deg); } }
+@media (max-width: 767px) {
+ .cinematic-story { height: 540svh; }
+ .cinematic-stage { min-height: 30rem; }
+ .cinematic-veil { background: linear-gradient(0deg, color-mix(in oklab, var(--background) 82%, transparent), transparent 70%); }
+ .cinematic-copy { bottom: 3.5rem; }
+}
+@media (prefers-reduced-motion: reduce) {
+ .cinematic-story, .cinematic-story-reduced { height: auto; }
+ .cinematic-stage { position: relative; height: calc(100svh - 5.5rem); }
+ .cinematic-copy { display: none; }
+ .cinematic-copy:last-of-type { display: block; opacity: 1; transform: none; }
+ .loader-egg { animation: none; }
+}
