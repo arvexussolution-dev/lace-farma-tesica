@@ -1,4 +1,7 @@
 # LAĆE — fazni razvoj
+## Snimak distribucije
+- [ ] Uklopiti fullscreen scroll snimak hladnjače sa kratkim tekstom o čuvanju i svežini, bez menjanja mape i drugih snimaka.
+- [ ] Proveriti računar, telefon, skrol unazad i smanjene animacije.
 ## Poliranje snimka proizvoda
 - [x] Ukloniti bočne trake, uskladiti narandžasto isticanje klasa sa skrolom i animirati naslov.
 - [x] Proveriti prikaz 1337/390 px, sve klase i povratni skrol, smanjene animacije; 32 testa i lint prolaze, početak nije menjan.
