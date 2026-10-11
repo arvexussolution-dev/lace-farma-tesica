@@ -1,9 +1,9 @@
 # LAĆE — fazni razvoj
 ## Završno poliranje navigacije i informacija
-- [ ] Ukloniti liniju ispod snimka proizvoda i omekšati ivice dugmeta u navigaciji.
-- [ ] Uvesti skrivanje navigacije naniže i vraćanje naviše uz očuvane početne uslove i pristupačnost.
-- [ ] Selektivno istaći potvrđene ključne informacije i uskladiti postojeće animacije bez dupliranja.
-- [ ] Proveriti stranice, skrol, meni, tastaturu, mobilni prikaz i očuvan početak.
+- [x] Ukloniti liniju ispod snimka proizvoda i omekšati ivice dugmeta u navigaciji.
+- [x] Uvesti skrivanje navigacije naniže i vraćanje naviše uz očuvane početne uslove i pristupačnost.
+- [x] Selektivno istaći potvrđene ključne informacije i uskladiti postojeće animacije bez dupliranja.
+- [x] Proveriti stranice, skrol, meni, tastaturu, mobilni prikaz i očuvan početak — 320/390/768/1024/1440 px, 38 testova, lint i automatska provera uspešni; bez runtime grešaka, zaštićeni fajlovi i CSS identični.
 ## Snimak distribucije
 - [x] Uklopiti fullscreen scroll snimak hladnjače sa kratkim tekstom o čuvanju i svežini, bez menjanja mape i drugih snimaka.
 - [x] Proveriti 1337/390/320 px, skrol unazad i smanjene animacije; bez grešaka i prelivanja, 32 testa i lint komponente prolaze.
