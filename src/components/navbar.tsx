@@ -7,20 +7,32 @@ import { Sheet, SheetContent, SheetDescription, SheetTitle, SheetTrigger } from 
 import { BrandLogo } from "@/components/brand-logo";
 import { contact } from "@/lib/lace-content";
 import { navigation } from "@/lib/site";
+import { navbarVisible, updateNavbarScroll } from "@/lib/navbar-scroll";
 
 export function Navbar() {
   const [open, setOpen] = useState(false);
   const pathname = useLocation({ select: (location) => location.pathname });
-  const [scrolled, setScrolled] = useState(false);
+  const [scroll, setScroll] = useState({ position: 0, hidden: false });
+  const [focused, setFocused] = useState(false);
   useEffect(() => {
-    const update = () => setScrolled(window.scrollY > 24);
-    update();
+    let state = { position: window.scrollY, anchor: window.scrollY, direction: 0, hidden: false };
+    setScroll({ position: state.position, hidden: false });
+    const update = () => {
+      const next = updateNavbarScroll(state, window.scrollY);
+      if (next.hidden !== state.hidden || (next.position > 24) !== (state.position > 24))
+        setScroll({ position: next.position, hidden: next.hidden });
+      state = next;
+    };
     window.addEventListener('scroll', update, { passive: true });
     return () => window.removeEventListener('scroll', update);
   }, [pathname]);
-  const visible = pathname !== '/' || scrolled;
+  const visible = navbarVisible({ homepage: pathname === '/', ...scroll, menuOpen: open, focused });
   return (
-    <header className={`site-navbar fixed inset-x-0 top-0 z-40 border-b border-border bg-background/95 backdrop-blur-xl ${visible ? 'is-visible' : ''}`} inert={!visible} aria-hidden={!visible}>
+    <header className={`site-navbar fixed inset-x-0 top-0 z-40 border-b border-border bg-background/95 backdrop-blur-xl ${visible ? 'is-visible' : ''}`} inert={!visible} aria-hidden={!visible}
+      onFocusCapture={() => setFocused(true)}
+      onBlurCapture={(event) => {
+        if (!event.currentTarget.contains(event.relatedTarget)) setFocused(false);
+      }}>
       <div className="site-container grid h-22 grid-cols-[minmax(0,1fr)_auto] items-center gap-4 xl:flex xl:justify-between">
         <Link to="/" aria-label="LAĆE — početna" className="min-w-0 w-fit focus-visible:outline-2 focus-visible:outline-primary">
           <BrandLogo navigation />
@@ -30,7 +42,7 @@ export function Navbar() {
         </nav>
         <div className="flex shrink-0 items-center gap-2 sm:gap-4">
           <Button asChild variant="ghost" size="icon" title="Pozovite: 060 463 1539" className="hidden sm:inline-flex"><a href={contact.tel} aria-label="Pozovite: 060 463 1539"><Phone /></a></Button>
-          <Button asChild className="glitch-cta h-11 rounded-sm px-4 text-xs sm:px-5"><Link to="/kontakt"><GlitchText intensity="cta">Kontaktirajte nas</GlitchText> <ArrowUpRight /></Link></Button>
+          <Button asChild className="glitch-cta h-11 rounded-lg px-4 text-xs sm:px-5"><Link to="/kontakt"><GlitchText intensity="cta">Kontaktirajte nas</GlitchText> <ArrowUpRight /></Link></Button>
           <Sheet open={open} onOpenChange={setOpen}>
             <SheetTrigger asChild><Button variant="ghost" size="icon" className="size-11 xl:hidden" aria-label="Otvori meni"><Menu className="size-5" /></Button></SheetTrigger>
             <SheetContent className="flex w-full flex-col overflow-y-auto bg-secondary px-7 pt-16 sm:max-w-md">
