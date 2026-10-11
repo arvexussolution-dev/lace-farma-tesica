@@ -25,7 +25,7 @@
 - [x] Dodati /politika-privatnosti sa kompletnim dostavljenim tekstom, povezati saglasnost i footer.
 
 ## Faza 4
-- [ ] Olakšati paket na oko 4–5 MB, ograničiti dekodirane ploče u memoriji i produžiti skrol; proveriti četiri poglavlja, loader i mapu.
+- [x] Olakšati paket: desktop 3,29 MB, mobilni 1,79 MB (zajedno 5,08 MB); keš izmeren na najviše tri dekodirane ploče (~50 MB desktop), produžen skrol 1050svh/900svh. Proverena četiri poglavlja na DPR 1/2, loader 100%, skrivena početna navigacija i prelaz na mapu; 26 testova prolazi. Kompromis: manja izvorna oštrina, performanse zavise od uređaja.
 - [x] Obnoviti desktop kadrove u 1280×720 sa WebP kvalitetom 96 i DPR Canvas prikazom; provereni svih 13 slika, loader i četiri poglavlja na DPR 1 i 2, bez grešaka; 24 testa prolaze. Desktop paket ~20,7 MB; veći prenos i memorija ostaju cena izvorne rezolucije.
 - [x] Ukloniti belu podlogu logotipa u navigaciji i prikazati navigaciju na početnoj tek pri skrolovanju; pregledan logo, proveren prikaz nakon skrola i B2B link bez grešaka.
 - [x] Doraditi loader: žuto punjenje jajeta, umeren rast 1–100% i skrivena navigacija; proveren rast procenta, otkrivanje navigacije i prikaz bez grešaka.
