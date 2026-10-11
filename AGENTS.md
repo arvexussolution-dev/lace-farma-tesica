@@ -12,6 +12,8 @@
 ## Project architecture
 - Keep shared site navigation and footer in focused components rendered around the root Outlet; leaf routes own content and metadata so all public pages remain independently addressable.
 - Define navigation destinations once in a browser-safe site module; reuse them in desktop navigation, mobile navigation and footer to prevent divergent links.
+- Keep direction-aware navbar visibility in a tested browser-safe scroll helper, with menu and keyboard-focus overrides; this prevents jitter while preserving the homepage entrance conditions.
+- Render selected factual emphasis semantically before hydration and let parent text reveals animate it; this preserves approved copy without a competing motion system.
 - Use semantic theme tokens in the global stylesheet and existing shadcn controls; this keeps the brand appearance and accessible interaction states consistent.
 - Keep lead intake in a schema-validated public server function with service-only private storage; require the supplied privacy policy before enabling collection to avoid false delivery or consent promises.
 - Keep approved content and media pointers in a browser-safe module and compose the homepage from focused sections; this preserves source fidelity and reuse of the contact form.
