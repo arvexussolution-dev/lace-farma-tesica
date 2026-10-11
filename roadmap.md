@@ -29,7 +29,7 @@
 - [x] Dodati loader sa jajetom, stvarnim progresom i cinematic reveal prelazom.
 - [x] Povezati skrol sa frejmovima i tekstovima koji prate stvarni sadržaj snimaka.
 - [x] Nastaviti početnu direktno na postojeću zlatnu mapu i obezbediti reduced-motion rezervni prikaz.
-- [ ] Proveriti kompletan scroll tok, performanse i prikaz na telefonu i računaru.
+- [x] Proveriti kompletan scroll tok, performanse i prikaz na telefonu i računaru.
 
 ## Provereno
 - Sedam testova za svih sedam javnih stranica uspešno.
