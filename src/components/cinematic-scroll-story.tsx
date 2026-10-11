@@ -13,11 +13,11 @@ const chapters = [
   { start: 160, end: 201, text: 'U Tešici, tradicija i posvećenost od 2004. godine.' },
 ] as const;
 
-type LoadedSheet = HTMLImageElement | null;
+type LoadedSheet = ImageBitmap;
 
 function drawFrame(
   canvas: HTMLCanvasElement,
-  image: HTMLImageElement,
+  image: LoadedSheet,
   frame: number,
   frameWidth: number,
   frameHeight: number,
@@ -25,7 +25,7 @@ function drawFrame(
   const context = canvas.getContext('2d', { alpha: false });
   if (!context) return;
 
-  const dpr = window.devicePixelRatio || 1;
+  const dpr = Math.min(window.devicePixelRatio || 1, 1.5);
   const width = Math.round(canvas.clientWidth * dpr);
   const height = Math.round(canvas.clientHeight * dpr);
   if (canvas.width !== width || canvas.height !== height) {
@@ -44,8 +44,6 @@ function drawFrame(
   const drawWidth = frameWidth * scale;
   const drawHeight = frameHeight * scale;
 
-  context.fillStyle = getComputedStyle(document.documentElement).getPropertyValue('--background').trim();
-  context.fillRect(0, 0, width, height);
   context.drawImage(
     image,
     sourceX,
@@ -62,7 +60,33 @@ function drawFrame(
 export function CinematicScrollStory() {
   const sectionRef = useRef<HTMLElement>(null);
   const canvasRef = useRef<HTMLCanvasElement>(null);
-  const sheetsRef = useRef<LoadedSheet[]>([]);
+  const sheetsRef = useRef(new Map<number, LoadedSheet>());
+  const blobsRef = useRef<(Blob | null)[]>([]);
+  const requestedRef = useRef(new Set<number>());
+  const wantedRef = useRef(new Set<number>());
+  const disposedRef = useRef(false);
+  const dimensionsRef = useRef<{ width: number; height: number }>(scrollSequence.desktopFrame);
+
+  const prepareSheets = (index: number) => {
+    const wanted = new Set([index - 1, index, index + 1].filter(i => i >= 0 && i < blobsRef.current.length));
+    wantedRef.current = wanted;
+    for (const [i, bitmap] of sheetsRef.current) {
+      if (!wanted.has(i)) { bitmap.close(); sheetsRef.current.delete(i); }
+    }
+    for (const i of wanted) {
+      const blob = blobsRef.current[i];
+      if (!blob || sheetsRef.current.has(i) || requestedRef.current.has(i)) continue;
+      requestedRef.current.add(i);
+      void createImageBitmap(blob).then(bitmap => {
+        if (disposedRef.current || !wantedRef.current.has(i)) { bitmap.close(); return; }
+        sheetsRef.current.set(i, bitmap);
+        if (i === 0 && canvasRef.current && lastDrawnRef.current < 0) {
+          const dimensions = dimensionsRef.current;
+          drawFrame(canvasRef.current, bitmap, 0, dimensions.width, dimensions.height);
+        }
+      }).catch(() => {}).finally(() => requestedRef.current.delete(i));
+    }
+  };
   const animationRef = useRef<number>(0);
   const targetFrameRef = useRef(0);
   const currentFrameRef = useRef(0);
@@ -80,6 +104,8 @@ export function CinematicScrollStory() {
     const isMobile = window.matchMedia('(max-width: 767px)').matches;
     const sources = isMobile ? mobileScrollSheets : desktopScrollSheets;
     const dimensions = isMobile ? scrollSequence.mobileFrame : scrollSequence.desktopFrame;
+    dimensionsRef.current = dimensions;
+    disposedRef.current = false;
     let cancelled = false;
     let completed = 0;
     let progressAnimation = 0;
@@ -102,30 +128,29 @@ export function CinematicScrollStory() {
       progressAnimation = window.requestAnimationFrame(advanceProgress);
     };
     progressAnimation = window.requestAnimationFrame(advanceProgress);
-    const loaded: LoadedSheet[] = Array.from({ length: sources.length }, () => null);
-    sheetsRef.current = loaded;
-
-    const markComplete = (index: number, image: HTMLImageElement | null) => {
-      if (cancelled) return;
-      loaded[index] = image;
-      completed += 1;
-      loadedProgressRef.current = Math.max(1, Math.round((completed / sources.length) * 100));
-      if (image && index === 0 && canvasRef.current) {
-        drawFrame(canvasRef.current, image, 0, dimensions.width, dimensions.height);
-      }
-    };
-
+    blobsRef.current = Array.from({ length: sources.length }, () => null);
     sources.forEach((source, index) => {
-      const image = new Image();
-      image.decoding = 'async';
-      image.onload = () => markComplete(index, image);
-      image.onerror = () => markComplete(index, null);
-      image.src = source;
+      void fetch(source).then(response => {
+        if (!response.ok) throw new Error('Frame asset unavailable');
+        return response.blob();
+      }).then(blob => {
+        if (cancelled) return;
+        blobsRef.current[index] = blob;
+        if (index <= 1) prepareSheets(0);
+      }).catch(() => {}).finally(() => {
+        if (cancelled) return;
+        completed += 1;
+        loadedProgressRef.current = Math.max(1, Math.round((completed / sources.length) * 100));
+      });
     });
 
     const fallback = window.setTimeout(() => { loadedProgressRef.current = 100; }, 9000);
     return () => {
       cancelled = true;
+      disposedRef.current = true;
+      for (const bitmap of sheetsRef.current.values()) bitmap.close();
+      sheetsRef.current.clear();
+      blobsRef.current = [];
       window.clearTimeout(fallback);
       window.clearTimeout(revealTimer);
       window.cancelAnimationFrame(progressAnimation);
@@ -141,17 +166,25 @@ export function CinematicScrollStory() {
 
   useEffect(() => {
     if (!ready) return;
-    const isMobile = window.matchMedia('(max-width: 767px)').matches;
-    const dimensions = isMobile ? scrollSequence.mobileFrame : scrollSequence.desktopFrame;
+    const dimensions = dimensionsRef.current;
 
     if (reducedMotion) {
       const finalFrame = scrollSequence.frameCount - 1;
-      const sheet = sheetsRef.current[Math.floor(finalFrame / scrollSequence.framesPerSheet)];
+      const finalIndex = Math.floor(finalFrame / scrollSequence.framesPerSheet);
+      prepareSheets(finalIndex);
+      const sheet = sheetsRef.current.get(finalIndex);
       if (canvasRef.current && sheet) {
         drawFrame(canvasRef.current, sheet, finalFrame, dimensions.width, dimensions.height);
       }
       setActiveChapter(chapters.length - 1);
-      return;
+      const drawPoster = () => {
+        prepareSheets(finalIndex);
+        const poster = sheetsRef.current.get(finalIndex);
+        if (canvasRef.current && poster) drawFrame(canvasRef.current, poster, finalFrame, dimensions.width, dimensions.height);
+      };
+      const posterTimer = window.setInterval(drawPoster, 150);
+      window.addEventListener('resize', drawPoster);
+      return () => { window.clearInterval(posterTimer); window.removeEventListener('resize', drawPoster); };
     }
 
     const updateTarget = () => {
@@ -161,9 +194,6 @@ export function CinematicScrollStory() {
       const distance = Math.max(section.offsetHeight - window.innerHeight, 1);
       const sectionProgress = Math.min(1, Math.max(0, -rect.top / distance));
       targetFrameRef.current = sectionProgress * (scrollSequence.frameCount - 1);
-      const targetFrame = Math.round(targetFrameRef.current);
-      const targetChapter = chapters.findIndex(({ start, end }) => targetFrame >= start && targetFrame <= end);
-      if (targetChapter >= 0) setActiveChapter(targetChapter);
     };
 
     const handleResize = () => {
@@ -171,18 +201,24 @@ export function CinematicScrollStory() {
       updateTarget();
     };
 
-    const render = () => {
-      currentFrameRef.current += (targetFrameRef.current - currentFrameRef.current) * 0.18;
+    let previousRenderTime = performance.now();
+    const render = (now: number) => {
+      const elapsed = Math.min(now - previousRenderTime, 64);
+      previousRenderTime = now;
+      currentFrameRef.current += (targetFrameRef.current - currentFrameRef.current) * (1 - Math.exp(-elapsed / 85));
       const frame = Math.min(
         scrollSequence.frameCount - 1,
         Math.max(0, Math.round(currentFrameRef.current)),
       );
       if (frame !== lastDrawnRef.current) {
         const sheetIndex = Math.floor(frame / scrollSequence.framesPerSheet);
-        const sheet = sheetsRef.current[sheetIndex];
+        prepareSheets(sheetIndex);
+        const sheet = sheetsRef.current.get(sheetIndex);
         if (canvasRef.current && sheet) {
           drawFrame(canvasRef.current, sheet, frame, dimensions.width, dimensions.height);
           lastDrawnRef.current = frame;
+          const chapter = chapters.findIndex(({ start, end }) => frame >= start && frame <= end);
+          if (chapter >= 0) setActiveChapter(chapter);
         }
       }
       animationRef.current = window.requestAnimationFrame(render);
