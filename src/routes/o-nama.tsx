@@ -1,7 +1,7 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { Quote } from "lucide-react";
 import { CtaBand, PageHero, Photo } from "@/components/subpage";
-import { ScrollVideoStory } from "@/components/scroll-video-story";
+import { AboutScrollFilm } from "@/components/about-scroll-film";
 import { contact, photos, testimonials } from "@/lib/lace-content";
 import { pageHead } from "@/lib/site";
 
@@ -35,7 +35,7 @@ function Page() {
       </div>
     </section>
 
-    <ScrollVideoStory />
+    <AboutScrollFilm />
 
     <section className="section-space">
       <div className="site-container grid gap-4 sm:grid-cols-2">
