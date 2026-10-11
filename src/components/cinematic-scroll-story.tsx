@@ -25,13 +25,17 @@ function drawFrame(
   const context = canvas.getContext('2d', { alpha: false });
   if (!context) return;
 
-  const dpr = Math.min(window.devicePixelRatio || 1, 1.5);
+  const dpr = window.devicePixelRatio || 1;
   const width = Math.round(canvas.clientWidth * dpr);
   const height = Math.round(canvas.clientHeight * dpr);
   if (canvas.width !== width || canvas.height !== height) {
     canvas.width = width;
     canvas.height = height;
   }
+
+  // Canvas resizing resets context state; restore high-quality interpolation afterwards.
+  context.imageSmoothingEnabled = true;
+  context.imageSmoothingQuality = 'high';
 
   const localFrame = frame % scrollSequence.framesPerSheet;
   const sourceX = (localFrame % scrollSequence.sheetColumns) * frameWidth;
