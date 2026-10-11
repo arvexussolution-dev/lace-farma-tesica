@@ -12,10 +12,11 @@ type Props = {
   chapterTotal: number;
   reducedMotion: boolean;
   triggerRef: RefObject<HTMLElement | null>;
+  layer: 'fill' | 'outline';
 };
 
 /** Oversized editorial chapter title, animated per character with SplitText. */
-export function GalleryChapterTitle({ text, chapterNumber, chapterTotal, reducedMotion, triggerRef }: Props) {
+export function GalleryChapterTitle({ text, chapterNumber, chapterTotal, reducedMotion, triggerRef, layer }: Props) {
   const rootRef = useRef<HTMLDivElement>(null);
   const [shown, setShown] = useState(text);
   const [shownNumber, setShownNumber] = useState(chapterNumber);
@@ -49,7 +50,7 @@ export function GalleryChapterTitle({ text, chapterNumber, chapterTotal, reduced
       yPercent: 115, opacity: 0, rotationX: mobile ? 0 : -70, transformOrigin: '50% 100%',
       duration: mobile ? 0.6 : 0.9, ease: 'expo.out', stagger: { each: mobile ? 0.06 : 0.028, from: 'start' },
     });
-    if (!mobile) tl.from(splits[1]?.chars ?? [], { letterSpacing: '0.4em', duration: 1, ease: 'power3.out' }, 0);
+    if (!mobile) tl.from(splits[0]?.chars ?? [], { letterSpacing: '0.4em', duration: 1, ease: 'power3.out' }, 0);
     tl.fromTo(root.querySelectorAll('.gct-meta'), { opacity: 0, y: 10 }, { opacity: 1, y: 0, duration: 0.5, ease: 'power2.out' }, 0.15);
     return () => splits.forEach((s) => s.revert());
   }, { scope: rootRef, dependencies: [shown, reducedMotion], revertOnUpdate: true });
@@ -65,13 +66,15 @@ export function GalleryChapterTitle({ text, chapterNumber, chapterTotal, reduced
   }, { dependencies: [reducedMotion] });
 
   return (
-    <div ref={rootRef} className="gallery-chapter" aria-live="polite">
-      <p className="gct-meta gallery-chapter-meta">
-        <span className="text-primary">{String(shownNumber).padStart(2, '0')}</span> / {String(chapterTotal).padStart(2, '0')}
-      </p>
-      <div className="gct-layers" aria-label={shown} role="heading" aria-level={3}>
-        <span key={`f-${shown}`} className="gct-line gallery-chapter-fill" aria-hidden="true">{shown}</span>
-        <span key={`o-${shown}`} className="gct-line gallery-chapter-outline" aria-hidden="true">{shown}</span>
+    <div ref={rootRef} className={`gallery-chapter gallery-chapter--${layer}`} aria-hidden={layer === 'outline' || undefined}>
+      {layer === 'fill' ? (
+        <p className="gct-meta gallery-chapter-meta">
+          Poglavlje <span className="text-primary">{String(shownNumber).padStart(2, '0')}</span> / {String(chapterTotal).padStart(2, '0')}
+        </p>
+      ) : null}
+      <div className="gct-layers">
+        {layer === 'fill' ? <h3 className="sr-only">{shown}</h3> : null}
+        <span key={shown} className="gct-line gallery-chapter-text" aria-hidden="true">{shown}</span>
       </div>
     </div>
   );
