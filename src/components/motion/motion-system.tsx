@@ -1,5 +1,5 @@
-import { useRef } from "react";
-import { useLocation } from "@tanstack/react-router";
+import { useEffect, useState } from "react";
+import { useLocation, useRouter } from "@tanstack/react-router";
 import gsap from "gsap";
 import { SplitText } from "gsap/SplitText";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
@@ -13,7 +13,7 @@ if (typeof window !== "undefined") gsap.registerPlugin(useGSAP, SplitText, Scrol
  * Automatski: h1 → hero, .section-title → heading, .eyebrow → eyebrow, prvi .section-copy u sekciji → text.
  * [data-motion-group] pokreće svoje elemente kao jednu sinhronizovanu sekvencu.
  */
-const EXCLUDE = ".cinematic-story, .coverflow-stage .gallery-chapter, header, footer, [role=dialog], [data-motion-off]";
+const EXCLUDE = ".cinematic-story, .cinematic-story-reduced, .cinematic-stage, .cinematic-loader, .gallery-chapter, header, footer, [role=dialog], [data-motion-off]";
 
 type Variant = "hero" | "heading" | "subheading" | "eyebrow" | "text" | "image" | "counter";
 
@@ -27,12 +27,6 @@ function variantOf(el: HTMLElement): Variant | null {
   return null;
 }
 
-let hydrated = false;
-/** Prvi prolaz čeka da se završi hidratacija (lenje rute), kasnije navigacije kreću odmah. */
-const afterHydration = () => hydrated ? Promise.resolve() : new Promise<void>((r) => {
-  const done = () => setTimeout(() => { hydrated = true; r(); }, 250);
-  if (document.readyState === "complete") done(); else window.addEventListener("load", done, { once: true });
-});
 const fontsReady = () =>
   Promise.race([document.fonts?.ready ?? Promise.resolve(), new Promise((r) => setTimeout(r, 1500))]);
 
@@ -42,16 +36,16 @@ function build(el: HTMLElement, variant: Variant, cleanups: (() => void)[]) {
   const reveal = () => { el.removeAttribute("data-motion-pending"); };
   const splitAnim = (opts: { type: string; mask: "lines" | "chars"; target: "lines" | "chars"; vars: gsap.TweenVars }) =>
     (tl: gsap.core.Timeline, at?: gsap.Position) => {
-      let first = true;
+      let position: number | undefined;
       const split = SplitText.create(el, {
         type: opts.type, mask: opts.mask, autoSplit: true, linesClass: "motion-line", aria: "auto",
         onSplit(self) {
           reveal();
           const targets = opts.target === "lines" ? self.lines : self.chars;
-          if (done || !first) return; // resize posle animacije: bez ponavljanja
-          first = false;
+          if (done) return; // Završeni tekst ostaje miran nakon promene širine.
           const tw = gsap.from(targets, { ...opts.vars, paused: true, onComplete: () => { done = true; } });
-          tl.add(tw.play(), at);
+          tl.add(tw, position ?? at);
+          position ??= tw.startTime();
           return tw;
         },
       });
@@ -82,7 +76,7 @@ function build(el: HTMLElement, variant: Variant, cleanups: (() => void)[]) {
         if (img) {
           tl.fromTo(img, { scale: 1.06 }, { scale: 1, duration: 1.4, ease: "power3.out" }, "<");
           const st = gsap.fromTo(img, { yPercent: -3 }, { yPercent: 3, ease: "none", immediateRender: false, scrollTrigger: { trigger: el, start: "top bottom", end: "bottom top", scrub: 0.5 } });
-          cleanups.push(() => st.scrollTrigger?.kill());
+           cleanups.push(() => { st.scrollTrigger?.kill(); st.revert(); });
         }
       };
     case "counter":
@@ -92,6 +86,7 @@ function build(el: HTMLElement, variant: Variant, cleanups: (() => void)[]) {
         const plus = el.querySelector<HTMLElement>("[data-counter-suffix]");
         if (!num) return;
         const end = Number(num.dataset['counterValue']);
+        cleanups.push(() => { num.textContent = String(end); });
         const state = { v: 0 };
         tl.to(state, { v: end, duration: 1.1, ease: "power2.out", onUpdate: () => { num.textContent = String(Math.round(state.v)); }, onStart: () => { num.textContent = "0"; } }, at);
         if (plus) tl.from(plus, { opacity: 0, x: -10, duration: 0.35, ease: "back.out(2)" }, ">-0.1");
@@ -101,17 +96,33 @@ function build(el: HTMLElement, variant: Variant, cleanups: (() => void)[]) {
 
 export function MotionSystem() {
   const pathname = useLocation({ select: (l) => l.pathname });
-  const scope = useRef<HTMLElement | null>(null);
+  const router = useRouter();
+  const [renderedPath, setRenderedPath] = useState<string | null>(null);
+  const [reducedMotion, setReducedMotion] = useState(false);
+
+  useEffect(() => {
+    return router.subscribe('onRendered', ({ toLocation }) => setRenderedPath(toLocation.pathname));
+  }, [router]);
+
+  useEffect(() => {
+    const media = window.matchMedia("(prefers-reduced-motion: reduce)");
+    const update = () => setReducedMotion(media.matches);
+    update();
+    media.addEventListener("change", update);
+    return () => media.removeEventListener("change", update);
+  }, []);
 
   useGSAP(() => {
-    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    if (renderedPath !== pathname || reducedMotion || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
     const main = document.querySelector<HTMLElement>("main") ?? document.body;
-    scope.current = main;
     const cleanups: (() => void)[] = [];
     let cancelled = false;
 
     let targets: HTMLElement[] = [];
-    afterHydration().then(() => { if (!cancelled) start(); });
+    let frame = 0;
+    let fallback = 0;
+    const context = gsap.context(() => {}, main);
+    const revealAll = () => targets.forEach((el) => el.removeAttribute("data-motion-pending"));
     const start = () => {
     const all = Array.from(main.querySelectorAll<HTMLElement>("h1, .section-title, .eyebrow, .section-copy, [data-motion]"))
       .filter((el) => !el.closest(EXCLUDE));
@@ -126,8 +137,11 @@ export function MotionSystem() {
     });
     targets.forEach((el) => el.setAttribute("data-motion-pending", ""));
 
+    fallback = window.setTimeout(revealAll, 2000);
     fontsReady().then(() => {
       if (cancelled) return;
+      context.add(() => {
+      try {
       const groups = new Map<HTMLElement, HTMLElement[]>();
       const singles: HTMLElement[] = [];
       for (const el of targets) {
@@ -139,10 +153,10 @@ export function MotionSystem() {
         items.forEach((el, i) => {
           const v = variantOf(el);
           const play = v && build(el, v, cleanups);
-          if (play) play(tl, i === 0 ? 0 : "-=0.55");
+          if (play) play(tl, i === 0 ? 0 : Math.max(0, tl.duration() - 0.55));
           else el.removeAttribute("data-motion-pending");
         });
-        if (immediate) tl.play();
+        if (immediate || trigger.getBoundingClientRect().top <= window.innerHeight * 0.85) tl.play();
         else {
           const st = ScrollTrigger.create({ trigger, start: "top 85%", once: true, onEnter: () => tl.play() });
           cleanups.push(() => st.kill());
@@ -152,15 +166,26 @@ export function MotionSystem() {
       groups.forEach((items, g) => run(g, items, false));
       singles.forEach((el) => run(el, [el], el.tagName === "H1"));
       ScrollTrigger.refresh();
+      } finally {
+        window.clearTimeout(fallback);
+        revealAll();
+      }
+      });
     });
     };
 
+    // Sledeći kadar vidi montirani sadržaj nove rute; ne zavisi od sporih slika/load događaja.
+    frame = window.requestAnimationFrame(() => { if (!cancelled) start(); });
+
     return () => {
       cancelled = true;
+      window.cancelAnimationFrame(frame);
+      window.clearTimeout(fallback);
+      context.revert();
       cleanups.forEach((c) => c());
       targets.forEach((el) => el.removeAttribute("data-motion-pending"));
     };
-  }, { dependencies: [pathname], revertOnUpdate: true });
+  }, { dependencies: [pathname, reducedMotion, renderedPath], revertOnUpdate: true });
 
   return null;
 }

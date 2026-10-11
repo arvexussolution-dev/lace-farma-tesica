@@ -90,7 +90,8 @@ export function CoverflowGallery() {
     const track = mobileTrackRef.current;
     const card = track?.children.item(index);
     if (!(card instanceof HTMLElement)) return;
-    card.scrollIntoView({ behavior: reducedMotion ? 'auto' : 'smooth', block: 'nearest', inline: 'center' });
+    if (!track) return;
+    track.scrollTo({ left: card.offsetLeft - track.offsetLeft + card.offsetWidth / 2 - track.clientWidth / 2, behavior: reducedMotion ? 'auto' : 'smooth' });
     updateActive(index);
   }, [reducedMotion, updateActive]);
 
@@ -111,7 +112,7 @@ export function CoverflowGallery() {
     let closestDistance = Number.POSITIVE_INFINITY;
     Array.from(track.children).forEach((child, index) => {
       if (!(child instanceof HTMLElement)) return;
-      const distance = Math.abs(child.offsetLeft + child.offsetWidth / 2 - center);
+        const distance = Math.abs(child.offsetLeft - track.offsetLeft + child.offsetWidth / 2 - center);
       if (distance < closestDistance) {
         closestDistance = distance;
         closestIndex = index;
