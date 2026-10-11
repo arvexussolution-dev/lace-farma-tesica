@@ -14,6 +14,7 @@ import appCss from "../styles.css?url";
 import { reportLovableError } from "../lib/lovable-error-reporting";
 import { Navbar } from "@/components/navbar";
 import { Footer } from "@/components/footer";
+import { BackToTop } from "@/components/back-to-top";
 import { Button } from "@/components/ui/button";
 
 function NotFoundComponent() {
@@ -124,6 +125,7 @@ function RootComponent() {
       <Navbar />
       <main id="glavni-sadrzaj" className="pt-22"><Outlet /></main>
       <Footer />
+      <BackToTop />
     </QueryClientProvider>
   );
 }
