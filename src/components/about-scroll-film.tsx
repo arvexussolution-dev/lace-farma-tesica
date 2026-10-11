@@ -19,12 +19,12 @@ export function AboutScrollFilm() {
   useEffect(() => {
     const section = sectionRef.current;
     const canvas = canvasRef.current;
-    if (!section || !canvas) return;
     const media = window.matchMedia("(prefers-reduced-motion: reduce)");
     const change = () => setFallback(media.matches);
     change();
     media.addEventListener("change", change);
-    if (fallback || media.matches) return () => media.removeEventListener("change", change);
+    if (!section || !canvas || fallback || media.matches)
+      return () => media.removeEventListener("change", change);
     const ctx = canvas.getContext("2d", { alpha: false });
     if (!ctx) {
       setFallback(true);
@@ -75,7 +75,7 @@ export function AboutScrollFilm() {
     };
     function tick(time: number) {
       raf = 0;
-      if (disposed || !active) return;
+      if (disposed || !active || !ctx || !canvas) return;
       const dt = Math.min(64, lastTime ? time - lastTime : 16);
       lastTime = time;
       current += (target - current) * (1 - Math.exp(-dt / 85));
