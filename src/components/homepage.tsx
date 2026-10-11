@@ -2,7 +2,7 @@ import { useState } from 'react';
 import { ArrowUpRight, Quote } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from '@/components/ui/accordion';
-import { photos, testimonials, faqs } from '@/lib/lace-content';
+import { contact, photos, testimonials, faqs } from '@/lib/lace-content';
 import { ContactSection } from './contact-section';
 import { DistributionMap } from './distribution-map';
 import { CinematicScrollStory } from './cinematic-scroll-story';

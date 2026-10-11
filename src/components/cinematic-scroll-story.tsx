@@ -40,7 +40,7 @@ function drawFrame(
   const drawWidth = frameWidth * scale;
   const drawHeight = frameHeight * scale;
 
-  context.fillStyle = '#08130d';
+  context.fillStyle = getComputedStyle(document.documentElement).getPropertyValue('--background').trim();
   context.fillRect(0, 0, width, height);
   context.drawImage(
     image,
@@ -130,6 +130,11 @@ export function CinematicScrollStory() {
       targetFrameRef.current = sectionProgress * (scrollSequence.frameCount - 1);
     };
 
+    const handleResize = () => {
+      lastDrawnRef.current = -1;
+      updateTarget();
+    };
+
     const render = () => {
       currentFrameRef.current += (targetFrameRef.current - currentFrameRef.current) * 0.18;
       const frame = Math.min(
@@ -151,11 +156,11 @@ export function CinematicScrollStory() {
 
     updateTarget();
     window.addEventListener('scroll', updateTarget, { passive: true });
-    window.addEventListener('resize', updateTarget);
+    window.addEventListener('resize', handleResize);
     animationRef.current = window.requestAnimationFrame(render);
     return () => {
       window.removeEventListener('scroll', updateTarget);
-      window.removeEventListener('resize', updateTarget);
+      window.removeEventListener('resize', handleResize);
       window.cancelAnimationFrame(animationRef.current);
     };
   }, [ready, reducedMotion]);
@@ -174,7 +179,7 @@ export function CinematicScrollStory() {
           {chapters.map((chapter, index) => (
             <div
               key={chapter.text}
-              className={`cinematic-copy absolute bottom-20 left-0 right-0 mx-auto w-[min(calc(100%-40px),1440px)] ${activeChapter === index ? 'is-active' : ''}`}
+              className={`cinematic-copy absolute bottom-20 left-0 right-0 ${activeChapter === index ? 'is-active' : ''}`}
               aria-hidden={activeChapter !== index}
             >
               <p className="eyebrow text-primary">LAĆE · TEŠICA</p>

@@ -219,7 +219,7 @@
  .cinematic-story { height: 540svh; }
  .cinematic-stage { min-height: 30rem; }
  .cinematic-veil { background: linear-gradient(0deg, color-mix(in oklab, var(--background) 82%, transparent), transparent 70%); }
- .cinematic-copy { bottom: 3.5rem; width: calc(100% - 40px); }
+ .cinematic-copy { bottom: 3.5rem; }
 }
 @media (prefers-reduced-motion: reduce) {
  .cinematic-story, .cinematic-story-reduced { height: auto; }
