@@ -288,13 +288,16 @@ export function MotionSystem() {
         });
       };
 
-      // Sledeći kadar vidi montirani sadržaj nove rute; ne zavisi od sporih slika/load događaja.
-      frame = window.requestAnimationFrame(() => {
-        if (!cancelled) start();
-      });
+      // Lazy Suspense boundaries can finish hydration after the route acknowledgement.
+      const hydrationDelay = window.setTimeout(() => {
+        frame = window.requestAnimationFrame(() => {
+          if (!cancelled) start();
+        });
+      }, 350);
 
       return () => {
         cancelled = true;
+        window.clearTimeout(hydrationDelay);
         window.cancelAnimationFrame(frame);
         window.clearTimeout(fallback);
         context.revert();
