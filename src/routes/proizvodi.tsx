@@ -11,7 +11,7 @@ export const Route = createFileRoute("/proizvodi")({
 
 const offers = [
   { icon: Package, title: "Veleprodaja", text: "Za poslovne kupce dogovaramo kontinuiranu isporuku prema potrebama i lokaciji, uz količine i dinamiku po dogovoru." },
-  { icon: Store, title: "Maloprodaja", text: "Za manje potrebe javite nam se telefonom ili putem forme — dogovaramo količine, pakovanje i preuzimanje ili isporuku." },
+  { icon: Store, title: "Maloprodaja", text: "Pozovite nas ili pošaljite upit putem forme. Nakon toga dogovaramo količine, pakovanje i dinamiku isporuke." },
   { icon: Snowflake, title: "Čuvanje do isporuke", text: "Nakon pakovanja jaja se čuvaju u hladnjači i pripremaju za otpremu, uz internu proveru pre isporuke." },
 ];
 
