@@ -1,4 +1,7 @@
 # LAĆE — fazni razvoj
+## Poliranje snimka proizvoda
+- [ ] Ukloniti bočne trake, uskladiti narandžasto isticanje klasa sa skrolom i animirati naslov.
+- [ ] Proveriti prikaz, povratni skrol i smanjene animacije bez menjanja početka.
 ## Proizvodi — video i težinske klase
 - [x] Dodati fullscreen scroll snimak iznad „Kako naručiti“, bez menjanja drugih snimaka.
 - [x] Prikazati odvojene raspoložive klase S/M/L/XL sa potvrđenim granicama težine.

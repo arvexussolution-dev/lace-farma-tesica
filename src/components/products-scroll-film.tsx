@@ -3,6 +3,12 @@ import poster from "@/assets/products-sequence/poster.asset.json";
 import video from "@/assets/products-sequence/video.asset.json";
 import "./products-scroll-film.css";
 import { eggSizes } from "@/lib/egg-sizes";
+import gsap from "gsap";
+import { SplitText } from "gsap/SplitText";
+import { ScrollTrigger } from "gsap/ScrollTrigger";
+import { useGSAP } from "@gsap/react";
+
+if (typeof window !== "undefined") gsap.registerPlugin(useGSAP, SplitText, ScrollTrigger);
 
 const sheets = Object.entries(
   import.meta.glob<{ url: string }>("/src/assets/products-sequence/sheet-*.asset.json", {
@@ -17,6 +23,50 @@ export function ProductsScrollFilm() {
   const sectionRef = useRef<HTMLElement>(null);
   const canvasRef = useRef<HTMLCanvasElement>(null);
   const [fallback, setFallback] = useState(false);
+  useGSAP(
+    () => {
+      const section = sectionRef.current;
+      const heading = section?.querySelector<HTMLElement>(".products-film-heading h2");
+      if (!section || !heading) return;
+      let cancelled = false;
+      let split: SplitText | undefined;
+      const context = gsap.context(() => {}, section);
+      const media = gsap.matchMedia();
+      document.fonts.ready.then(() => {
+        if (cancelled) return;
+        context.add(() => {
+          media.add("(prefers-reduced-motion: no-preference)", () => {
+            split = SplitText.create(heading, {
+              type: "lines",
+              mask: "lines",
+              autoSplit: true,
+              aria: "auto",
+              onSplit(self) {
+                return gsap.from(self.lines, {
+                  yPercent: 100,
+                  duration: 0.8,
+                  stagger: 0.12,
+                  ease: "power3.out",
+                  scrollTrigger: {
+                    trigger: section,
+                    start: "top 75%",
+                    once: true,
+                  },
+                });
+              },
+            });
+            return () => split?.revert();
+          });
+        });
+      });
+      return () => {
+        cancelled = true;
+        media.revert();
+        context.revert();
+      };
+    },
+    { scope: sectionRef },
+  );
   useEffect(() => {
     const section = sectionRef.current;
     const canvas = canvasRef.current;
@@ -43,6 +93,8 @@ export function ProductsScrollFilm() {
     const blobs = new Map<number, Blob>();
     const bitmaps = new Map<number, ImageBitmap>();
     const pending = new Set<number>();
+    const sizeElements = Array.from(section.querySelectorAll<HTMLElement>(".products-film-size"));
+    let lastSize = -1;
     const evict = () => {
       const center = Math.floor(Math.round(current) / 8);
       for (const [i, bitmap] of bitmaps) {
@@ -82,6 +134,13 @@ export function ProductsScrollFilm() {
       current += (target - current) * (1 - Math.exp(-dt / 85));
       if (Math.abs(target - current) < 0.025) current = target;
       const frame = Math.max(0, Math.min(192, Math.round(current)));
+      const activeSize = Math.min(3, Math.floor(current / 48));
+      if (activeSize !== lastSize) {
+        sizeElements.forEach((element, index) => {
+          element.dataset["active"] = String(index === activeSize);
+        });
+        lastSize = activeSize;
+      }
       const sheet = Math.floor(frame / 8);
       evict();
       decode(sheet);
@@ -89,7 +148,7 @@ export function ProductsScrollFilm() {
       decode(sheet + 1);
       const bitmap = bitmaps.get(sheet);
       if (bitmap && frame !== lastDrawn) {
-        const scale = Math.min(canvas.width / 960, canvas.height / 540);
+        const scale = Math.max(canvas.width / 960, canvas.height / 540);
         const width = 960 * scale;
         const height = 540 * scale;
         ctx.fillStyle = getComputedStyle(document.body).backgroundColor;
