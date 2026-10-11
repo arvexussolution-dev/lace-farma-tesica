@@ -86,7 +86,7 @@
 .products-film-static .products-film-media {
   inset: 8rem 0 0 14rem;
 }
-@media (max-width: 767px) {
+@media (max-width: 1023px) {
   .products-film {
     height: 320svh;
   }

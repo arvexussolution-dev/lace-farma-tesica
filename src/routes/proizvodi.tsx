@@ -3,6 +3,7 @@ import { Package, Snowflake, Store } from "lucide-react";
 import { CtaBand, PageHero, Photo } from "@/components/subpage";
 import { photos } from "@/lib/lace-content";
 import { pageHead } from "@/lib/site";
+import { ProductsScrollFilm } from "@/components/products-scroll-film";
 
 export const Route = createFileRoute("/proizvodi")({
   head: () => pageHead("Proizvodi", "Sveža konzumna jaja farme Laće za veleprodaju i maloprodaju. Pakovanja i količine prema potrebama kupca."),
@@ -21,6 +22,7 @@ function Page() {
     <section className="section-space"><div className="site-container grid gap-8 md:grid-cols-3">
       {offers.map(({ icon: Icon, title, text }) => <article key={title} className="border-t border-border pt-8"><Icon className="mb-8 size-8 text-primary" strokeWidth={1.3} /><h2 className="font-display text-2xl">{title}</h2><p className="section-copy mt-4 text-sm">{text}</p></article>)}
     </div></section>
+    <ProductsScrollFilm />
     <section className="section-space border-t border-border"><div className="site-container grid items-center gap-10 lg:grid-cols-2">
       <div className="aspect-video min-w-0 overflow-hidden"><Photo src={photos.dispatch.url} alt="Pakovanja svežih jaja spremna za otpremu na farmi Laće" /></div>
       <div><p className="eyebrow text-primary">KAKO NARUČITI</p><h2 className="section-title mt-5">Pozovite nas ili pošaljite upit</h2><p className="section-copy mt-5">Nakon toga dogovaramo količine, pakovanje i dinamiku isporuke. Tačan pregled pakovanja dobijate uz ponudu.</p></div>
