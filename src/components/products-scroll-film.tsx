@@ -92,7 +92,7 @@ export function ProductsScrollFilm() {
         const scale = Math.min(canvas.width / 960, canvas.height / 540);
         const width = 960 * scale;
         const height = 540 * scale;
-        ctx.fillStyle = getComputedStyle(sectionRef.current ?? canvas).backgroundColor;
+        ctx.fillStyle = getComputedStyle(document.body).backgroundColor;
         ctx.fillRect(0, 0, canvas.width, canvas.height);
         ctx.drawImage(
           bitmap,
