@@ -138,6 +138,9 @@
  --hero-shade: linear-gradient(90deg, oklch(0.173635 0.020620 159.6926 / .88), oklch(0.173635 0.020620 159.6926 / .3)), linear-gradient(0deg, oklch(0.173635 0.020620 159.6926 / .6), transparent 60%);
 }
 .hero-shade { background: var(--hero-shade); }
+.navigation-logo { filter: drop-shadow(0 0 .65px var(--cream)); }
+.site-navbar { opacity: 0; visibility: hidden; transform: translateY(-100%); transition: transform .45s ease, opacity .35s ease, visibility 0s linear .45s; }
+.site-navbar.is-visible { opacity: 1; visibility: visible; transform: translateY(0); transition-delay: 0s; }
 .farm-hero { min-height: min(820px, calc(100svh - 220px)); }
 .hero-brand { font-size: 104px; }
 .hero-heading { font-size: 48px; line-height: 1.18; }
