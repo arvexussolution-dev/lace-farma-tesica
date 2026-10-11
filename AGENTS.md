@@ -20,3 +20,4 @@
 - Overlay browser-safe delivery hub interactions on the supplied map bitmap and reuse selected delivery locations in the existing form; this avoids map-service tracking and divergent city flows.
 - Deliver the homepage scroll film as balanced responsive CDN sprite sheets, retaining compressed blobs but decoding only the current sheet and its neighbors as explicitly closed ImageBitmaps; use capped-DPR Canvas interpolation and time-based easing to bound GPU memory and preserve smooth scrubbing.
 - Gate the full-viewport homepage loader on asset preparation and a paced displayed percentage, with bounded failure recovery; this prevents cache-speed flashes while keeping navigation covered until reveal.
+- Keep the farm gallery as a homepage-only scroll-driven Coverflow with an unpinned swipe track on mobile and a static reduced-motion fallback; this preserves the cinematic flow without trapping touch scrolling.

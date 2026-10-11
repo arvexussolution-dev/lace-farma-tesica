@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState } from 'react';
 import { ArrowDown } from 'lucide-react';
+import logo from '@/assets/lace-logo.svg.asset.json';
 import {
   desktopScrollSheets,
   mobileScrollSheets,
@@ -269,7 +270,12 @@ export function CinematicScrollStory() {
       </div>
       <div className={`cinematic-loader fixed inset-0 z-50 grid place-items-center bg-background ${ready ? 'is-ready' : ''}`} role="progressbar" aria-label="Učitavanje priče" aria-valuemin={1} aria-valuemax={100} aria-valuenow={progress}>
         <div className="flex flex-col items-center">
-          <div className="loader-egg" aria-hidden="true"><div className="loader-egg-fill" style={{ transform: `scaleY(${progress / 100})` }} /></div>
+          <div className="loader-logo" aria-hidden="true">
+            <img src={logo.url} alt="" className="loader-logo-base" />
+            <div className="loader-logo-fill" style={{ height: `${progress}%` }}>
+              <img src={logo.url} alt="" />
+            </div>
+          </div>
           <p className="mt-8 text-center font-display text-xl tabular-nums text-foreground">{progress}%</p>
         </div>
       </div>

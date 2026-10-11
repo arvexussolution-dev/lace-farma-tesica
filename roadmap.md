@@ -35,6 +35,12 @@
 - [x] Nastaviti početnu direktno na postojeću zlatnu mapu i obezbediti reduced-motion rezervni prikaz.
 - [x] Proveriti kompletan scroll tok, performanse i prikaz na telefonu i računaru.
 
+## Faza 5
+- [x] Zameniti posebnu stranicu galerije premium Coverflow sekcijom posle mape na početnoj.
+- [x] Ukloniti galeriju iz navigacije i omogućiti mobilni swipe bez zaključavanja vertikalnog skrola.
+- [x] Proveriti desktop skrol, mobilni swipe, reduced-motion i prikaz na 320–1280 px.
+- [x] Promeniti B2B CTA u „Kontaktirajte nas“, očistiti footer logo, zameniti jaje u loaderu logotipom koji se puni bojom i dodati prikaz galerijske fotografije preko celog ekrana.
+
 ## Provereno
 - Sedam testova za svih sedam javnih stranica uspešno.
 - Browser: B2B vodi na Kontakt; mobilni meni radi, izbor zatvara panel, Escape vraća fokus.
