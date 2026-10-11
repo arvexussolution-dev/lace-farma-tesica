@@ -50,7 +50,6 @@ export function GalleryChapterTitle({ text, chapterNumber, chapterTotal, reduced
       yPercent: 115, opacity: 0, rotationX: mobile ? 0 : -70, transformOrigin: '50% 100%',
       duration: mobile ? 0.6 : 0.9, ease: 'expo.out', stagger: { each: mobile ? 0.06 : 0.028, from: 'start' },
     });
-    if (!mobile) tl.from(splits[0]?.chars ?? [], { letterSpacing: '0.4em', duration: 1, ease: 'power3.out' }, 0);
     tl.fromTo(root.querySelectorAll('.gct-meta'), { opacity: 0, y: 10 }, { opacity: 1, y: 0, duration: 0.5, ease: 'power2.out' }, 0.15);
     return () => splits.forEach((s) => s.revert());
   }, { scope: rootRef, dependencies: [shown, reducedMotion], revertOnUpdate: true });
