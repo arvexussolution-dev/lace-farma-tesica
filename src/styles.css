@@ -250,7 +250,7 @@
 .gallery-chapter--outline { z-index: 110; }
 .gallery-chapter-meta { position: absolute; top: .5rem; left: 50%; transform: translateX(-50%); font-size: .7rem; letter-spacing: .3em; text-transform: uppercase; color: var(--muted-foreground); font-variant-numeric: tabular-nums; }
 .gct-layers { width: 100%; text-align: center; perspective: 900px; }
-.gallery-chapter-text { display: block; font-weight: 800; line-height: 1.05; padding-block: .12em; letter-spacing: -.035em; white-space: nowrap; font-size: clamp(3.5rem, 11.5vw, 11.5rem); }
+.gallery-chapter-text { display: block; font-weight: 800; line-height: 1.05; padding-block: .12em; letter-spacing: -.035em; white-space: nowrap; font-size: clamp(3rem, 8vw, 9rem); }
 .gallery-chapter--fill .gallery-chapter-text { color: var(--cream); opacity: .92; }
 .gallery-chapter--outline .gallery-chapter-text { color: transparent; -webkit-text-stroke: 1px color-mix(in oklab, var(--primary) 85%, transparent); }
 .gallery-chapter-text > div { padding-block: .08em; margin-block: -.08em; }
