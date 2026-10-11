@@ -13,6 +13,7 @@ import {
 import { BrandLogo } from "@/components/brand-logo";
 import { contact } from "@/lib/lace-content";
 import { navigation } from "@/lib/site";
+import { navbarVisible } from "@/lib/navbar-scroll";
 
 export function Navbar() {
   const [open, setOpen] = useState(false);
