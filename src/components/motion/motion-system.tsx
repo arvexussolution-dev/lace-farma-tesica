@@ -18,7 +18,7 @@ const EXCLUDE = ".cinematic-story, .coverflow-stage .gallery-chapter, header, fo
 type Variant = "hero" | "heading" | "subheading" | "eyebrow" | "text" | "image" | "counter";
 
 function variantOf(el: HTMLElement): Variant | null {
-  const v = el.dataset.motion as Variant | undefined;
+  const v = el.dataset['motion'] as Variant | undefined;
   if (v) return v;
   if (el.tagName === "H1") return "hero";
   if (el.classList.contains("section-title")) return "heading";
@@ -91,7 +91,7 @@ function build(el: HTMLElement, variant: Variant, cleanups: (() => void)[]) {
         const num = el.querySelector<HTMLElement>("[data-counter-value]");
         const plus = el.querySelector<HTMLElement>("[data-counter-suffix]");
         if (!num) return;
-        const end = Number(num.dataset.counterValue);
+        const end = Number(num.dataset['counterValue']);
         const state = { v: 0 };
         tl.to(state, { v: end, duration: 1.1, ease: "power2.out", onUpdate: () => { num.textContent = String(Math.round(state.v)); }, onStart: () => { num.textContent = "0"; } }, at);
         if (plus) tl.from(plus, { opacity: 0, x: -10, duration: 0.35, ease: "back.out(2)" }, ">-0.1");
@@ -118,7 +118,7 @@ export function MotionSystem() {
     // Samo prvi pasus u sekciji (uvodni), ostali ostaju mirni.
     const seenCopy = new Set<Element>();
     targets = all.filter((el) => {
-      if (el.dataset.motion || !el.classList.contains("section-copy")) return true;
+      if (el.dataset['motion'] || !el.classList.contains("section-copy")) return true;
       const section = el.closest("section");
       if (!section || seenCopy.has(section)) return false;
       seenCopy.add(section);
