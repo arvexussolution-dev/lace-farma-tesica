@@ -25,6 +25,7 @@
 - [x] Dodati /politika-privatnosti sa kompletnim dostavljenim tekstom, povezati saglasnost i footer.
 
 ## Faza 4
+- [ ] Doraditi loader: žuto punjenje jajeta, umeren rast 1–100% i skrivena navigacija; proveriti otvaranje stranice.
 - [x] Pripremiti četiri dostavljena snimka kao optimizovanu desktop i mobilnu Canvas sekvencu.
 - [x] Dodati loader sa jajetom, stvarnim progresom i cinematic reveal prelazom.
 - [x] Povezati skrol sa frejmovima i tekstovima koji prate stvarni sadržaj snimaka.

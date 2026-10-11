@@ -63,7 +63,8 @@ export function CinematicScrollStory() {
   const targetFrameRef = useRef(0);
   const currentFrameRef = useRef(0);
   const lastDrawnRef = useRef(-1);
-  const [progress, setProgress] = useState(0);
+  const loadedProgressRef = useRef(1);
+  const [progress, setProgress] = useState(1);
   const [ready, setReady] = useState(false);
   const [activeChapter, setActiveChapter] = useState(0);
   const [reducedMotion, setReducedMotion] = useState(false);
@@ -77,6 +78,26 @@ export function CinematicScrollStory() {
     const dimensions = isMobile ? scrollSequence.mobileFrame : scrollSequence.desktopFrame;
     let cancelled = false;
     let completed = 0;
+    let progressAnimation = 0;
+    let revealTimer = 0;
+    const startedAt = performance.now();
+    let displayedProgress = 1;
+    let previousTime = startedAt;
+    const advanceProgress = (now: number) => {
+      if (cancelled) return;
+      const elapsed = Math.min(now - previousTime, 100);
+      previousTime = now;
+      const pacedTarget = Math.min(100, 1 + ((now - startedAt) / 3000) * 99);
+      const target = Math.min(loadedProgressRef.current, pacedTarget);
+      displayedProgress = Math.min(target, displayedProgress + elapsed * 0.033);
+      setProgress(Math.floor(displayedProgress));
+      if (displayedProgress >= 100) {
+        revealTimer = window.setTimeout(() => setReady(true), 450);
+        return;
+      }
+      progressAnimation = window.requestAnimationFrame(advanceProgress);
+    };
+    progressAnimation = window.requestAnimationFrame(advanceProgress);
     const loaded: LoadedSheet[] = Array.from({ length: sources.length }, () => null);
     sheetsRef.current = loaded;
 
@@ -84,11 +105,10 @@ export function CinematicScrollStory() {
       if (cancelled) return;
       loaded[index] = image;
       completed += 1;
-      setProgress(Math.round((completed / sources.length) * 100));
+      loadedProgressRef.current = Math.max(1, Math.round((completed / sources.length) * 100));
       if (image && index === 0 && canvasRef.current) {
         drawFrame(canvasRef.current, image, 0, dimensions.width, dimensions.height);
       }
-      if (completed === sources.length) setReady(true);
     };
 
     sources.forEach((source, index) => {
@@ -99,12 +119,21 @@ export function CinematicScrollStory() {
       image.src = source;
     });
 
-    const fallback = window.setTimeout(() => setReady(true), 9000);
+    const fallback = window.setTimeout(() => { loadedProgressRef.current = 100; }, 9000);
     return () => {
       cancelled = true;
       window.clearTimeout(fallback);
+      window.clearTimeout(revealTimer);
+      window.cancelAnimationFrame(progressAnimation);
     };
   }, []);
+
+  useEffect(() => {
+    if (ready) return;
+    const previousOverflow = document.body.style.overflow;
+    document.body.style.overflow = 'hidden';
+    return () => { document.body.style.overflow = previousOverflow; };
+  }, [ready]);
 
   useEffect(() => {
     if (!ready) return;
@@ -197,14 +226,11 @@ export function CinematicScrollStory() {
           ))}
         </div>
 
-        <div className={`cinematic-loader absolute inset-0 z-20 grid place-items-center bg-background ${ready ? 'is-ready' : ''}`} aria-live="polite" aria-label={`Učitavanje priče ${progress}%`}>
-          <div className="flex flex-col items-center">
-            <div className="loader-egg" aria-hidden="true" />
-            <div className="mt-10 w-44">
-              <div className="h-px bg-border"><div className="h-px bg-primary transition-[width] duration-200" style={{ width: `${progress}%` }} /></div>
-              <p className="mt-4 text-center font-display text-sm tabular-nums text-muted-foreground">{progress}%</p>
-            </div>
-          </div>
+      </div>
+      <div className={`cinematic-loader fixed inset-0 z-50 grid place-items-center bg-background ${ready ? 'is-ready' : ''}`} role="progressbar" aria-label="Učitavanje priče" aria-valuemin={1} aria-valuemax={100} aria-valuenow={progress}>
+        <div className="flex flex-col items-center">
+          <div className="loader-egg" aria-hidden="true"><div className="loader-egg-fill" style={{ transform: `scaleY(${progress / 100})` }} /></div>
+          <p className="mt-8 text-center font-display text-xl tabular-nums text-foreground">{progress}%</p>
         </div>
       </div>
     </section>
