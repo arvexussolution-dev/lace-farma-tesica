@@ -240,7 +240,8 @@
 .coverflow-stage { position: sticky; top: 0; height: 100svh; min-height: 40rem; overflow: hidden; display: grid; grid-template-rows: auto auto minmax(0, 1fr) auto; padding-block: 5.5rem 2.25rem; }
 .coverflow-heading { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: end; gap: 1.5rem; position: relative; z-index: 120; }
 .coverflow-count { font-variant-numeric: tabular-nums; }
-.coverflow-title-slot { position: relative; z-index: 120; }
+.coverflow-title-slot { position: relative; z-index: 0; margin-bottom: calc(-1 * clamp(4.5rem, 7vw, 6.75rem)); }
+.coverflow-desktop { z-index: 1; }
 .coverflow-desktop { position: relative; min-height: 0; perspective: 1200px; transform-style: preserve-3d; }
 .coverflow-card { position: absolute; left: 50%; top: 50%; width: min(64vw, 980px); aspect-ratio: 16/9; overflow: hidden; background: var(--secondary); transform-origin: center; will-change: transform, opacity; box-shadow: 0 28px 70px color-mix(in oklab, var(--background) 62%, transparent); }
 .coverflow-card img { width: 100%; height: 100%; object-fit: cover; user-select: none; }
@@ -248,7 +249,7 @@
 .coverflow-mobile-title { display: none; }
 .gallery-chapter { position: relative; display: grid; place-items: center; pointer-events: none; }
 .gct-layers { width: 100%; text-align: center; perspective: 900px; }
-.gallery-chapter-text { display: block; font-weight: 800; line-height: 1.05; padding-block: .12em; letter-spacing: -.035em; white-space: nowrap; font-size: clamp(2.5rem, 5.5vw, 5.75rem); color: var(--cream); }
+.gallery-chapter-text { display: block; font-weight: 800; line-height: 1.05; padding-block: .12em; letter-spacing: -.035em; white-space: nowrap; font-family: var(--font-display); text-transform: uppercase; font-size: clamp(3rem, 6.6vw, 6.25rem); color: var(--cream); }
 .gallery-chapter-text > div { padding-block: .08em; margin-block: -.08em; }
 .coverflow-caption { position: relative; z-index: 120; min-height: 2.25rem; animation: coverflow-caption-in .35s ease both; }
 .coverflow-lightbox { width: 100vw; height: 100svh; max-height: none; border-radius: 0; }
