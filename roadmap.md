@@ -24,6 +24,13 @@
 - [ ] Tačni tipovi pakovanja na stranici Proizvodi — čeka potvrdu vlasnika.
 - [x] Dodati /politika-privatnosti sa kompletnim dostavljenim tekstom, povezati saglasnost i footer.
 
+## Faza 4
+- [x] Pripremiti četiri dostavljena snimka kao optimizovanu desktop i mobilnu Canvas sekvencu.
+- [x] Dodati loader sa jajetom, stvarnim progresom i cinematic reveal prelazom.
+- [x] Povezati skrol sa frejmovima i tekstovima koji prate stvarni sadržaj snimaka.
+- [x] Nastaviti početnu direktno na postojeću zlatnu mapu i obezbediti reduced-motion rezervni prikaz.
+- [ ] Proveriti kompletan scroll tok, performanse i prikaz na telefonu i računaru.
+
 ## Provereno
 - Sedam testova za svih sedam javnih stranica uspešno.
 - Browser: B2B vodi na Kontakt; mobilni meni radi, izbor zatvara panel, Escape vraća fokus.

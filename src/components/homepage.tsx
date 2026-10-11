@@ -1,56 +1,19 @@
-import { useEffect, useRef, useState } from 'react';
-import { ArrowDown, ArrowUpRight, Check, Leaf, Phone, Quote, ShieldCheck, Sun, Truck } from 'lucide-react';
+import { useState } from 'react';
+import { ArrowUpRight, Quote } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from '@/components/ui/accordion';
-import { contact, photos, steps, qualities, testimonials, faqs } from '@/lib/lace-content';
+import { photos, testimonials, faqs } from '@/lib/lace-content';
 import { ContactSection } from './contact-section';
-import { ScrollCounter } from './scroll-counter';
 import { DistributionMap } from './distribution-map';
+import { CinematicScrollStory } from './cinematic-scroll-story';
 
 function FarmPhoto({ src, alt, className = '' }: { src: string; alt: string; className?: string }) {
  return <img src={src} width={1366} height={768} alt={alt} loading="lazy" decoding="async" className={`h-full w-full object-cover ${className}`} />;
 }
-function Production() {
- const root = useRef<HTMLDivElement>(null);
- const [active, setActive] = useState(0);
- useEffect(() => {
-  const elements = root.current?.querySelectorAll('[data-step]'); if (!elements) return;
-  const observer = new IntersectionObserver(entries => { for (const entry of entries) { if (entry.isIntersecting) setActive(Number(entry.target.getAttribute('data-step'))); } }, { rootMargin: '-22% 0px -45% 0px', threshold: 0 });
-  elements.forEach(el => observer.observe(el)); return () => observer.disconnect();
- }, []);
- const step = steps[active] || steps[0];
- return <section id="proces" className="section-space scroll-mt-24" ref={root}>
-  <div className="site-container">
-   <div className="section-heading"><div><p className="eyebrow text-primary">OD PILIĆA DO ISPORUKE</p><h2 className="section-title mt-5">Kako nastaje jaje<br className="hidden sm:block" /> sa naše farme</h2></div><p className="section-copy">Za nas proizvodnja jaja ne počinje pakovanjem. Počinje prijemom jednodnevnih pilića, nastavlja se kroz svakodnevnu negu i ishranu, a završava se tek kada jaja bezbedno stignu do kupca.</p></div>
-   <div className="mt-16 grid items-start gap-10 lg:grid-cols-[1.1fr_1fr] lg:gap-20">
-    <div className="sticky top-32 hidden lg:block"><div className="aspect-[4/3] overflow-hidden"><FarmPhoto src={step?.photo.url || photos.farm.url} alt={step?.alt || 'Farma Laće u Tešici'} /></div><div className="mt-5 flex justify-between text-xs text-muted-foreground"><span>LAĆE · TEŠICA</span><span>0{active+1} / 05</span></div></div>
-    <div>{steps.map((s,i) => <article key={s.title} data-step={i} className={`production-step border-t border-border py-9 lg:py-16 ${active === i ? 'is-active' : ''}`}><div className="flex items-start gap-6"><span className="step-number font-display text-2xl text-primary">0{i+1}</span><div><h3 className="font-display text-2xl font-medium sm:text-3xl">{s.title}</h3><p className="section-copy mt-5">{s.text}</p></div></div><div className="mt-7 aspect-video overflow-hidden lg:hidden"><FarmPhoto src={s.photo.url} alt={s.alt} /></div></article>)}</div>
-   </div>
-   <p className="mt-12 border-t border-border pt-7 text-sm text-muted-foreground">Pet faza, jedan odgovoran tim. Zato u svakom trenutku znamo gde je koja isporuka.</p>
-  </div>
- </section>;
-}
 export function Homepage() {
  const [city,setCity] = useState('');
- const qualityIcons = [ShieldCheck, Leaf, Sun];
  return <>
-  <section className="farm-hero relative isolate flex items-end overflow-hidden">
-   <img src={photos.farm.url} width={1366} height={768} alt="Hala živinarske farme Laće u Tešici kod Aleksinca, spoljni pogled" fetchPriority="high" className="absolute inset-0 -z-20 h-full w-full object-cover" />
-   <div className="hero-shade absolute inset-0 -z-10" />
-   <div className="site-container relative pb-10 pt-16 sm:pb-12">
-    <div className="mb-7 flex items-center gap-3"><span className="h-px w-8 bg-primary" /><p className="eyebrow text-foreground">ŽIVINARSKA FARMA · TEŠICA</p></div>
-    <div className="hero-brand font-display font-extrabold leading-none">LAĆE<span className="text-primary">.</span></div>
-    <h1 className="hero-heading mt-5 max-w-210 font-display font-medium">Sveža jaja iz pažljivo vođene proizvodnje</h1>
-    <p className="mt-6 max-w-135 text-sm leading-7 text-foreground/85 sm:text-base">Porodična živinarska farma iz Tešice kod Aleksinca. Od prijema jednodnevnih pilića do isporuke na vašu adresu — svaki korak vodimo sami.</p>
-    <div className="mt-8 flex flex-col gap-3 sm:flex-row sm:items-center"><Button asChild className="hero-cta h-auto min-h-13 justify-between gap-6 whitespace-normal px-5 py-4"><a href="#upit">Zatražite ponudu za redovnu isporuku<ArrowUpRight className="shrink-0" /></a></Button><Button asChild variant="ghost" className="h-13 justify-start px-2 sm:px-5"><a href={contact.tel}><Phone />Pozovite: {contact.phone}</a></Button></div>
-    <a href="#proces" className="mt-12 flex w-fit items-center gap-3 text-[10px] text-foreground/70"><ArrowDown className="size-4" />Pomerite nadole — od pilića do vašeg magacina</a>
-   </div>
-   <p className="absolute right-10 top-10 hidden text-[10px] text-foreground/80 lg:block">VUKA KARADŽIĆA BB · TEŠICA, SRBIJA</p>
-  </section>
-  <section className="border-b border-border bg-secondary"><div className="site-container grid gap-8 py-9 sm:grid-cols-3 sm:gap-0 sm:py-12"><div className="stat-item"><p className="stat-number font-display font-semibold"><ScrollCounter value={50000} /></p><p className="mt-2 text-xs text-muted-foreground">grla u proizvodnom sistemu</p></div><div className="stat-item"><p className="stat-number font-display font-semibold"><ScrollCounter value={20} /></p><p className="mt-2 text-xs text-muted-foreground">godina porodičnog iskustva</p></div><div className="stat-item"><p className="font-display text-2xl font-medium sm:text-3xl">Novi Sad <span className="text-primary">→</span> Vranje</p><p className="mt-2 text-xs text-muted-foreground">područje isporuke</p></div></div></section>
-  <Production />
-  <section className="section-space border-y border-border bg-secondary"><div className="site-container"><div className="section-heading"><div><p className="eyebrow text-primary">SVAKODNEVNA BRIGA</p><h2 className="section-title mt-5">Zašto se kvalitet vidi<br className="hidden sm:block" /> u sistemu rada</h2></div><p className="section-copy">Dobar proizvod dolazi iz dobrog sistema. Na farmama u Tešici posebnu pažnju posvećujemo higijeni, redovnom održavanju prostora, kvalitetnoj ishrani i svakodnevnoj nezi grla.</p></div><div className="mt-14 grid gap-8 md:grid-cols-3">{qualities.map(([title,text],i) => { const Icon = qualityIcons[i] || Check; return <article className="border-t border-border pt-8" key={title}><Icon className="mb-10 size-8 text-primary" strokeWidth={1.3} /><h3 className="font-display text-xl">{title}</h3><p className="section-copy mt-4 text-sm">{text}</p></article>; })}</div><p className="mt-12 max-w-190 text-sm leading-7 text-muted-foreground">Cilj nam nije samo da jaja proizvedemo, već da ih sačuvamo u uslovima koji čuvaju svežinu do trenutka isporuke.</p></div></section>
-  <section className="section-space"><div className="site-container"><div className="section-heading"><div><p className="eyebrow text-primary">PAKOVANJE I OTPREMA</p><h2 className="section-title mt-5">Od hladnjače<br />do vašeg magacina</h2></div><p className="section-copy">Nakon pakovanja jaja se čuvaju u hladnjači i pripremaju za otpremu. Pre svake isporuke sprovodimo internu proveru spremnosti proizvoda za transport.</p></div><div className="mt-12 grid gap-4 sm:grid-cols-2"><div className="aspect-video"><FarmPhoto src={photos.cold.url} alt="Hladnjača za čuvanje jaja pre isporuke na farmi Laće" /></div><div className="aspect-video"><FarmPhoto src={photos.dispatch.url} alt="Pakovanja svežih jaja spremna za otpremu na farmi Laće" /></div></div><div className="mt-14 grid items-center gap-10 lg:grid-cols-2"><div className="aspect-video"><FarmPhoto src={photos.van.url} alt="Sopstveni vozni park Laće u dvorištu farme u Tešici" /></div><div className="lg:pl-8"><Truck className="mb-6 size-7 text-primary" strokeWidth={1.4} /><h3 className="font-display text-3xl">Sopstvena logistika</h3><p className="section-copy mt-5">Za distribuciju koristimo sopstveni vozni park — kombije i kamione — što nam omogućava bolju organizaciju ruta i veću pouzdanost u dogovorenim rokovima.</p><p className="section-copy mt-4">Za svakodnevni rad farme na raspolaganju su nam i traktori, viljuškari, bager i druga mehanizacija neophodna za stabilan proizvodni proces.</p></div></div><div className="mt-4 grid gap-4 sm:grid-cols-[minmax(0,1.3fr)_minmax(0,1fr)]"><div className="aspect-[2/1] min-w-0 overflow-hidden"><FarmPhoto src={photos.packing.url} alt="Pakerica i transportne linije za jaja na farmi Laće" /></div><div className="aspect-[2/1] min-w-0 overflow-hidden"><FarmPhoto src={photos.forklift.url} alt="Viljuškar ispred hangara farme Laće u Tešici" /></div></div></div></section>
+  <CinematicScrollStory />
   <section className="section-space border-y border-border bg-secondary"><div className="site-container grid items-center gap-10 lg:grid-cols-[1fr_1.2fr]"><div><p className="eyebrow text-primary">NOVI SAD → VRANJE</p><h2 className="section-title mt-5">Isporuka jaja<br />širom Srbije</h2><p className="section-copy mt-6">Iz Tešice, u blizini Aleksinca, organizujemo isporuke na široj teritoriji Srbije — od Novog Sada, preko centralne Srbije, do Vranja i juga zemlje.</p><p className="section-copy mt-5">Za redovne kupce i veće količine dogovaramo dinamiku isporuke prema realnim potrebama i lokaciji.</p><Button asChild variant="outline" className="mt-8 h-auto min-h-12 whitespace-normal text-left"><a href="#upit">Proverite isporuku za vašu lokaciju<ArrowUpRight /></a></Button></div><DistributionMap selected={city} onSelect={setCity} /></div></section>
   <section className="section-space"><div className="site-container"><p className="eyebrow text-primary">PORODIČNA TRADICIJA</p><div className="mt-5 grid gap-10 lg:grid-cols-[1fr_1.1fr]"><h2 className="section-title">Dvadeset godina porodičnog iskustva u živinarstvu</h2><div><p className="section-copy">Živinarska farma Laće nastavlja porodično znanje i iskustvo u uzgoju živine koje traje više od 20 godina.</p><p className="section-copy mt-5">Danas tu tradiciju razvijamo kroz veći kapacitet, pažljivije organizovan proces, novu opremu i odgovoran odnos prema svakom kupcu. Iza proizvodnje stoji tim ljudi koji svakodnevno vodi računa o farmama, kvalitetu, pakovanju i isporuci.</p><p className="section-copy mt-5">Za nas je važno da svaki kupac zna odakle proizvod dolazi i da može da računa na stabilnu saradnju.</p></div></div><div className="mt-12 aspect-video sm:aspect-[2.4/1]"><FarmPhoto src={photos.farm.url} alt="Prilaz živinarskoj farmi Laće u Tešici kod Aleksinca" /></div></div></section>
   <section className="section-space border-t border-border"><div className="site-container"><p className="eyebrow text-primary">REČI NAŠIH KUPACA</p><h2 className="section-title mt-5">Šta kažu naši kupci</h2><div className="mt-12 grid gap-10 md:grid-cols-3">{testimonials.map(([name,text]) => <figure className="flex flex-col border-t border-border pt-7" key={name}><Quote className="mb-7 size-7 text-primary" strokeWidth={1.2} /><blockquote className="font-display text-xl leading-8">„{text}“</blockquote><figcaption className="mt-auto pt-8 text-xs text-muted-foreground">— {name}</figcaption></figure>)}</div></div></section>
