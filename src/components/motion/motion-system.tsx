@@ -27,6 +27,12 @@ function variantOf(el: HTMLElement): Variant | null {
   return null;
 }
 
+let hydrated = false;
+/** Prvi prolaz čeka da se završi hidratacija (lenje rute), kasnije navigacije kreću odmah. */
+const afterHydration = () => hydrated ? Promise.resolve() : new Promise<void>((r) => {
+  const done = () => setTimeout(() => { hydrated = true; r(); }, 250);
+  if (document.readyState === "complete") done(); else window.addEventListener("load", done, { once: true });
+});
 const fontsReady = () =>
   Promise.race([document.fonts?.ready ?? Promise.resolve(), new Promise((r) => setTimeout(r, 1500))]);
 
@@ -104,11 +110,14 @@ export function MotionSystem() {
     const cleanups: (() => void)[] = [];
     let cancelled = false;
 
+    let targets: HTMLElement[] = [];
+    afterHydration().then(() => { if (!cancelled) start(); });
+    const start = () => {
     const all = Array.from(main.querySelectorAll<HTMLElement>("h1, .section-title, .eyebrow, .section-copy, [data-motion]"))
       .filter((el) => !el.closest(EXCLUDE));
     // Samo prvi pasus u sekciji (uvodni), ostali ostaju mirni.
     const seenCopy = new Set<Element>();
-    const targets = all.filter((el) => {
+    targets = all.filter((el) => {
       if (el.dataset.motion || !el.classList.contains("section-copy")) return true;
       const section = el.closest("section");
       if (!section || seenCopy.has(section)) return false;
@@ -144,6 +153,7 @@ export function MotionSystem() {
       singles.forEach((el) => run(el, [el], el.tagName === "H1"));
       ScrollTrigger.refresh();
     });
+    };
 
     return () => {
       cancelled = true;
