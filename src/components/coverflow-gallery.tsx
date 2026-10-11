@@ -5,7 +5,6 @@ import { GalleryChapterTitle } from '@/components/gallery-chapter-title';
 import { Dialog, DialogContent, DialogDescription, DialogTitle } from '@/components/ui/dialog';
 
 const lastIndex = galleryItems.length - 1;
-const chapters = Array.from(new Set(galleryItems.map((item) => item.chapter)));
 
 function clamp(value: number, minimum: number, maximum: number) {
   return Math.min(maximum, Math.max(minimum, value));
@@ -122,8 +121,7 @@ export function CoverflowGallery() {
   };
 
   const activeItem = galleryItems[activeIndex] ?? galleryItems[0];
-  const chapterNumber = chapters.indexOf(activeItem.chapter) + 1;
-  const titleProps = { text: activeItem.chapter, chapterNumber, chapterTotal: chapters.length, reducedMotion, triggerRef: storyRef };
+  const titleProps = { text: activeItem.chapter, reducedMotion, triggerRef: storyRef };
 
   return (
     <section
@@ -145,9 +143,12 @@ export function CoverflowGallery() {
           </p>
         </div>
 
+        <div className="coverflow-title-slot">
+          <GalleryChapterTitle {...titleProps} />
+        </div>
+
         <div className="coverflow-desktop" aria-hidden={reducedMotion}>
-          <GalleryChapterTitle {...titleProps} layer="fill" />
-          <GalleryChapterTitle {...titleProps} layer="outline" />
+
           {galleryItems.map((item, index) => (
             <Button
               key={item.alt}
@@ -173,7 +174,7 @@ export function CoverflowGallery() {
           ))}
         </div>
 
-        <div className="coverflow-mobile-title"><GalleryChapterTitle {...titleProps} layer="fill" /></div>
+        <div className="coverflow-mobile-title"><GalleryChapterTitle {...titleProps} /></div>
         <div
           ref={mobileTrackRef}
           onScroll={handleMobileScroll}
