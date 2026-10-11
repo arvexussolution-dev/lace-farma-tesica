@@ -8,14 +8,14 @@ import silos from '@/assets/silosi-hrane.webp.asset.json';
 import forklift from '@/assets/viljuskar.webp.asset.json';
 export const photos = { farm, sorting, cold, van, dispatch, packing, silos, forklift };
 export const galleryItems = [
- { photo: farm, group: 'Farma', alt: 'Prilaz živinarskoj farmi Laće u Tešici kod Aleksinca' },
- { photo: sorting, group: 'Pogon', alt: 'Automatske linije za sortiranje jaja na farmi Laće' },
- { photo: packing, group: 'Pogon', alt: 'Pakerica i transportne linije za jaja' },
- { photo: cold, group: 'Logistika', alt: 'Hladnjača za čuvanje jaja pre isporuke' },
- { photo: dispatch, group: 'Logistika', alt: 'Pakovanja svežih jaja spremna za otpremu' },
- { photo: silos, group: 'Farma', alt: 'Silosi za hranu pored pogona farme Laće' },
- { photo: van, group: 'Logistika', alt: 'Dvorište farme Laće sa kombijem za isporuku' },
- { photo: forklift, group: 'Farma', alt: 'Viljuškar ispred hangara farme Laće' },
+ { photo: farm, group: 'Farma', chapter: 'NAŠA FARMA', alt: 'Prilaz živinarskoj farmi Laće u Tešici kod Aleksinca' },
+ { photo: silos, group: 'Farma', chapter: 'NAŠA FARMA', alt: 'Silosi za hranu pored pogona farme Laće' },
+ { photo: forklift, group: 'Farma', chapter: 'NAŠA PRIČA', alt: 'Viljuškar ispred hangara farme Laće' },
+ { photo: sorting, group: 'Pogon', chapter: 'NAŠI PROIZVODI', alt: 'Automatske linije za sortiranje jaja na farmi Laće' },
+ { photo: packing, group: 'Pogon', chapter: 'NAŠI PROIZVODI', alt: 'Pakerica i transportne linije za jaja' },
+ { photo: dispatch, group: 'Logistika', chapter: 'NAŠI PROIZVODI', alt: 'Pakovanja svežih jaja spremna za otpremu' },
+ { photo: cold, group: 'Logistika', chapter: 'OD FARME DO VAS', alt: 'Hladnjača za čuvanje jaja pre isporuke' },
+ { photo: van, group: 'Logistika', chapter: 'OD FARME DO VAS', alt: 'Dvorište farme Laće sa kombijem za isporuku' },
 ] as const;
 export const contact = { phone: '060 463 1539', tel: 'tel:+381604631539', email: 'zivinarskafarmalace@gmail.com', address: 'Vuka Karadžića bb, 18212 Tešica, Opština Aleksinac, Nišavski okrug, Srbija' };
 export const steps = [
