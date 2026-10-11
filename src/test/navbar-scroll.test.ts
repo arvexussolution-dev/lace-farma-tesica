@@ -1,51 +1,44 @@
 import { describe, expect, it } from "vitest";
-import { navbarVisible, updateNavbarScroll } from "@/lib/navbar-scroll";
-
-const initial = { position: 0, anchor: 0, direction: 0, hidden: false };
+import { navbarVisible } from "@/lib/navbar-scroll";
 
 describe("navigation scroll behavior", () => {
-  it("hides on deliberate downward scroll", () => {
-    expect(updateNavbarScroll(initial, 100).hidden).toBe(true);
+  it("stays visible while scrolling down", () => {
+    expect(
+      navbarVisible({ homepage: false, position: 400, menuOpen: false, focused: false }),
+    ).toBe(true);
+    expect(
+      navbarVisible({ homepage: true, position: 900, menuOpen: false, focused: false }),
+    ).toBe(true);
   });
-  it("reappears after a short upward scroll", () => {
-    const down = updateNavbarScroll(initial, 100);
-    expect(updateNavbarScroll(down, 86).hidden).toBe(false);
-  });
-  it("does not flicker on tiny direction changes", () => {
-    const down = updateNavbarScroll(initial, 100);
-    expect(updateNavbarScroll(down, 98).hidden).toBe(true);
+  it("stays visible while scrolling back up", () => {
+    expect(
+      navbarVisible({ homepage: false, position: 60, menuOpen: false, focused: false }),
+    ).toBe(true);
+    expect(
+      navbarVisible({ homepage: true, position: 120, menuOpen: false, focused: false }),
+    ).toBe(true);
   });
   it("keeps an open menu visible", () => {
     expect(
-      navbarVisible({
-        homepage: false,
-        position: 400,
-        hidden: true,
-        menuOpen: true,
-        focused: false,
-      }),
+      navbarVisible({ homepage: true, position: 0, menuOpen: true, focused: false }),
     ).toBe(true);
   });
   it("keeps keyboard focus visible", () => {
     expect(
-      navbarVisible({
-        homepage: false,
-        position: 400,
-        hidden: true,
-        menuOpen: false,
-        focused: true,
-      }),
+      navbarVisible({ homepage: true, position: 0, menuOpen: false, focused: true }),
     ).toBe(true);
   });
   it("preserves homepage hiding at the beginning", () => {
     expect(
-      navbarVisible({
-        homepage: true,
-        position: 0,
-        hidden: false,
-        menuOpen: false,
-        focused: false,
-      }),
+      navbarVisible({ homepage: true, position: 0, menuOpen: false, focused: false }),
     ).toBe(false);
+    expect(
+      navbarVisible({ homepage: true, position: 24, menuOpen: false, focused: false }),
+    ).toBe(false);
+  });
+  it("shows the bar past the homepage threshold", () => {
+    expect(
+      navbarVisible({ homepage: true, position: 25, menuOpen: false, focused: false }),
+    ).toBe(true);
   });
 });
