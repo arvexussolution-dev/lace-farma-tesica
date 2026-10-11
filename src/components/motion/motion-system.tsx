@@ -61,7 +61,6 @@ function build(el: HTMLElement, variant: Variant, cleanups: (() => void)[]) {
           if (done) return; // Završeni tekst ostaje miran nakon promene širine.
           const tw = gsap.from(targets, {
             ...opts.vars,
-            paused: true,
             onComplete: () => {
               done = true;
             },
