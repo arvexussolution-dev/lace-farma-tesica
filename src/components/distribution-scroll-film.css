@@ -1,0 +1,102 @@
+.distribution-film {
+  position: relative;
+  height: 320svh;
+}
+.distribution-film-stage {
+  position: sticky;
+  top: 0;
+  height: 100svh;
+  min-height: 32rem;
+  overflow: hidden;
+  isolation: isolate;
+  background: var(--background);
+}
+.distribution-film-media {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+}
+.distribution-film-media img,
+.distribution-film-media canvas,
+.distribution-film-media video {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.distribution-film-media canvas {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  transition: opacity 0.4s ease;
+}
+.distribution-film-media canvas[data-ready="true"] {
+  opacity: 1;
+}
+.distribution-film-media::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: var(--distribution-film-shade);
+}
+.distribution-film-heading {
+  position: absolute;
+  inset-inline: 0;
+  bottom: 5rem;
+}
+.distribution-film-heading h2 {
+  max-width: 48rem;
+  margin-top: 1rem;
+  font: 700 3.5rem/1.12 var(--font-display);
+  color: var(--cream);
+}
+.distribution-film-copy {
+  max-width: 32rem;
+  margin-top: 1.25rem;
+  font-size: 1.0625rem;
+  line-height: 1.7;
+  color: var(--foreground);
+}
+.distribution-film-static {
+  height: auto;
+}
+.distribution-film-static .distribution-film-stage {
+  position: relative;
+}
+.distribution-film-static .distribution-film-media video {
+  object-fit: contain;
+}
+.distribution-film-static .distribution-film-heading {
+  top: 7rem;
+  bottom: auto;
+  pointer-events: none;
+}
+@media (max-width: 767px) {
+  .distribution-film {
+    height: 240svh;
+  }
+  .distribution-film-heading {
+    bottom: 5.5rem;
+  }
+  .distribution-film-heading h2 {
+    font-size: 2.25rem;
+  }
+  .distribution-film-copy {
+    font-size: 0.9375rem;
+  }
+  .distribution-film-static {
+    height: auto;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .distribution-film {
+    height: auto;
+  }
+  .distribution-film-stage {
+    position: relative;
+  }
+  .distribution-film-media canvas {
+    transition: none;
+  }
+}
