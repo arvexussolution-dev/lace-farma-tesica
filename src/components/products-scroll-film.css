@@ -72,7 +72,9 @@
 .products-film-size dt {
   font: 800 2.5rem/1.1 var(--font-display);
   color: var(--cream);
-  transition: color 0.3s ease, text-shadow 0.3s ease;
+  transition:
+    color 0.3s ease,
+    text-shadow 0.3s ease;
 }
 .products-film-size dd {
   font-size: 0.8125rem;
