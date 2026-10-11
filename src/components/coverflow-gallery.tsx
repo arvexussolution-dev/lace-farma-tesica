@@ -1,9 +1,11 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
 import { galleryItems } from '@/lib/lace-content';
 import { Button } from '@/components/ui/button';
+import { GalleryChapterTitle } from '@/components/gallery-chapter-title';
 import { Dialog, DialogContent, DialogDescription, DialogTitle } from '@/components/ui/dialog';
 
 const lastIndex = galleryItems.length - 1;
+const chapters = Array.from(new Set(galleryItems.map((item) => item.chapter)));
 
 function clamp(value: number, minimum: number, maximum: number) {
   return Math.min(maximum, Math.max(minimum, value));
@@ -120,6 +122,8 @@ export function CoverflowGallery() {
   };
 
   const activeItem = galleryItems[activeIndex] ?? galleryItems[0];
+  const chapterNumber = chapters.indexOf(activeItem.chapter) + 1;
+  const titleProps = { text: activeItem.chapter, chapterNumber, chapterTotal: chapters.length, reducedMotion, triggerRef: storyRef };
 
   return (
     <section
@@ -142,6 +146,8 @@ export function CoverflowGallery() {
         </div>
 
         <div className="coverflow-desktop" aria-hidden={reducedMotion}>
+          <GalleryChapterTitle {...titleProps} layer="fill" />
+          <GalleryChapterTitle {...titleProps} layer="outline" />
           {galleryItems.map((item, index) => (
             <Button
               key={item.alt}
@@ -167,6 +173,7 @@ export function CoverflowGallery() {
           ))}
         </div>
 
+        <div className="coverflow-mobile-title"><GalleryChapterTitle {...titleProps} layer="fill" /></div>
         <div
           ref={mobileTrackRef}
           onScroll={handleMobileScroll}
