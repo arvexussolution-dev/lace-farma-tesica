@@ -203,3 +203,4 @@
 @media (min-width: 640px) { .distribution-experience { grid-template-columns: minmax(0,1fr) minmax(155px,.75fr); gap: 20px; } }
 @media (max-width: 639px) { .gold-map-stage { max-width: 275px; } }
 @media (prefers-reduced-motion: reduce) { .origin-pulse { animation: none; opacity: .8; } }
+.subpage-veil { background: linear-gradient(90deg, color-mix(in oklab, var(--background) 94%, transparent) 0%, color-mix(in oklab, var(--background) 72%, transparent) 60%, color-mix(in oklab, var(--background) 45%, transparent) 100%); }
