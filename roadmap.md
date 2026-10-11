@@ -39,6 +39,7 @@
 - [x] Zameniti posebnu stranicu galerije premium Coverflow sekcijom posle mape na početnoj.
 - [x] Ukloniti galeriju iz navigacije i omogućiti mobilni swipe bez zaključavanja vertikalnog skrola.
 - [x] Proveriti desktop skrol, mobilni swipe, reduced-motion i prikaz na 320–1280 px.
+- [ ] Promeniti B2B CTA u „Kontaktirajte nas“, očistiti footer logo, zameniti jaje u loaderu logotipom koji se puni bojom i dodati prikaz galerijske fotografije preko celog ekrana.
 
 ## Provereno
 - Sedam testova za svih sedam javnih stranica uspešno.
