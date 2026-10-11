@@ -116,7 +116,7 @@ export function CoverflowGallery() {
     updateActive(closestIndex);
   };
 
-  const activeItem = galleryItems[activeIndex];
+  const activeItem = galleryItems[activeIndex] ?? galleryItems[0];
 
   return (
     <section
