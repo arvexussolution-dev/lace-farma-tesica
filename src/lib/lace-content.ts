@@ -20,7 +20,7 @@ export const galleryItems = [
 export const contact = { phone: '060 463 1539', tel: 'tel:+381604631539', email: 'zivinarskafarmalace@gmail.com', address: 'Vuka Karadžića bb, 18212 Tešica, Opština Aleksinac, Nišavski okrug, Srbija' };
 export const steps = [
  { title: 'Prijem i uzgoj', text: 'Odvojena farma za prijem i uzgoj jednodnevnih pilića, sa uslovima prilagođenim najosetljivijoj fazi.', photo: farm, alt: 'Hala živinarske farme Laće u Tešici kod Aleksinca, spoljni pogled' },
- { title: 'Nega koka nosilja', text: 'Farma koka nosilja pod svakodnevnom brigom i nadzorom, uz kontrolisanu ishranu i redovno održavanje prostora.', photo: farm, alt: 'Prilaz i objekti farme Laće u Tešici' },
+ { title: 'Nega koka nosilja', text: 'Farma koka nosilja pod svakodnevnom brigom i nadzorom, uz kontrolisanu ishranu i redovno održavanje prostora.', photo: forklift, alt: 'Hangar i objekti farme Laće u Tešici' },
  { title: 'Ishrana i skladištenje', text: 'Hrana se pažljivo bira i čuva u za to namenjenim prostorima, odvojeno od proizvodnih objekata.', photo: silos, alt: 'Silosi za hranu pored pogona farme Laće u Tešici' },
  { title: 'Pakovanje i hladnjača', text: 'Nakon prikupljanja jaja se pakuju i čuvaju u hladnjači do otpreme, uz internu kontrolu spremnosti pre transporta.', photo: sorting, alt: 'Automatske linije za sortiranje i pakovanje jaja na farmi Laće' },
  { title: 'Isporuka', text: 'Sopstveni vozni park, od kombija do kamiona, i rute planirane prema dogovorenoj dinamici isporuke.', photo: van, alt: 'Kombi Laće spreman za otpremu u dvorištu farme u Tešici' },
