@@ -100,9 +100,9 @@ export function MotionSystem() {
   const [renderedPath, setRenderedPath] = useState<string | null>(null);
   const [reducedMotion, setReducedMotion] = useState(false);
 
-  useEffect(() => {
+  useGSAP(() => {
     return router.subscribe('onRendered', ({ toLocation }) => setRenderedPath(toLocation.pathname));
-  }, [router]);
+  }, { dependencies: [router], revertOnUpdate: true });
 
   useEffect(() => {
     const media = window.matchMedia("(prefers-reduced-motion: reduce)");

@@ -1,9 +1,9 @@
 # LAĆE — fazni razvoj
 ## Završni QA — zamrznut početak, bez objavljivanja
-- [ ] Proveriti i minimalno doterati geometriju galerije, četiri poglavlja, svih osam slika i povratni skrol.
-- [ ] Proveriti i popraviti stvarne lifecycle/resize/reduced-motion greške postojećeg sistema animacija.
-- [ ] Proveriti postojeću tradiciju, mapu, CTA, meni, rute i prikaz 320/390/768/1024/1440.
-- [ ] Pokrenuti dostupne provere i potvrditi nepromenjene zaštićene fajlove i CSS početka.
+- [x] Proveriti i minimalno doterati geometriju galerije, četiri poglavlja, svih osam slika i povratni skrol.
+- [x] Proveriti i popraviti stvarne lifecycle/resize/reduced-motion greške postojećeg sistema animacija.
+- [x] Proveriti postojeću tradiciju, mapu, CTA, meni, rute i prikaz 320/390/768/1024/1440.
+- [x] Pokrenuti dostupne provere i potvrditi nepromenjene zaštićene fajlove i CSS početka.
 
 - [x] Postaviti brend tokene i tipografiju.
 - [x] Izraditi fiksnu navigaciju i pristupačan mobilni meni.
