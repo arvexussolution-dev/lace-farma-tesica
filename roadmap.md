@@ -1,4 +1,8 @@
 # LAĆE — fazni razvoj
+## Video na stranici O nama i povratak na vrh
+- [ ] Prikazivati dugme tek posle približno trećine skrola stranice, uz blag prelaz.
+- [ ] Uklopiti dostavljeni snimak hangara i mehanizacije kao zasebnu scroll-driven sekciju na O nama, bez menjanja početne.
+- [ ] Proveriti skrol napred/nazad, telefon, reduced-motion i očuvan početak.
 ## Završni QA — zamrznut početak, bez objavljivanja
 - [x] Proveriti i minimalno doterati geometriju galerije, četiri poglavlja, svih osam slika i povratni skrol.
 - [x] Proveriti i popraviti stvarne lifecycle/resize/reduced-motion greške postojećeg sistema animacija.
