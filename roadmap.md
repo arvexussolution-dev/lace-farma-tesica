@@ -38,7 +38,7 @@
 ## Faza 5
 - [x] Zameniti posebnu stranicu galerije premium Coverflow sekcijom posle mape na početnoj.
 - [x] Ukloniti galeriju iz navigacije i omogućiti mobilni swipe bez zaključavanja vertikalnog skrola.
-- [ ] Proveriti desktop skrol, mobilni swipe, reduced-motion i prikaz na 320–1280 px.
+- [x] Proveriti desktop skrol, mobilni swipe, reduced-motion i prikaz na 320–1280 px.
 
 ## Provereno
 - Sedam testova za svih sedam javnih stranica uspešno.
