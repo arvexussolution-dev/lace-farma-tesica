@@ -4,7 +4,6 @@ export const navigation = [
   { to: "/proizvodnja", label: "Proizvodnja" },
   { to: "/proizvodi", label: "Proizvodi" },
   { to: "/distribucija", label: "Distribucija" },
-  { to: "/galerija", label: "Galerija" },
   { to: "/kontakt", label: "Kontakt" },
 ] as const;
 
