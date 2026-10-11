@@ -6,6 +6,7 @@ import { DistributionMap } from "@/components/distribution-map";
 import { PageHero, Photo } from "@/components/subpage";
 import { photos } from "@/lib/lace-content";
 import { pageHead } from "@/lib/site";
+import { DistributionScrollFilm } from "@/components/distribution-scroll-film";
 
 export const Route = createFileRoute("/distribucija")({
   head: () => pageHead("Distribucija", "Isporuka jaja širom Srbije iz Tešice — od Novog Sada do Vranja, sopstvenim voznim parkom farme Laće."),
@@ -27,6 +28,7 @@ function Page() {
       </div>
       <div className="mt-4 grid gap-4 sm:grid-cols-2"><div className="aspect-video min-w-0 overflow-hidden"><Photo src={photos.dispatch.url} alt="Pakovanja svežih jaja spremna za otpremu" /></div><div className="aspect-video min-w-0 overflow-hidden"><Photo src={photos.forklift.url} alt="Viljuškar ispred hangara farme Laće u Tešici" /></div></div>
     </div></section>
+    <DistributionScrollFilm />
     <ContactSection location={city} />
   </>;
 }
