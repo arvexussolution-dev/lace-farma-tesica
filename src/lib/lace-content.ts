@@ -7,6 +7,16 @@ import packing from '@/assets/pakerica_16x9_jace.webp.asset.json';
 import silos from '@/assets/silosi-hrane.webp.asset.json';
 import forklift from '@/assets/viljuskar.webp.asset.json';
 export const photos = { farm, sorting, cold, van, dispatch, packing, silos, forklift };
+export const galleryItems = [
+ { photo: farm, group: 'Farma', alt: 'Prilaz živinarskoj farmi Laće u Tešici kod Aleksinca' },
+ { photo: sorting, group: 'Pogon', alt: 'Automatske linije za sortiranje jaja na farmi Laće' },
+ { photo: packing, group: 'Pogon', alt: 'Pakerica i transportne linije za jaja' },
+ { photo: cold, group: 'Logistika', alt: 'Hladnjača za čuvanje jaja pre isporuke' },
+ { photo: dispatch, group: 'Logistika', alt: 'Pakovanja svežih jaja spremna za otpremu' },
+ { photo: silos, group: 'Farma', alt: 'Silosi za hranu pored pogona farme Laće' },
+ { photo: van, group: 'Logistika', alt: 'Dvorište farme Laće sa kombijem za isporuku' },
+ { photo: forklift, group: 'Farma', alt: 'Viljuškar ispred hangara farme Laće' },
+] as const;
 export const contact = { phone: '060 463 1539', tel: 'tel:+381604631539', email: 'zivinarskafarmalace@gmail.com', address: 'Vuka Karadžića bb, 18212 Tešica, Opština Aleksinac, Nišavski okrug, Srbija' };
 export const steps = [
  { title: 'Prijem i uzgoj', text: 'Odvojena farma za prijem i uzgoj jednodnevnih pilića, sa uslovima prilagođenim najosetljivijoj fazi.', photo: farm, alt: 'Hala živinarske farme Laće u Tešici kod Aleksinca, spoljni pogled' },
