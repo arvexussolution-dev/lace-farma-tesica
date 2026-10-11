@@ -341,3 +341,37 @@
 @media (min-width: 1024px) { .tradition-grid { grid-template-columns: minmax(0, .9fr) minmax(0, 1.1fr); gap: 4rem; } }
 @media (min-width: 640px) { .tradition-number { font-size: 12rem; } }
 @media (min-width: 1440px) { .tradition-number { font-size: 15rem; } }
+
+/* Proizvodnja — cinematic editorial timeline */
+.pt-timeline { position: relative; display: grid; gap: 5rem; padding-left: 1.75rem; }
+.pt-line { position: absolute; left: 0.35rem; top: 0.5rem; bottom: 0.5rem; width: 1px; background: color-mix(in oklab, var(--primary) 14%, transparent); }
+.pt-line-fill { position: absolute; inset: 0; transform-origin: top; background: linear-gradient(to bottom, color-mix(in oklab, var(--primary) 80%, transparent), color-mix(in oklab, var(--primary) 30%, transparent)); }
+.pt-step { position: relative; display: grid; gap: 1.5rem; }
+.pt-dot { position: absolute; left: calc(-1.75rem + 0.35rem - 4px); top: 0.6rem; width: 9px; height: 9px; border-radius: 999px; background: var(--primary); box-shadow: 0 0 14px color-mix(in oklab, var(--primary) 60%, transparent); }
+.pt-media { position: relative; margin: 0; aspect-ratio: 16 / 10; overflow: hidden; }
+.pt-parallax { position: absolute; inset: -4% 0; }
+.pt-media img { width: 100%; height: 100%; object-fit: cover; filter: brightness(.94) saturate(.95); will-change: transform; }
+.pt-media::after { content: ""; position: absolute; inset: 0; pointer-events: none;
+  background: linear-gradient(to bottom, transparent 65%, var(--background) 100%), linear-gradient(to right, color-mix(in oklab, var(--background) 35%, transparent), transparent 14%, transparent 86%, color-mix(in oklab, var(--background) 35%, transparent)); }
+.pt-copy { position: relative; z-index: 2; }
+@media (min-width: 768px) {
+  .pt-timeline { gap: 8rem; padding-left: 0; }
+  .pt-line { left: 50%; }
+  .pt-dot { left: calc(50% - 4px); }
+  .pt-step { grid-template-columns: repeat(12, minmax(0, 1fr)); align-items: center; gap: 0; }
+  .pt-media { grid-row: 1; grid-column: 1 / span 7; }
+  .pt-copy { grid-row: 1; grid-column: 8 / span 5; padding-left: 2.5rem; }
+  .pt-media::after { background: linear-gradient(to right, transparent 55%, var(--background) 100%), linear-gradient(to bottom, transparent 60%, var(--background) 100%), linear-gradient(to left, transparent 90%, color-mix(in oklab, var(--background) 40%, transparent)); }
+  .pt-reverse .pt-media { grid-column: 6 / span 7; }
+  .pt-reverse .pt-copy { grid-column: 1 / span 5; padding-left: 0; padding-right: 2.5rem; text-align: right; }
+  .pt-reverse .pt-copy .section-copy { margin-left: auto; }
+  .pt-reverse .pt-media::after { background: linear-gradient(to left, transparent 55%, var(--background) 100%), linear-gradient(to bottom, transparent 60%, var(--background) 100%), linear-gradient(to right, transparent 90%, color-mix(in oklab, var(--background) 40%, transparent)); }
+  .pt-layout-a .pt-copy { grid-column: 7 / span 6; margin-top: 6rem; }
+  .pt-layout-b .pt-media { grid-column: 6 / span 7; margin-top: 3rem; }
+  .pt-layout-c .pt-media { grid-column: 2 / span 7; }
+  .pt-layout-c .pt-copy { grid-column: 8 / span 5; margin-top: -5rem; }
+  .pt-layout-d .pt-media { grid-column: 5 / span 7; }
+  .pt-layout-d .pt-copy { margin-top: 5rem; }
+  .pt-layout-e .pt-media { grid-column: 1 / span 7; }
+  .pt-layout-e .pt-copy { grid-column: 7 / span 6; }
+}

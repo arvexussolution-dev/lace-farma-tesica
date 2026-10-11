@@ -1,7 +1,8 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { Leaf, ShieldCheck, Sun } from "lucide-react";
-import { CtaBand, PageHero, Photo } from "@/components/subpage";
-import { photos, qualities, steps } from "@/lib/lace-content";
+import { CtaBand, PageHero } from "@/components/subpage";
+import { photos, qualities } from "@/lib/lace-content";
+import { ProductionTimeline } from "@/components/production-timeline";
 import { KeyFacts } from "@/components/key-facts";
 import { pageHead } from "@/lib/site";
 
@@ -28,37 +29,7 @@ function Page() {
       />
       <section className="section-space">
         <div className="site-container">
-          <ol className="grid gap-16">
-            {steps.map((s, i) => (
-              <li key={s.title} className="grid items-center gap-8 md:grid-cols-2 md:gap-14">
-                <div
-                  className={`aspect-video min-w-0 overflow-hidden ${i % 2 ? "md:order-2" : ""}`}
-                >
-                  <Photo src={s.photo.url} alt={s.alt} />
-                </div>
-                <div>
-                  <p className="font-display text-5xl text-primary">
-                    {String(i + 1).padStart(2, "0")}
-                  </p>
-                  <h2 data-motion="heading" className="mt-4 font-display text-3xl">
-                    {s.title}
-                  </h2>
-                  <p className="section-copy mt-4 max-w-lg">
-                    <KeyFacts
-                      text={s.text}
-                      phrases={[
-                        "prijem i uzgoj jednodnevnih pilića",
-                        "svakodnevnom brigom i nadzorom",
-                        "odvojeno od proizvodnih objekata",
-                        "pakuju i čuvaju u hladnjači",
-                        "Sopstveni vozni park",
-                      ]}
-                    />
-                  </p>
-                </div>
-              </li>
-            ))}
-          </ol>
+          <ProductionTimeline />
           <p className="mt-16 border-t border-border pt-8 font-display text-xl">
             Pet faza, jedan odgovoran tim. Zato u svakom trenutku znamo gde je koja isporuka.
           </p>
