@@ -28,6 +28,7 @@ export type Database = {
           privacy_policy_url: string
           quantity: string
         }
+        ComputedFields: never
         Insert: {
           consent: boolean
           created_at?: string
