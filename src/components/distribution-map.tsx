@@ -1,7 +1,8 @@
+import { localMedia } from "@/lib/local-media";
+const goldMap = localMedia["mapa-srbije.webp"];
 import { useState } from 'react';
 import { ArrowUpRight, MapPin } from 'lucide-react';
 import { Button } from '@/components/ui/button';
-import goldMap from '@/assets/mapa-srbije.webp.asset.json';
 const hubs = [
  { name: 'Novi Sad', x: 232, y: 198 }, { name: 'Beograd', x: 302, y: 326 },
  { name: 'Kragujevac', x: 375, y: 534 }, { name: 'Kruševac', x: 472, y: 667 },

@@ -1,6 +1,7 @@
+import { localMedia } from "@/lib/local-media";
+const logo = localMedia["lace-logo.svg"];
 import { useEffect, useRef, useState } from 'react';
 import { ArrowDown } from 'lucide-react';
-import logo from '@/assets/lace-logo.svg.asset.json';
 import {
   desktopScrollSheets,
   mobileScrollSheets,

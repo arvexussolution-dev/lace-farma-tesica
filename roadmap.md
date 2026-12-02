@@ -1,4 +1,8 @@
 # LAĆE — fazni razvoj
+## Samostalan hosting na Vercel-u
+- [x] Preneti 119 korišćenih originalnih medija u public, proveriti njihove SHA-256 otiske i ukloniti runtime zavisnost od Lovable asset proxy-ja; devet težina fontova takođe se služi lokalno.
+- [x] Pripremiti Vercel Nitro preset, vercel.json i uputstvo za hosting u README-u; stvarni Vercel deployment nije pokrenut niti potvrđen.
+- [x] Proveriti svih 119 lokalnih URL-ova, desktop/mobilne sekvence i povratni skrol na 1440/390 px, sedam stranica, galeriju i sva tri video fallback-a uz blokiran proxy; 42 testa i automatska provera projekta prolaze, bez pageerror grešaka.
 ## Završno poliranje navigacije i informacija
 - [x] Ukloniti liniju ispod snimka proizvoda i omekšati ivice dugmeta u navigaciji.
 - [x] Uvesti skrivanje navigacije naniže i vraćanje naviše uz očuvane početne uslove i pristupačnost.

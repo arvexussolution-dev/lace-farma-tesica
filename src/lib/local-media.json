@@ -1,0 +1,716 @@
+{
+  "1_dolazak-do-farme_16x9.webp": {
+    "url": "/media/923c28de42af-1_dolazak-do-farme_16x9.webp",
+    "size": 223948,
+    "contentType": "image/webp",
+    "sha256": "923c28de42af8633716cbbfdfd226a92a06e40d89dc55bdb6432ca54e5808d63"
+  },
+  "2_jaja-sortiranje_16x9.webp": {
+    "url": "/media/20d91bfd6964-2_jaja-sortiranje_16x9.webp",
+    "size": 205606,
+    "contentType": "image/webp",
+    "sha256": "20d91bfd6964c8e19f133f20fe80fecc4e056060005264bfae960566b07dedb2"
+  },
+  "3_hladnjaca_16x9.webp": {
+    "url": "/media/6ce1d0494b76-3_hladnjaca_16x9.webp",
+    "size": 246694,
+    "contentType": "image/webp",
+    "sha256": "6ce1d0494b76b11d46072d3c4354345e8a2e9ec4a69b8f35edb51cd928f9daa4"
+  },
+  "4_dvoriste-sa-kombijem_16x9.webp": {
+    "url": "/media/fa07d45fb512-4_dvoriste-sa-kombijem_16x9.webp",
+    "size": 133218,
+    "contentType": "image/webp",
+    "sha256": "fa07d45fb5125a594f1d6ce0ff739e9024e065fbb639ab1c088c239a75599ae0"
+  },
+  "about-sequence/poster": {
+    "url": "/media/about-sequence/cb8e6b27fb20-lace-about-poster.webp",
+    "size": 69460,
+    "contentType": "image/webp",
+    "sha256": "cb8e6b27fb2036b11fbc9c1058ab04d5f6493ba97d6f36ba8452d732ed65880c"
+  },
+  "about-sequence/sheet-00.webp": {
+    "url": "/media/about-sequence/a3d74dbe819b-lace-about-sheet-00.webp",
+    "size": 298596,
+    "contentType": "image/webp",
+    "sha256": "a3d74dbe819b6db396ec10e52d8aa547c9160f5ea26ae536b3b3df646d3fe55b"
+  },
+  "about-sequence/sheet-01.webp": {
+    "url": "/media/about-sequence/d8229a80a7c1-lace-about-sheet-01.webp",
+    "size": 287456,
+    "contentType": "image/webp",
+    "sha256": "d8229a80a7c13aac4f2a4a2c719c4810523f104c3fe9d2bdf7642431a3587257"
+  },
+  "about-sequence/sheet-02.webp": {
+    "url": "/media/about-sequence/b68c62abd358-lace-about-sheet-02.webp",
+    "size": 285462,
+    "contentType": "image/webp",
+    "sha256": "b68c62abd3582d87c207e58e2f030349bb236c95a0af911383e8205e04daf235"
+  },
+  "about-sequence/sheet-03.webp": {
+    "url": "/media/about-sequence/b72d15ca81a3-lace-about-sheet-03.webp",
+    "size": 282384,
+    "contentType": "image/webp",
+    "sha256": "b72d15ca81a306bf356b2742533b64c0866d4c66acba3e2c4ddb849cfb7bdb58"
+  },
+  "about-sequence/sheet-04.webp": {
+    "url": "/media/about-sequence/97d7f79851dd-lace-about-sheet-04.webp",
+    "size": 274058,
+    "contentType": "image/webp",
+    "sha256": "97d7f79851dd00ddcaa5997d13cab208510f72f5da5b8198a479e8e71396a344"
+  },
+  "about-sequence/sheet-05.webp": {
+    "url": "/media/about-sequence/5dac3a8f90d5-lace-about-sheet-05.webp",
+    "size": 262318,
+    "contentType": "image/webp",
+    "sha256": "5dac3a8f90d5b8637f483deba92fd8c0b38f2a7fa78673ee73cc755a8379a05e"
+  },
+  "about-sequence/sheet-06.webp": {
+    "url": "/media/about-sequence/e7e89388f273-lace-about-sheet-06.webp",
+    "size": 245016,
+    "contentType": "image/webp",
+    "sha256": "e7e89388f27345c4e1ce5f115bec7cc56697798f190761b8f2d1629843ce2695"
+  },
+  "about-sequence/sheet-07.webp": {
+    "url": "/media/about-sequence/a4df25d227a9-lace-about-sheet-07.webp",
+    "size": 233140,
+    "contentType": "image/webp",
+    "sha256": "a4df25d227a9b11f874ec5cb2db1e1240c3151e2a8acd7f50412ee80787d1e3d"
+  },
+  "about-sequence/sheet-08.webp": {
+    "url": "/media/about-sequence/c534419c9ee8-lace-about-sheet-08.webp",
+    "size": 225304,
+    "contentType": "image/webp",
+    "sha256": "c534419c9ee832f74c75c5f044aba8454ccef0fc5b6c3e678256750be1cfc64d"
+  },
+  "about-sequence/sheet-09.webp": {
+    "url": "/media/about-sequence/3ba5ed2d005f-lace-about-sheet-09.webp",
+    "size": 212774,
+    "contentType": "image/webp",
+    "sha256": "3ba5ed2d005f38df6f7e053929fb5bb62e34ad8d83ea3440761cefde28353eb2"
+  },
+  "about-sequence/sheet-10.webp": {
+    "url": "/media/about-sequence/a9578f0529ed-lace-about-sheet-10.webp",
+    "size": 189368,
+    "contentType": "image/webp",
+    "sha256": "a9578f0529ed8b5f956d63f90dde7c93520a73ef0760f8e10199da71d6f0bf29"
+  },
+  "about-sequence/sheet-11.webp": {
+    "url": "/media/about-sequence/dfe0ae2bd44c-lace-about-sheet-11.webp",
+    "size": 176790,
+    "contentType": "image/webp",
+    "sha256": "dfe0ae2bd44c7a6e7bdde237ed7e9439b38aa3b28b423b7f403584cbeaa4b654"
+  },
+  "about-sequence/sheet-12.webp": {
+    "url": "/media/about-sequence/4d17b3da725e-lace-about-sheet-12.webp",
+    "size": 26908,
+    "contentType": "image/webp",
+    "sha256": "4d17b3da725e027c2acc7225753e22940c2232b527123ed3a511e1354af1262a"
+  },
+  "about-sequence/video": {
+    "url": "/media/about-sequence/c4598b451e61-lace-o-nama.mp4",
+    "size": 3074519,
+    "contentType": "video/mp4",
+    "sha256": "c4598b451e6134e82fd8e85b76907a0ef8d4b72b4376cf7d2b84b379c3c9a945"
+  },
+  "distribution-sequence/poster": {
+    "url": "/media/distribution-sequence/0fb1b9f66e2d-distribution-poster.webp",
+    "size": 68214,
+    "contentType": "image/webp",
+    "sha256": "0fb1b9f66e2df26bde2dda32b4455701c935ad390958ba86c545adeeb32fb0fa"
+  },
+  "distribution-sequence/sheet-00": {
+    "url": "/media/distribution-sequence/d5e1660f07c0-distribution-sheet-00.webp",
+    "size": 313488,
+    "contentType": "image/webp",
+    "sha256": "d5e1660f07c0e27b5145fdce4ce939978c0ddda74f9570577da197c7cb8bea78"
+  },
+  "distribution-sequence/sheet-01": {
+    "url": "/media/distribution-sequence/012d92f19fd3-distribution-sheet-01.webp",
+    "size": 312168,
+    "contentType": "image/webp",
+    "sha256": "012d92f19fd3f45ce1b10ca15825455be8921b93d4b153d3ea5f0a8836b73784"
+  },
+  "distribution-sequence/sheet-02": {
+    "url": "/media/distribution-sequence/981ecdd59907-distribution-sheet-02.webp",
+    "size": 312520,
+    "contentType": "image/webp",
+    "sha256": "981ecdd59907a2081a93233cde085835f82bedbc28eeace22d0a4f91238456ce"
+  },
+  "distribution-sequence/sheet-03": {
+    "url": "/media/distribution-sequence/ccc5cf29cd44-distribution-sheet-03.webp",
+    "size": 313756,
+    "contentType": "image/webp",
+    "sha256": "ccc5cf29cd449a7c4e2a5b8d71ba166853bb79b39de10f3af1537163ba6b69d1"
+  },
+  "distribution-sequence/sheet-04": {
+    "url": "/media/distribution-sequence/efa002b0b7e4-distribution-sheet-04.webp",
+    "size": 317218,
+    "contentType": "image/webp",
+    "sha256": "efa002b0b7e47037136305251f6042d4037b9618845566f3749bd1d26f037aed"
+  },
+  "distribution-sequence/sheet-05": {
+    "url": "/media/distribution-sequence/99f122da7fe3-distribution-sheet-05.webp",
+    "size": 316644,
+    "contentType": "image/webp",
+    "sha256": "99f122da7fe3aaa4f0a0dbeed375abc8c6530467d01e7b7418f6507b64aaab44"
+  },
+  "distribution-sequence/sheet-06": {
+    "url": "/media/distribution-sequence/657b650025cc-distribution-sheet-06.webp",
+    "size": 319742,
+    "contentType": "image/webp",
+    "sha256": "657b650025cc6a5f59a173b169b792216e360f226f7aac7c421a087718d7e41d"
+  },
+  "distribution-sequence/sheet-07": {
+    "url": "/media/distribution-sequence/ff682859a7ab-distribution-sheet-07.webp",
+    "size": 323244,
+    "contentType": "image/webp",
+    "sha256": "ff682859a7aba19728c2cf86d5bed13cf89bc8ee7a0c1ab2989312acaece010f"
+  },
+  "distribution-sequence/sheet-08": {
+    "url": "/media/distribution-sequence/3515098cfcc8-distribution-sheet-08.webp",
+    "size": 325506,
+    "contentType": "image/webp",
+    "sha256": "3515098cfcc8c0fc9e6a0b186bab9d61eab48c8ad7ee7da63e46816073be136d"
+  },
+  "distribution-sequence/sheet-09": {
+    "url": "/media/distribution-sequence/55307c433158-distribution-sheet-09.webp",
+    "size": 329836,
+    "contentType": "image/webp",
+    "sha256": "55307c4331588a01ce275052f5aabf8d1e5cfd01f3e39f47c76990a512b5281a"
+  },
+  "distribution-sequence/sheet-10": {
+    "url": "/media/distribution-sequence/60c9a355addf-distribution-sheet-10.webp",
+    "size": 336460,
+    "contentType": "image/webp",
+    "sha256": "60c9a355addfd679faef0274baa5bf3f93822dff636ce490c7b3c462439a2c1b"
+  },
+  "distribution-sequence/sheet-11": {
+    "url": "/media/distribution-sequence/015c902bf286-distribution-sheet-11.webp",
+    "size": 334972,
+    "contentType": "image/webp",
+    "sha256": "015c902bf286a3ea978290b9989019824637f76a59be3527f3341ba273add7ac"
+  },
+  "distribution-sequence/sheet-12": {
+    "url": "/media/distribution-sequence/3a9f7f92cda9-distribution-sheet-12.webp",
+    "size": 46912,
+    "contentType": "image/webp",
+    "sha256": "3a9f7f92cda98b7ac64a51262992b184da27db7c8f31a65f7de6ba04ca4957da"
+  },
+  "distribution-sequence/video": {
+    "url": "/media/distribution-sequence/1e3949dd2bb0-distribucija.mp4",
+    "size": 2913229,
+    "contentType": "video/mp4",
+    "sha256": "1e3949dd2bb0f9b2d2415ae962369c781e6ae31469330518a084cd12c4f45027"
+  },
+  "lace-logo.svg": {
+    "url": "/media/0d618292d437-lace-logo.svg",
+    "size": 33682,
+    "contentType": "image/svg+xml",
+    "sha256": "0d618292d4373a12d742be83f58528c5fbf71b69c1854fdef99ece5ecc077ed8"
+  },
+  "mapa-srbije.webp": {
+    "url": "/media/fbee1808d1db-mapa-srbije.webp",
+    "size": 137874,
+    "contentType": "image/webp",
+    "sha256": "fbee1808d1dbf501bf94932584f0ae9e8f89312cf421b711ed9a8c8809e6add3"
+  },
+  "otprema-hladnjaca.webp": {
+    "url": "/media/e710c8908c5b-otprema-hladnjaca.webp",
+    "size": 278212,
+    "contentType": "image/webp",
+    "sha256": "e710c8908c5b33db3301f2328ac356c4e31a68c754e9f3eaf1d5f70989baeeed"
+  },
+  "pakerica_16x9_jace.webp": {
+    "url": "/media/7afa4f5ca9e9-pakerica_16x9_jace.webp",
+    "size": 348206,
+    "contentType": "image/webp",
+    "sha256": "7afa4f5ca9e9ef1d770f7c22d3d182a1948fac0f6499ae32278baeac5d8f2988"
+  },
+  "products-sequence/poster": {
+    "url": "/media/products-sequence/078f2457facf-lace-proizvodi-poster.webp",
+    "size": 53510,
+    "contentType": "image/webp",
+    "sha256": "078f2457facf14a241cc9b7a9bc49ad36c174e78c864995cf87433459df091df"
+  },
+  "products-sequence/sheet-00.webp": {
+    "url": "/media/products-sequence/d7f0205eab34-lace-products-sheet-00.webp",
+    "size": 220458,
+    "contentType": "image/webp",
+    "sha256": "d7f0205eab3413b1098bae36508e3817cf1a5df3994eb1ce139c16540c9733f6"
+  },
+  "products-sequence/sheet-01.webp": {
+    "url": "/media/products-sequence/9d0eb5e8ab34-lace-products-sheet-01.webp",
+    "size": 213368,
+    "contentType": "image/webp",
+    "sha256": "9d0eb5e8ab34e8d836b847fb16d93be305eeabbdf83c2cf41750979da97c7eba"
+  },
+  "products-sequence/sheet-02.webp": {
+    "url": "/media/products-sequence/62c517a0be54-lace-products-sheet-02.webp",
+    "size": 210642,
+    "contentType": "image/webp",
+    "sha256": "62c517a0be54f79b9f2942c07fae0d070f4dedbee40a4094abbde9e91b7258d4"
+  },
+  "products-sequence/sheet-03.webp": {
+    "url": "/media/products-sequence/659e434cfae2-lace-products-sheet-03.webp",
+    "size": 207306,
+    "contentType": "image/webp",
+    "sha256": "659e434cfae20a5ac94883d3e0a40a787eefd1a4a309fda6ebe7390dd04e29fb"
+  },
+  "products-sequence/sheet-04.webp": {
+    "url": "/media/products-sequence/f99019495e3a-lace-products-sheet-04.webp",
+    "size": 209976,
+    "contentType": "image/webp",
+    "sha256": "f99019495e3a1d5d123736ec4f7105b50bcad23d48ba1879f9673b1c79807f1a"
+  },
+  "products-sequence/sheet-05.webp": {
+    "url": "/media/products-sequence/5960bc3d1879-lace-products-sheet-05.webp",
+    "size": 212080,
+    "contentType": "image/webp",
+    "sha256": "5960bc3d187902c680c6c90e5aa7535e759d24ff0a50312452f37c0e75978d63"
+  },
+  "products-sequence/sheet-06.webp": {
+    "url": "/media/products-sequence/a6ecc8323fab-lace-products-sheet-06.webp",
+    "size": 212524,
+    "contentType": "image/webp",
+    "sha256": "a6ecc8323fabd877266db0224bbb52f217a3cc5122911d7dd8c4d4d0ad06fac6"
+  },
+  "products-sequence/sheet-07.webp": {
+    "url": "/media/products-sequence/e8c5ccc733a8-lace-products-sheet-07.webp",
+    "size": 216590,
+    "contentType": "image/webp",
+    "sha256": "e8c5ccc733a880946abacc143fc4003f73f6dc67b5a628211bc5cbb5fa344b80"
+  },
+  "products-sequence/sheet-08.webp": {
+    "url": "/media/products-sequence/474ab67ad30d-lace-products-sheet-08.webp",
+    "size": 217230,
+    "contentType": "image/webp",
+    "sha256": "474ab67ad30d02b2db48aa4742ebaed4aec84e11f386120949c9f69486dc228c"
+  },
+  "products-sequence/sheet-09.webp": {
+    "url": "/media/products-sequence/ec4db32c8cbd-lace-products-sheet-09.webp",
+    "size": 220490,
+    "contentType": "image/webp",
+    "sha256": "ec4db32c8cbd4f18bfc274c9973c78d0106b1042761241f24adf34c527aaa17c"
+  },
+  "products-sequence/sheet-10.webp": {
+    "url": "/media/products-sequence/6317591d6222-lace-products-sheet-10.webp",
+    "size": 220718,
+    "contentType": "image/webp",
+    "sha256": "6317591d622212b12ea0f6b95177adfcb75f5ef04570bace06425e3a91eec38b"
+  },
+  "products-sequence/sheet-11.webp": {
+    "url": "/media/products-sequence/d883339c349f-lace-products-sheet-11.webp",
+    "size": 219868,
+    "contentType": "image/webp",
+    "sha256": "d883339c349f3942bc25e8ab4d7f0f43d9c1cef70d574c750275291efb0d67f1"
+  },
+  "products-sequence/sheet-12.webp": {
+    "url": "/media/products-sequence/ca3a497a5a68-lace-products-sheet-12.webp",
+    "size": 219188,
+    "contentType": "image/webp",
+    "sha256": "ca3a497a5a68f958a0c22e3dae5f58fd939b6a4d7b53cd8e1f27fc2506823dac"
+  },
+  "products-sequence/sheet-13.webp": {
+    "url": "/media/products-sequence/9bd5939e695a-lace-products-sheet-13.webp",
+    "size": 219516,
+    "contentType": "image/webp",
+    "sha256": "9bd5939e695a1cf226b9b6a13b34dca9c5a29253997e0229915d86486993f4a6"
+  },
+  "products-sequence/sheet-14.webp": {
+    "url": "/media/products-sequence/1c476c528a15-lace-products-sheet-14.webp",
+    "size": 217000,
+    "contentType": "image/webp",
+    "sha256": "1c476c528a15a0cfcee9683aa910fc214ac7d09735fbb7e2f751f1ea944029ab"
+  },
+  "products-sequence/sheet-15.webp": {
+    "url": "/media/products-sequence/779113bcd7d8-lace-products-sheet-15.webp",
+    "size": 212390,
+    "contentType": "image/webp",
+    "sha256": "779113bcd7d8b3db444fc25da001e9b6eea91871ae1f1fdacb18d30bcdf81709"
+  },
+  "products-sequence/sheet-16.webp": {
+    "url": "/media/products-sequence/4fa3a577a0d5-lace-products-sheet-16.webp",
+    "size": 199398,
+    "contentType": "image/webp",
+    "sha256": "4fa3a577a0d584253a99efbe501908ee6fcbc519fc4eb52e4a22ab8b92d50638"
+  },
+  "products-sequence/sheet-17.webp": {
+    "url": "/media/products-sequence/f62a7d15d948-lace-products-sheet-17.webp",
+    "size": 166968,
+    "contentType": "image/webp",
+    "sha256": "f62a7d15d948435e00bb8b5034b06be65c5c6b5e049d7e2436e1e5dc5c6b922a"
+  },
+  "products-sequence/sheet-18.webp": {
+    "url": "/media/products-sequence/ba00bb5ed9ef-lace-products-sheet-18.webp",
+    "size": 136188,
+    "contentType": "image/webp",
+    "sha256": "ba00bb5ed9efb53d79dba67eaaf3a52ea99ecfe0e57585d6a8adf96201925994"
+  },
+  "products-sequence/sheet-19.webp": {
+    "url": "/media/products-sequence/f24bcbc73302-lace-products-sheet-19.webp",
+    "size": 148364,
+    "contentType": "image/webp",
+    "sha256": "f24bcbc733028db977d547f5d2fcf4d1b1f39b4965aaff4ed22133f45560b343"
+  },
+  "products-sequence/sheet-20.webp": {
+    "url": "/media/products-sequence/e6469a5124e4-lace-products-sheet-20.webp",
+    "size": 154478,
+    "contentType": "image/webp",
+    "sha256": "e6469a5124e47fd06877a5ba774cd3cf80835c8174cbc9b36b55fbd0660f2137"
+  },
+  "products-sequence/sheet-21.webp": {
+    "url": "/media/products-sequence/835cc489b607-lace-products-sheet-21.webp",
+    "size": 158024,
+    "contentType": "image/webp",
+    "sha256": "835cc489b607c11fdaa85b4e379233116b00f86b4fa3f6cd34ca6765e061846f"
+  },
+  "products-sequence/sheet-22.webp": {
+    "url": "/media/products-sequence/716305ebab23-lace-products-sheet-22.webp",
+    "size": 157556,
+    "contentType": "image/webp",
+    "sha256": "716305ebab2316521e890ed1587c8e88d4b55cecdff4c93799064da58784cfc1"
+  },
+  "products-sequence/sheet-23.webp": {
+    "url": "/media/products-sequence/a6bb9cda299e-lace-products-sheet-23.webp",
+    "size": 157960,
+    "contentType": "image/webp",
+    "sha256": "a6bb9cda299ea16388a168d611fff63b2a98a3169039db21619fee8326ceeda0"
+  },
+  "products-sequence/sheet-24.webp": {
+    "url": "/media/products-sequence/ee112be1a736-lace-products-sheet-24.webp",
+    "size": 26602,
+    "contentType": "image/webp",
+    "sha256": "ee112be1a736aa2f22d555aebafd115c32432d3d340609b93070072e925c8c37"
+  },
+  "products-sequence/video": {
+    "url": "/media/products-sequence/e4c485021b64-lace-proizvodi.mp4",
+    "size": 3052284,
+    "contentType": "video/mp4",
+    "sha256": "e4c485021b643b228bf756b04b9ade813e8dfaa6f1b40e26d0c5b95c8defe5c3"
+  },
+  "scroll-sequence/desktop-balanced-00.webp": {
+    "url": "/media/scroll-sequence/53cd0723d8aa-desktop-balanced-00.webp",
+    "size": 50740,
+    "contentType": "image/webp",
+    "sha256": "53cd0723d8aa25001095d5ef0eb71462caeb98d8f45a322dddf6e16143e6239d"
+  },
+  "scroll-sequence/desktop-balanced-01.webp": {
+    "url": "/media/scroll-sequence/1541e4984632-desktop-balanced-01.webp",
+    "size": 55496,
+    "contentType": "image/webp",
+    "sha256": "1541e49846327c70cca30a5d8ee30b8e11c04c38b5b07b81e938d45b64ca0c54"
+  },
+  "scroll-sequence/desktop-balanced-02.webp": {
+    "url": "/media/scroll-sequence/341019d4decb-desktop-balanced-02.webp",
+    "size": 62038,
+    "contentType": "image/webp",
+    "sha256": "341019d4decb4cb7ae0055eeaea54bd3f3679adda5221684e45a17824266ca62"
+  },
+  "scroll-sequence/desktop-balanced-03.webp": {
+    "url": "/media/scroll-sequence/a540898a475d-desktop-balanced-03.webp",
+    "size": 67664,
+    "contentType": "image/webp",
+    "sha256": "a540898a475d02b8a2b1917ea8170b034e78e19d26727976d82eeecbc90a7940"
+  },
+  "scroll-sequence/desktop-balanced-04.webp": {
+    "url": "/media/scroll-sequence/2624b774ad2a-desktop-balanced-04.webp",
+    "size": 72826,
+    "contentType": "image/webp",
+    "sha256": "2624b774ad2a76069e23c0bab8f037f371abc15c94314ed3b5bdde0b93d1e03a"
+  },
+  "scroll-sequence/desktop-balanced-05.webp": {
+    "url": "/media/scroll-sequence/5123f182048a-desktop-balanced-05.webp",
+    "size": 78642,
+    "contentType": "image/webp",
+    "sha256": "5123f182048a9ee3d920cfe86a5fe983b1194252c4e2087bf05748dcaf4621c6"
+  },
+  "scroll-sequence/desktop-balanced-06.webp": {
+    "url": "/media/scroll-sequence/e9e842d33a81-desktop-balanced-06.webp",
+    "size": 85112,
+    "contentType": "image/webp",
+    "sha256": "e9e842d33a818bfcc1fc9e525a30e1d4707bf22b4e4bfc3b345913da63e9764f"
+  },
+  "scroll-sequence/desktop-balanced-07.webp": {
+    "url": "/media/scroll-sequence/6bf1adfc3fd3-desktop-balanced-07.webp",
+    "size": 92312,
+    "contentType": "image/webp",
+    "sha256": "6bf1adfc3fd32da8fae5946e8bbbf472049dc6550c2ffe708a8a21533486cd05"
+  },
+  "scroll-sequence/desktop-balanced-08.webp": {
+    "url": "/media/scroll-sequence/5c9a50c78a6e-desktop-balanced-08.webp",
+    "size": 90804,
+    "contentType": "image/webp",
+    "sha256": "5c9a50c78a6e25fc5cd3370647b419749372c27ec9154d69db4435921de9bb7c"
+  },
+  "scroll-sequence/desktop-balanced-09.webp": {
+    "url": "/media/scroll-sequence/b67062838d95-desktop-balanced-09.webp",
+    "size": 90904,
+    "contentType": "image/webp",
+    "sha256": "b67062838d95e4446a201363e74dd23a67adcfea0fa9466addda45de3f1c4e6a"
+  },
+  "scroll-sequence/desktop-balanced-10.webp": {
+    "url": "/media/scroll-sequence/108e01ad7f34-desktop-balanced-10.webp",
+    "size": 98842,
+    "contentType": "image/webp",
+    "sha256": "108e01ad7f34929b8237524436600fc9f434c79be8140dc7697d2ae13d2cd0bb"
+  },
+  "scroll-sequence/desktop-balanced-11.webp": {
+    "url": "/media/scroll-sequence/31d685632ed1-desktop-balanced-11.webp",
+    "size": 101918,
+    "contentType": "image/webp",
+    "sha256": "31d685632ed1327fcf6c16cba9bd3bb0b7a3282fea1f6acdbdf7174a00b34f0e"
+  },
+  "scroll-sequence/desktop-balanced-12.webp": {
+    "url": "/media/scroll-sequence/7a084adaf70b-desktop-balanced-12.webp",
+    "size": 97262,
+    "contentType": "image/webp",
+    "sha256": "7a084adaf70b7c719341f90b2fe766042bec854c19e0f9435b1beaf40f5fb09c"
+  },
+  "scroll-sequence/desktop-balanced-13.webp": {
+    "url": "/media/scroll-sequence/669c2182fda4-desktop-balanced-13.webp",
+    "size": 89288,
+    "contentType": "image/webp",
+    "sha256": "669c2182fda40b05748fdb0a0d3d8a5dde18e003d12062dc49c2f312a3067d4a"
+  },
+  "scroll-sequence/desktop-balanced-14.webp": {
+    "url": "/media/scroll-sequence/879bea43a6e7-desktop-balanced-14.webp",
+    "size": 101770,
+    "contentType": "image/webp",
+    "sha256": "879bea43a6e754f04978c2a6ea8af6c5cd4dd5961ac989a4b61686b971515b9d"
+  },
+  "scroll-sequence/desktop-balanced-15.webp": {
+    "url": "/media/scroll-sequence/317fbcd2b2dc-desktop-balanced-15.webp",
+    "size": 105574,
+    "contentType": "image/webp",
+    "sha256": "317fbcd2b2dc504d4aad2010f5bb2132a709d943234c695d5b588ae50ce88d3d"
+  },
+  "scroll-sequence/desktop-balanced-16.webp": {
+    "url": "/media/scroll-sequence/2e1db494ce27-desktop-balanced-16.webp",
+    "size": 106610,
+    "contentType": "image/webp",
+    "sha256": "2e1db494ce277deab8734f5d0fc3fece1d3673cb60009ded42dd8571f0d99f74"
+  },
+  "scroll-sequence/desktop-balanced-17.webp": {
+    "url": "/media/scroll-sequence/1ee4525321b5-desktop-balanced-17.webp",
+    "size": 90648,
+    "contentType": "image/webp",
+    "sha256": "1ee4525321b5b63c7ace5ae88b9e0716f6a00e8a454b89540908fa61a6f7ed85"
+  },
+  "scroll-sequence/desktop-balanced-18.webp": {
+    "url": "/media/scroll-sequence/e52069d1b89d-desktop-balanced-18.webp",
+    "size": 94410,
+    "contentType": "image/webp",
+    "sha256": "e52069d1b89dde7eacc0392ee60891c9a160094a273a43d55ca0c36e6be490f3"
+  },
+  "scroll-sequence/desktop-balanced-19.webp": {
+    "url": "/media/scroll-sequence/8ba0e36c9ffd-desktop-balanced-19.webp",
+    "size": 274866,
+    "contentType": "image/webp",
+    "sha256": "8ba0e36c9ffd78b25336a2920bc7e315469aa65bb3dd2b24c22adffe3fd5956a"
+  },
+  "scroll-sequence/desktop-balanced-20.webp": {
+    "url": "/media/scroll-sequence/dc76384499b1-desktop-balanced-20.webp",
+    "size": 279024,
+    "contentType": "image/webp",
+    "sha256": "dc76384499b1b5d1f746fe1a519e17108bcbedf04a2528e377195612b36978fb"
+  },
+  "scroll-sequence/desktop-balanced-21.webp": {
+    "url": "/media/scroll-sequence/327e09ae8f00-desktop-balanced-21.webp",
+    "size": 267226,
+    "contentType": "image/webp",
+    "sha256": "327e09ae8f00a03e16789d1f8100adf391afc7ec01f7d1874554b5644f26695c"
+  },
+  "scroll-sequence/desktop-balanced-22.webp": {
+    "url": "/media/scroll-sequence/06e23e114eb8-desktop-balanced-22.webp",
+    "size": 263798,
+    "contentType": "image/webp",
+    "sha256": "06e23e114eb88f9a4dd47e5174e8c5af56b330ce25d3156edc20036881ac8c24"
+  },
+  "scroll-sequence/desktop-balanced-23.webp": {
+    "url": "/media/scroll-sequence/6cef39cfd35b-desktop-balanced-23.webp",
+    "size": 263090,
+    "contentType": "image/webp",
+    "sha256": "6cef39cfd35b3d12a98640e0208c5e273838fd1e3cdaf882ff5c468f6d91c6ec"
+  },
+  "scroll-sequence/desktop-balanced-24.webp": {
+    "url": "/media/scroll-sequence/eb1a8f8209a6-desktop-balanced-24.webp",
+    "size": 243230,
+    "contentType": "image/webp",
+    "sha256": "eb1a8f8209a667ab6346b25415759d54473d7e80cdbd8f2033dbf9111ab2cf93"
+  },
+  "scroll-sequence/desktop-balanced-25.webp": {
+    "url": "/media/scroll-sequence/8c133f6f802d-desktop-balanced-25.webp",
+    "size": 60916,
+    "contentType": "image/webp",
+    "sha256": "8c133f6f802dc071300f5a88aa465eb10f997f28a6503ad48e360cf0431fee36"
+  },
+  "scroll-sequence/mobile-balanced-00.webp": {
+    "url": "/media/scroll-sequence/92f5a96ddbae-mobile-balanced-00.webp",
+    "size": 27528,
+    "contentType": "image/webp",
+    "sha256": "92f5a96ddbae288b1f0deb28148810fe2b75cdbae529b854ef3e93096bc569ef"
+  },
+  "scroll-sequence/mobile-balanced-01.webp": {
+    "url": "/media/scroll-sequence/f70e8482053f-mobile-balanced-01.webp",
+    "size": 29468,
+    "contentType": "image/webp",
+    "sha256": "f70e8482053f7bb5bf544529dc9fec7f822d7a1e3c7102d9aa6c2c6909ca8c97"
+  },
+  "scroll-sequence/mobile-balanced-02.webp": {
+    "url": "/media/scroll-sequence/1f8bd944f32f-mobile-balanced-02.webp",
+    "size": 33638,
+    "contentType": "image/webp",
+    "sha256": "1f8bd944f32f3738c5219b83221049f3f80210a73556248c0930b9953108fe79"
+  },
+  "scroll-sequence/mobile-balanced-03.webp": {
+    "url": "/media/scroll-sequence/18f0b04fa206-mobile-balanced-03.webp",
+    "size": 36356,
+    "contentType": "image/webp",
+    "sha256": "18f0b04fa206d9b97846fce4776410a6f18be7401f1d0c76094d140f5ac13c01"
+  },
+  "scroll-sequence/mobile-balanced-04.webp": {
+    "url": "/media/scroll-sequence/10dc1e5da93f-mobile-balanced-04.webp",
+    "size": 39492,
+    "contentType": "image/webp",
+    "sha256": "10dc1e5da93fb7149a8c886ae87427c29aff7cee08044eb172b84df0bc80416a"
+  },
+  "scroll-sequence/mobile-balanced-05.webp": {
+    "url": "/media/scroll-sequence/f3c1ef7a61f2-mobile-balanced-05.webp",
+    "size": 42890,
+    "contentType": "image/webp",
+    "sha256": "f3c1ef7a61f269fd8424e70a2e020e459ca9c361e8e97014793b309c3a173f76"
+  },
+  "scroll-sequence/mobile-balanced-06.webp": {
+    "url": "/media/scroll-sequence/8728451ddf9c-mobile-balanced-06.webp",
+    "size": 47946,
+    "contentType": "image/webp",
+    "sha256": "8728451ddf9c4014f510bf81119f7b886b25212c3b2429cb80f6dffa23788b2b"
+  },
+  "scroll-sequence/mobile-balanced-07.webp": {
+    "url": "/media/scroll-sequence/de7328975268-mobile-balanced-07.webp",
+    "size": 51518,
+    "contentType": "image/webp",
+    "sha256": "de7328975268df2eb731bf22e61716205098f20665fae55e5ba78c180c84d19d"
+  },
+  "scroll-sequence/mobile-balanced-08.webp": {
+    "url": "/media/scroll-sequence/e50504fd5cff-mobile-balanced-08.webp",
+    "size": 49722,
+    "contentType": "image/webp",
+    "sha256": "e50504fd5cffd91921299621c9e76fc96100bdf7d4b325e3bdf046e07291411c"
+  },
+  "scroll-sequence/mobile-balanced-09.webp": {
+    "url": "/media/scroll-sequence/4fd580d27884-mobile-balanced-09.webp",
+    "size": 49652,
+    "contentType": "image/webp",
+    "sha256": "4fd580d27884857634a6628c34d187b63dd5cbc2c49a3f8fdeb3433c26bba9f2"
+  },
+  "scroll-sequence/mobile-balanced-10.webp": {
+    "url": "/media/scroll-sequence/4d85dc898275-mobile-balanced-10.webp",
+    "size": 53556,
+    "contentType": "image/webp",
+    "sha256": "4d85dc89827547b68f546ed71b14180c2610195b8fc301c019981b6b3b3e8423"
+  },
+  "scroll-sequence/mobile-balanced-11.webp": {
+    "url": "/media/scroll-sequence/8cf2ef38ac53-mobile-balanced-11.webp",
+    "size": 55106,
+    "contentType": "image/webp",
+    "sha256": "8cf2ef38ac537204afc04da6fbd2e7a92c1b4bfc878881799c12f83a36e7e621"
+  },
+  "scroll-sequence/mobile-balanced-12.webp": {
+    "url": "/media/scroll-sequence/04639b6963bd-mobile-balanced-12.webp",
+    "size": 53004,
+    "contentType": "image/webp",
+    "sha256": "04639b6963bd6ce846e729311fea83f6ff5fb82073cae35410d31af05b8c769b"
+  },
+  "scroll-sequence/mobile-balanced-13.webp": {
+    "url": "/media/scroll-sequence/6ac8baa877ec-mobile-balanced-13.webp",
+    "size": 49830,
+    "contentType": "image/webp",
+    "sha256": "6ac8baa877ece183e6423e871d8f0a0859799681e754cd468f87006f81d6f7e3"
+  },
+  "scroll-sequence/mobile-balanced-14.webp": {
+    "url": "/media/scroll-sequence/0ddb8a3a1fd9-mobile-balanced-14.webp",
+    "size": 56374,
+    "contentType": "image/webp",
+    "sha256": "0ddb8a3a1fd9a69170261a1a48f6fb73ad8f9da1582931329b48d46de471ff9d"
+  },
+  "scroll-sequence/mobile-balanced-15.webp": {
+    "url": "/media/scroll-sequence/0b8d6e639a25-mobile-balanced-15.webp",
+    "size": 58916,
+    "contentType": "image/webp",
+    "sha256": "0b8d6e639a25fdd64b0a7ab43ea896bba297937d7a27aeb28b8b96c541a658c8"
+  },
+  "scroll-sequence/mobile-balanced-16.webp": {
+    "url": "/media/scroll-sequence/0e651e3c56b9-mobile-balanced-16.webp",
+    "size": 62320,
+    "contentType": "image/webp",
+    "sha256": "0e651e3c56b9f674bc9ccbfe8f0a183aa62053809f6d5a685bf0b61ea937ed6e"
+  },
+  "scroll-sequence/mobile-balanced-17.webp": {
+    "url": "/media/scroll-sequence/eb84f3ee0593-mobile-balanced-17.webp",
+    "size": 55618,
+    "contentType": "image/webp",
+    "sha256": "eb84f3ee05932136250a46e536a35c5ef5d6553b8513469bc673252548fb9162"
+  },
+  "scroll-sequence/mobile-balanced-18.webp": {
+    "url": "/media/scroll-sequence/631c113080a6-mobile-balanced-18.webp",
+    "size": 53052,
+    "contentType": "image/webp",
+    "sha256": "631c113080a697fe4b82716d759655aab58ccc60b8c6558a0301c3d81e02f130"
+  },
+  "scroll-sequence/mobile-balanced-19.webp": {
+    "url": "/media/scroll-sequence/5a7c636e4553-mobile-balanced-19.webp",
+    "size": 145598,
+    "contentType": "image/webp",
+    "sha256": "5a7c636e4553533242a2098430f4f027e02bcc8e739358fc90027e4ac85c2bf1"
+  },
+  "scroll-sequence/mobile-balanced-20.webp": {
+    "url": "/media/scroll-sequence/ff002ab5f935-mobile-balanced-20.webp",
+    "size": 146356,
+    "contentType": "image/webp",
+    "sha256": "ff002ab5f935d7da8a9d0e25a362ee952a9de2fff6541421ee91aba6da702219"
+  },
+  "scroll-sequence/mobile-balanced-21.webp": {
+    "url": "/media/scroll-sequence/d45f93447180-mobile-balanced-21.webp",
+    "size": 142928,
+    "contentType": "image/webp",
+    "sha256": "d45f93447180ff17b9423abd48169879e46bd49b6a290576a010862d23362e68"
+  },
+  "scroll-sequence/mobile-balanced-22.webp": {
+    "url": "/media/scroll-sequence/3d0b6c5e6b84-mobile-balanced-22.webp",
+    "size": 143746,
+    "contentType": "image/webp",
+    "sha256": "3d0b6c5e6b84c3d2160de91ce611a3a20710f3870fb636ad55317e5a4061a062"
+  },
+  "scroll-sequence/mobile-balanced-23.webp": {
+    "url": "/media/scroll-sequence/439ae6286d3f-mobile-balanced-23.webp",
+    "size": 142116,
+    "contentType": "image/webp",
+    "sha256": "439ae6286d3fb08e0ca88b4cbb1bd685c55bb0c62a984e065c182d10f03a82b0"
+  },
+  "scroll-sequence/mobile-balanced-24.webp": {
+    "url": "/media/scroll-sequence/631828277d5f-mobile-balanced-24.webp",
+    "size": 131636,
+    "contentType": "image/webp",
+    "sha256": "631828277d5ff2ab47a2b355793f9cffcb6ef7211e9ea98bdd408d5266d3aa73"
+  },
+  "scroll-sequence/mobile-balanced-25.webp": {
+    "url": "/media/scroll-sequence/9cebd9b2f826-mobile-balanced-25.webp",
+    "size": 31856,
+    "contentType": "image/webp",
+    "sha256": "9cebd9b2f8261af09bc71d81872d27cc1b3bbc364ab3100dc6b2e389f07fe621"
+  },
+  "silosi-hrane.webp": {
+    "url": "/media/390a410fa7c7-silosi-hrane.webp",
+    "size": 175516,
+    "contentType": "image/webp",
+    "sha256": "390a410fa7c75663cc8229ffdd76e2a7b2a0962cbf3815b8ed54a5e240cd47f3"
+  },
+  "viljuskar.webp": {
+    "url": "/media/d9fb4231a50b-viljuskar.webp",
+    "size": 304276,
+    "contentType": "image/webp",
+    "sha256": "d9fb4231a50ba004bc0a8b9ee83e59154c523acbc657a354e76915262f9dd41a"
+  }
+}

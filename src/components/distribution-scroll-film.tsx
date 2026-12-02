@@ -1,16 +1,10 @@
+import { localMedia, filmSheets } from "@/lib/local-media";
+const poster = localMedia["distribution-sequence/poster"];
+const video = localMedia["distribution-sequence/video"];
 import { useEffect, useRef, useState } from "react";
-import poster from "@/assets/distribution-sequence/poster.asset.json";
-import video from "@/assets/distribution-sequence/video.asset.json";
 import "./distribution-scroll-film.css";
 
-const sheets = Object.entries(
-  import.meta.glob<{ url: string }>("/src/assets/distribution-sequence/sheet-*.asset.json", {
-    eager: true,
-    import: "default",
-  }),
-)
-  .sort(([a], [b]) => a.localeCompare(b))
-  .map(([, asset]) => asset.url);
+const sheets = filmSheets("distribution-sequence");
 
 export function DistributionScrollFilm() {
   const sectionRef = useRef<HTMLElement>(null);

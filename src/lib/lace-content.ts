@@ -1,11 +1,12 @@
-import farm from '@/assets/1_dolazak-do-farme_16x9.webp.asset.json';
-import sorting from '@/assets/2_jaja-sortiranje_16x9.webp.asset.json';
-import cold from '@/assets/3_hladnjaca_16x9.webp.asset.json';
-import van from '@/assets/4_dvoriste-sa-kombijem_16x9.webp.asset.json';
-import dispatch from '@/assets/otprema-hladnjaca.webp.asset.json';
-import packing from '@/assets/pakerica_16x9_jace.webp.asset.json';
-import silos from '@/assets/silosi-hrane.webp.asset.json';
-import forklift from '@/assets/viljuskar.webp.asset.json';
+import { localMedia } from "@/lib/local-media";
+const farm = localMedia["1_dolazak-do-farme_16x9.webp"];
+const sorting = localMedia["2_jaja-sortiranje_16x9.webp"];
+const cold = localMedia["3_hladnjaca_16x9.webp"];
+const van = localMedia["4_dvoriste-sa-kombijem_16x9.webp"];
+const dispatch = localMedia["otprema-hladnjaca.webp"];
+const packing = localMedia["pakerica_16x9_jace.webp"];
+const silos = localMedia["silosi-hrane.webp"];
+const forklift = localMedia["viljuskar.webp"];
 export const photos = { farm, sorting, cold, van, dispatch, packing, silos, forklift };
 export const galleryItems = [
  { photo: farm, group: 'Farma', chapter: 'NAŠA FARMA', alt: 'Prilaz živinarskoj farmi Laće u Tešici kod Aleksinca' },

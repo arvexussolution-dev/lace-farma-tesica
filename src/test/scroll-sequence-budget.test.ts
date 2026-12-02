@@ -1,10 +1,10 @@
 import { describe, expect, it } from 'vitest';
 import { scrollSequence } from '@/lib/scroll-sequence-assets';
+import { localMedia } from '@/lib/local-media';
 
-const assets = import.meta.glob<{ size: number }>(
-  '../assets/scroll-sequence/*-balanced-*.webp.asset.json',
-  { eager: true, import: 'default' },
-);
+const assets = Object.fromEntries(Object.entries(localMedia).filter(([key]) =>
+  key.startsWith('scroll-sequence/') && key.includes('-balanced-'),
+));
 
 describe('Scroll story asset budget', () => {
   it('keeps both delivery variants together around 4–5 MB instead of 20+ MB', () => {

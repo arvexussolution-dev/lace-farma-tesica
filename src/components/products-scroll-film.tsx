@@ -1,6 +1,7 @@
+import { localMedia, filmSheets } from "@/lib/local-media";
+const poster = localMedia["products-sequence/poster"];
+const video = localMedia["products-sequence/video"];
 import { useEffect, useRef, useState } from "react";
-import poster from "@/assets/products-sequence/poster.asset.json";
-import video from "@/assets/products-sequence/video.asset.json";
 import "./products-scroll-film.css";
 import { eggSizes } from "@/lib/egg-sizes";
 import gsap from "gsap";
@@ -10,14 +11,7 @@ import { useGSAP } from "@gsap/react";
 
 if (typeof window !== "undefined") gsap.registerPlugin(useGSAP, SplitText, ScrollTrigger);
 
-const sheets = Object.entries(
-  import.meta.glob<{ url: string }>("/src/assets/products-sequence/sheet-*.asset.json", {
-    eager: true,
-    import: "default",
-  }),
-)
-  .sort(([a], [b]) => a.localeCompare(b))
-  .map(([, asset]) => asset.url);
+const sheets = filmSheets("products-sequence");
 
 export function ProductsScrollFilm() {
   const sectionRef = useRef<HTMLElement>(null);
